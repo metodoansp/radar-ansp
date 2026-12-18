@@ -21,3 +21,10 @@ Removidas as 15 páginas antigas (30mais, boas-vindas, carreira, compra, confirm
 
 ## 18/12/2026: preço das gravações (aprovado pela Camila)
 LP geral: "+ R$ 80,00 (total R$ 99,90)" → "+ R$ 49,90 (total R$ 69,80)". LP Mulheres (FAQ): "por R$ 80 adicionais, totalizando R$ 99,90" → "por R$ 49,90 adicionais, totalizando R$ 69,80". Nenhuma outra menção de preço das gravações nas páginas.
+
+## 18/12/2026: retirada do "R$ 20.000" (alteração de copy autorizada pela Camila)
+Mensagem dela (18/12, 22h55 de Brasília): "pode tirar, vai ficar alguma lacuna de compreensão sem isso? se não pode tirar e seguir".
+- LP geral, simulador de renda: removida a opção "R$ 20.000" do seletor "Remuneração mensal hipotética" (ficam R$ 5.500, R$ 8.000 e R$ 12.000).
+- LP Mulheres, simulador: mesma remoção no seletor.
+- LP Mulheres, texto do simulador: "O que você faria de diferente se tivesse uma remuneração de R$ 8 mil, R$ 12 mil ou R$ 20 mil?" → "O que você faria de diferente se tivesse uma remuneração de R$ 8 mil ou R$ 12 mil?"
+O cálculo do simulador não depende da opção removida.
