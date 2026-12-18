@@ -18,4 +18,4 @@
 const CONFIG={checkoutUrl:'https://pay.plataformatutory.com.br/checkout/91bbb7a7-bb91-4341-9868-b8b5528f8cfb',offerOpen:true};
 const q=new URLSearchParams(location.search);const tracking=new URLSearchParams({lp_id:'RADAR_2027'});for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(q.has(k))tracking.set(k,q.get(k));
 if(CONFIG.offerOpen && /^https:\/\//.test(CONFIG.checkoutUrl)){const b=document.getElementById('offerLink');b.disabled=false;b.addEventListener('click',()=>{const u=new URL(CONFIG.checkoutUrl);for(const [k,v] of tracking)u.searchParams.set(k,v);location.href=u.href;});}
-</script></body></html>
+</script><script src="/farejador.js" defer></script></body></html>
