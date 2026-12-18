@@ -18,3 +18,6 @@ Removidas as 15 páginas antigas (30mais, boas-vindas, carreira, compra, confirm
 
 ## 18/12/2026: link do checkout
 `CHECKOUT_URL` (LP geral e Mulheres) e `CONFIG.checkoutUrl` (pós-Radar) = https://pay.plataformatutory.com.br/checkout/91bbb7a7-bb91-4341-9868-b8b5528f8cfb. A oferta continua fechada: `OFFER_OPEN=false` e `offerOpen:false`, então o botão segue desativado até a liberação.
+
+## 18/12/2026: preço das gravações (aprovado pela Camila)
+LP geral: "+ R$ 80,00 (total R$ 99,90)" → "+ R$ 49,90 (total R$ 69,80)". LP Mulheres (FAQ): "por R$ 80 adicionais, totalizando R$ 99,90" → "por R$ 49,90 adicionais, totalizando R$ 69,80". Nenhuma outra menção de preço das gravações nas páginas.
