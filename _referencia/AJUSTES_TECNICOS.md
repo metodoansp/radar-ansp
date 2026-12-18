@@ -38,3 +38,6 @@ Mensagem dela (18/12, 22h55 de Brasília): "nao tem prévia do radar, pode tirar
 /radar/confirmacao/:
 - "PRÉVIA DA CONFIRMAÇÃO · SEU RADAR FOI SOLICITADO COM SUCESSO!" → "SEU RADAR FOI SOLICITADO COM SUCESSO!"
 - Retirados: "Texto previsto após cadastro real; esta prévia não envia e-mails.", "Prévia: checkout ainda não conectado." e "Prévia de revisão: não confirma cadastro ou envio de e-mail. Checkout, termos e dados do fornecedor ainda pendentes."
+
+## 18/12/2026: raiz do site
+`/index.html` novo, mínimo, com noindex: redireciona a raiz para `/radar/`, mantendo os parâmetros (UTMs). Pedido da Camila.
