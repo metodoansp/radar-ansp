@@ -6,7 +6,7 @@ Pasta `_referencia/originais/`: os 5 HTMLs aprovados, byte a byte iguais aos ent
 |---|---|---|---|
 | /desafio/ | desafio/index.html | desafio_minha_farda_lp_v11.html | `privacidade.html` → `/privacidade.html`; `termos.html` → `/termos.html` |
 | /desafio/mulheres/ | desafio/mulheres/index.html | desafio_minha_farda_lp_mulheres_v3.html | idem |
-| /desafio/boas-vindas/ | desafio/boas-vindas/index.html | desafio_minha_farda_boas_vindas_v2.html | nenhum |
+| /desafio/boas-vindas/ | desafio/boas-vindas/index.html | desafio_minha_farda_boas_vindas_v2.html | script de confirmação ligado ao servidor (ver 18/12/2026: validação da compra) |
 | /radar/ | radar/index.html | radar_nacional_v6.html | nenhum (link de privacidade é âncora interna `#privacidade`) |
 | /radar/confirmacao/ | radar/confirmacao/index.html | radar_confirmacao_v6.html | `radar_nacional_v6.html#privacidade` → `/radar/#privacidade`; `radar_nacional_v6.html` → `/radar/` (o nome antigo não existe no site) |
 
@@ -41,3 +41,8 @@ Mensagem dela (18/12, 22h55 de Brasília): "nao tem prévia do radar, pode tirar
 
 ## 18/12/2026: raiz do site
 `/index.html` novo, mínimo, com noindex: redireciona a raiz para `/radar/`, mantendo os parâmetros (UTMs). Pedido da Camila.
+
+## 18/12/2026: validação da compra na boas-vindas (ajuste técnico, sem mudança de copy)
+
+Trocado só o `<script>` do fim de `desafio/boas-vindas/index.html`. Antes: `PURCHASE_CONFIRMED=false` fixo, grupo e vídeo vazios. Agora: o link do e-mail de confirmação traz `#acesso=TOKEN` (fragmento); a página apaga o fragmento da barra, pergunta à função `dmf-compras` (Supabase avaliacao-individual-ansp) e só com pedido aprovado mostra o selo "Inscrição confirmada", libera o botão do grupo e o vídeo. O link do grupo fica só no banco (`config_privada.dmf_grupo_whatsapp_url`). Sem token, ou com pedido pendente, cancelado ou reembolsado, a página fica exatamente como antes. Nenhum texto, estilo ou imagem mudou.
+
