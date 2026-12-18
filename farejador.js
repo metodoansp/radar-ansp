@@ -7,7 +7,11 @@
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,200)});
   try{if(Object.keys(utm).length)sessionStorage.setItem('fj_utm',JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem('fj_utm')||'{}')}catch(e){}
-  var ref='';try{if(document.referrer){var r=new URL(document.referrer);ref=r.origin+r.pathname}}catch(e){}
+  var ref='',refHost='';try{if(document.referrer){var r=new URL(document.referrer);ref=r.origin+r.pathname;refHost=r.hostname}}catch(e){}
+  /* Sem UTM: atribui Instagram quando a visita vem do Instagram (referrer instagram.com / l.instagram.com, ou navegador interno do app). */
+  if(!Object.keys(utm).length&&(/(^|\.)instagram\.com$/.test(refHost)||/Instagram/.test(navigator.userAgent))){
+    utm={utm_source:'instagram',utm_medium:'organico',utm_content:'inferido_referrer'};
+    try{sessionStorage.setItem('fj_utm',JSON.stringify(utm))}catch(e){}}
   var base={site:'radar.camilaquindere.com',pagina:location.pathname,visita_id:id('fj_v',sessionStorage),visitante_id:null,
     referrer:ref,dispositivo:matchMedia('(max-width:760px)').matches?'celular':'computador'};
   for(var k in utm)base[k]=utm[k];
