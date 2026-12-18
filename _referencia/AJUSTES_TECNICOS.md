@@ -15,3 +15,6 @@ Copy, imagens, estilos e scripts não foram alterados. Continuam fechados: noind
 `/privacidade.html` e `/termos.html` são minutas novas (v1, 18/12/2026) com razão social, CNPJ, Brasília/DF e e-mail. Endereço pendente (escritório virtual), obrigatório antes de abrir a venda.
 
 Removidas as 15 páginas antigas (30mais, boas-vindas, carreira, compra, confirmacao, geral, interesse, jovens, lives, maes, mulheres, penal, radar, privacidade e termos antigas) e a pasta `assets/` usada só por elas.
+
+## 18/12/2026: link do checkout
+`CHECKOUT_URL` (LP geral e Mulheres) e `CONFIG.checkoutUrl` (pós-Radar) = https://pay.plataformatutory.com.br/checkout/91bbb7a7-bb91-4341-9868-b8b5528f8cfb. A oferta continua fechada: `OFFER_OPEN=false` e `offerOpen:false`, então o botão segue desativado até a liberação.
