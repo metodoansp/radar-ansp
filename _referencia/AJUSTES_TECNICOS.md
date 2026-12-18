@@ -65,3 +65,10 @@ Pedido da Camila: o link da DM automática deve aparecer com imagem, não como U
 - `desafio/index.html`, `desafio/mulheres/index.html`, `radar/index.html`: inseridas só tags no `<head>`, logo após o `<title>` (description, og:*, twitter:*), entre `<!-- prévia de link (Open Graph) -->` e `<!-- /prévia -->`. Títulos e descrições copiados do texto que já está na página. noindex mantido.
 - `og/farda.jpg`, `og/aprovada.jpg`, `og/radar.jpg` (1200x630): recortes do topo de cada página (originais em /mnt/project-files/manychat/imagens/). A da Mulheres tem as laterais completadas na cor do fundo para não cortar o título.
 - Links curtos `/d/`, `/m/`, `/r/`: páginas com as próprias tags og e redirecionamento (meta refresh + JS) para `/desafio/`, `/desafio/mulheres/` e `/radar/` com `utm_source=instagram&utm_medium=dm&utm_campaign=dmf_2027&utm_content=comentario_meta` e `lp_id` DMF_GERAL / DMF_MULHERES / RADAR_2027. Parâmetros no link curto substituem os padrão; atalho `?c=story` vira `utm_content=story_meta` (para as palavras-chave de Stories/Direct).
+
+## 18/12/2026 — páginas leves (PR pagina-leve)
+- Imagens que estavam embutidas em base64 viraram arquivos em /img/ (nome = hash): foto do Radar 804 KB → 72 KB (jpg 900 px), foto do Desafio 113 KB → 43 KB, cápsulas decorativas PNG 1,35 MB → 92 KB (webp com transparência).
+- Fontes do Google carregam sem travar a página (media=print + onload, com noscript). Se a rede bloquear fonts.googleapis.com, o texto aparece com a fonte de reserva em vez de ficar em branco.
+- _headers: /img/* com cache de 1 ano (imutável), /og/* com 1 dia.
+- Texto visível e scripts (cadastro, Turnstile, checkout) idênticos byte a byte aos de antes; conferido por script e por captura lado a lado.
+- Peso do HTML: /radar/ 1,09 MB → 17 KB; /desafio/ 3,37 MB → 46 KB; /desafio/mulheres/ 3,37 MB → 48 KB; /desafio/boas-vindas/ 3,20 MB → 33 KB; /radar/confirmacao/ 1,09 MB → 16 KB.
