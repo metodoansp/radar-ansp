@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="campanhas"><head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Campanhas e Produtos</title>
+<meta name="claude:search" content="Painel de Campanhas e Produtos da ANSP: cada produto (Avaliação gratuita, Bizus de Ouro, Bizuraço, Mentoria Individual) com funil, faturamento, links, páginas, farejador e indicadores de campanha Meta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 24px 18px 30px;background:#1A1210;color:#FDFAF7;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.hin,main{max-width:1100px;margin:0 auto}
+main{padding:8px 20px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.eyebrow:after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#FDFAF7;line-height:1.1}
+h1 em{color:var(--red);font-style:italic}
+.sub{color:#d9c9bd;font-size:13px}
+.ph{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;margin:2px 0 12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(92,61,46,.06)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+select,button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+button{background:var(--red);color:#FDFAF7}
+select:focus-visible,button:focus-visible{outline:3px solid #1A1210;outline-offset:2px}
+.fresh{color:#d9c9bd;font-size:12px;margin-top:6px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pkc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;color:var(--red)}
+.pl{font-weight:600;margin-top:4px}.ps{font-size:13px;color:var(--mut);font-weight:300}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.step.lem .bar i{background:var(--mut);opacity:.6}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.mini{font-size:13px;color:var(--mut)}
+.note{background:rgba(192,57,43,.10);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.pp{display:grid;gap:10px}
+.pc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px}
+.pn{font-weight:700;font-size:16px}.pi{font-size:13px;color:var(--mut)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;background:#F2EDE6;color:var(--ink)}
+.st.ok{background:#5C3D2E;color:#FDFAF7}.st.fx{background:var(--red);color:#FDFAF7}.st.no{background:#fff;border:1px dashed var(--line);color:#b5aaa2}
+.pa{font-size:13px;margin-top:6px;color:var(--red);font-weight:600}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bgrid h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.brow{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.pt{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;background:#fff}
+.pt.evitar{border-left-color:#1A1210}.pt.testar{border-left-color:var(--mut)}
+.tg{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pt.evitar .tg{color:#1A1210}.pt.testar .tg{color:var(--mut)}
+.pt p{margin:6px 0}.rec{font-weight:600}
+td.l{white-space:normal;text-align:left;min-width:220px}
+a{color:var(--red)}
+.dr{font-size:13px;background:#F2EDE6;border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.flt button{background:#fff;color:var(--red)}.flt button[aria-pressed=true]{background:var(--red);color:#FDFAF7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tabs button{background:transparent;color:#d9c9bd;border:1px solid #5C3D2E}
+.tabs button[aria-selected=true]{background:var(--red);color:#FDFAF7;border-color:var(--red)}
+.sub2{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.sub2 button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.sub2 button[aria-selected=true]{background:#1A1210;color:#FDFAF7;border-color:#1A1210}
+.prodh{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.prodh{grid-template-columns:1fr}.step{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 48px}}
+.lk{display:grid;gap:6px;font-size:14px}.lk a{word-break:break-all}
+.fun{display:grid;gap:4px}
+.fr{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px;position:relative}
+.fr .bar{height:26px;border-radius:0 4px 4px 0;background:#F2EDE6}
+.fr .bar i{border-radius:0 4px 4px 0}
+.fr .num{font-size:15px}
+.drop{grid-column:2/4;font-size:12px;color:var(--mut);padding:0 0 4px}
+.drop b{color:var(--red)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.kc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.kc .kn{font-weight:700}.kc .kv{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:26px;color:var(--red);line-height:1.1;margin:4px 0}
+.kc .kv.off{color:#c9bdb3;font-size:18px}
+.kc .ke{font-size:13px;color:var(--mut)}.kc .ka{font-size:12px;margin-top:6px;color:var(--ink)}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.chip.on{background:#5C3D2E;color:#FDFAF7}.chip.wait{background:#fff;border:1px dashed var(--mut);color:var(--mut)}.chip.bad{background:var(--red);color:#FDFAF7}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:6px 0}
+.chain .lnk{flex:1 1 120px;background:#F2EDE6;border-radius:8px;padding:8px 10px;font-size:13px;position:relative;margin-right:14px}
+.chain .lnk:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:700}
+.chain .lnk b{display:block;font-size:14px}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
+.sim label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.sim input[type=range]{width:100%;accent-color:#C0392B}
+.res{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:900;color:var(--red)}
+svg.col rect.b{fill:#C0392B}svg.col rect.b:hover{fill:#1A1210}
+svg.col text{font:11px "DM Sans",sans-serif;fill:#8B5E52}
+.tip{position:fixed;pointer-events:none;background:#1A1210;color:#FDFAF7;font-size:12px;padding:6px 8px;border-radius:6px;z-index:9;display:none;max-width:240px}
+.alert{background:#1A1210;color:#FDFAF7;border-left:6px solid var(--red);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px}
+.alert b{color:#ffb3a8}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:6px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);align-items:center}
+.lead.h{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}
+</style></head><body>
+<header><div class="hin">
+<div class="eyebrow">ANSP · CAMPANHAS E PRODUTOS</div>
+<h1>Painel de <em>campanhas e produtos</em></h1>
+<div class="sub" id="sub">Cada produto com faturamento, links, página, tráfego e o caminho até a venda. Carregando…</div>
+<div class="ctl"><button id="atu">Atualizar</button></div>
+<div class="fresh" id="fresh"></div>
+<div class="tabs" role="tablist" id="tabs">
+ <button role="tab" data-t="av" aria-selected="true">Avaliação gratuita</button>
+ <button role="tab" data-t="bo" aria-selected="false">Bizus de Ouro</button>
+ <button role="tab" data-t="bz" aria-selected="false">Bizuraço</button>
+ <button role="tab" data-t="mi" aria-selected="false">Mentoria Individual</button>
+ <button role="tab" data-t="pg" aria-selected="false">Páginas e sites</button>
+ <button role="tab" data-t="ca" aria-selected="false">Campanhas (Meta)</button>
+ <button role="tab" data-t="dz" aria-selected="false">Desafio Minha Farda</button>
+</div>
+</div></header>
+<main>
+<div id="aviso"></div>
+<div class="tip" id="tip"></div>
+
+<!-- ============ AVALIAÇÃO ============ -->
+<div data-v="av">
+<section class="pane"><div class="eyebrow">Avaliação gratuita · isca de qualificação</div>
+<div class="prodh"><div>
+<div class="ph">O que ela faz no seu negócio</div>
+<p>É a porta de entrada. A pessoa responde 18 perguntas, recebe a devolutiva em PDF e descobre a nota de prontidão. Quem tira <b>70 ou mais</b> é <b>lead quente</b>: está pronta para comprar a mentoria. Os outros recebem a oferta dos Bizus de Ouro.</p>
+<div class="chain" id="avChain"></div>
+</div><div class="lk">
+<b>Links</b>
+<a href="https://avaliacao.camilaquindere.com/" target="_blank" rel="noopener">avaliacao.camilaquindere.com</a>
+<span class="mini">Bio: utm_medium=bio · ManyChat novo seguidor: utm_medium=manychat · Anúncios: utm_source=meta (ainda não aplicado)</span>
+<b>Preço</b><span>Grátis. Ganha dinheiro nos Bizus de Ouro (R$ 14,90) e na Mentoria.</span>
+</div></div></section>
+
+<div class="pk" id="avK"></div>
+
+<section class="pane"><div class="eyebrow">Funil · onde as pessoas ficam pelo caminho</div><div class="ph">Do clique até a compra</div>
+<p class="mini">Cada barra é uma etapa. O número em vermelho embaixo mostra quantas pessoas se perderam ali. A etapa com mais perda é a que você ataca primeiro, porque cada pessoa salva ali passa por todas as próximas.</p>
+<h3 class="mini" style="margin:0 0 6px;text-transform:uppercase;letter-spacing:.1em">Antes da página: o link do ManyChat abre?</h3><div class="fun" id="avCon"></div><h3 class="mini" style="margin:16px 0 6px;text-transform:uppercase;letter-spacing:.1em">Dentro da página: da visita à compra</h3><div class="fun" id="avFun"></div><div id="avFunNote"></div></section>
+
+<section class="pane"><div class="eyebrow">Tendência</div><div class="ph">Visitas por dia, separadas por origem</div>
+<div id="avDia"></div><p class="mini">Medição de visitas no ar desde 17/12. As avaliações anteriores (Lovable e primeiros dias) contam no funil, mas não têm visita registrada.</p></section>
+
+<section class="pane"><div class="eyebrow">Perguntas</div><div class="ph">Quanto tempo cada pergunta segura a pessoa</div>
+<p class="mini">Pergunta muito demorada é onde a pessoa pensa demais e pode desistir. A barra escura é a mais lenta. Se começar a aparecer abandono nela, simplifique o texto.</p>
+<div class="steps" id="avTempo"></div><div id="avAband"></div></section>
+
+<section class="pane"><div class="eyebrow">Origem</div><div class="ph">Qual canal traz gente mais pronta</div>
+<p class="mini">Não basta trazer muita gente: o canal bom é o que traz gente com prontidão alta. É aqui que você decide onde colocar dinheiro.</p>
+<div class="tw"><table id="avOrig"><thead><tr><th>Origem</th><th>Avaliações</th><th>Terminaram</th><th>Quentes (70+)</th><th>Prontidão média</th><th>Compraram</th><th>Receita</th></tr></thead><tbody></tbody></table></div></section>
+
+<section class="pane"><div class="eyebrow">Pessoas</div><div class="ph">Quem fez a avaliação, mais recentes primeiro</div>
+<div id="avLeads"></div><p class="mini">Os detalhes de cada pessoa e a ação comercial ficam no Painel de Leads.</p></section>
+
+<section class="pane"><div class="eyebrow">Simulador · se você fizer isso, o que acontece com a venda</div><div class="ph">Mexa nas alavancas e veja o efeito</div>
+<div class="sim" id="avSim"></div><div class="chain" id="avSimOut" style="margin-top:14px"></div><p class="mini" id="avSimNote"></p></section>
+
+<section class="pane"><div class="eyebrow">Indicadores combinados</div><div class="ph">Todos os números que acompanhamos, em linguagem simples</div><div class="kp" id="avInd"></div></section>
+</div>
+
+<!-- ============ BIZUS DE OURO ============ -->
+<div data-v="bo" hidden>
+<section class="pane"><div class="eyebrow">Bizus de Ouro · produto de entrada</div>
+<div class="prodh"><div><div class="ph">O produto que transforma diagnóstico em ação</div>
+<p>Produto único de <b>R$ 14,90</b> (menos de 50 centavos por dia), para todos os perfis. Hoje chega pela oferta no fim da avaliação e pelos e-mails da régua. Ele é independente: qualquer conteúdo, anúncio ou link da bio pode levar direto ao checkout.</p>
+<div class="chain" id="boChain"></div></div>
+<div class="lk"><b>Checkout (Tutory)</b><a id="boCk" target="_blank" rel="noopener" href="https://pay.plataformatutory.com.br/checkout/161dc6b9-f473-4e85-9fb2-997f492339fe">pay.plataformatutory.com.br/checkout/161dc6b9…</a>
+<b>Acesso de quem comprou</b><a href="https://metodoansp.plataformatutory.com.br/login" target="_blank" rel="noopener">metodoansp.plataformatutory.com.br/login</a>
+<b>Página de vendas própria</b><span class="mini">Ainda não existe. Hoje a venda acontece dentro da avaliação e do e-mail.</span></div></div></section>
+<div class="pk" id="boK"></div>
+<section class="pane"><div class="eyebrow">Caminhos até a compra</div><div class="ph">Por onde a pessoa chega ao checkout</div><div class="fun" id="boFun"></div><div id="boNote"></div></section>
+<section class="pane"><div class="eyebrow">E-mails</div><div class="ph">Qual e-mail da régua abre, clica e vende</div>
+<p class="mini">Abertura mostra se o assunto chama atenção. Clique mostra se o texto convence. A venda mostra se a oferta está certa. Se um e-mail abre e não clica, troque o texto, não o assunto.</p>
+<div id="boMail"></div></section>
+<section class="pane"><div class="eyebrow">Simulador</div><div class="ph">Quantos Bizus você vende com cada alavanca</div><div class="sim" id="boSim"></div><div class="chain" id="boSimOut" style="margin-top:14px"></div><p class="mini" id="boSimNote"></p></section>
+<section class="pane"><div class="eyebrow">Indicadores</div><div class="ph">O que acompanhar neste produto</div><div class="kp" id="boInd"></div></section>
+</div>
+
+<!-- ============ BIZURAÇO ============ -->
+<div data-v="bz" hidden>
+<section class="pane"><div class="eyebrow">Bizuraço · flashcards</div>
+<div class="prodh"><div><div class="ph">Plataforma de flashcards da ANSP</div>
+<p>Tem duas páginas: a <b>página de venda</b> (planos mensal e anual) e a <b>plataforma</b> onde a aluna estuda. A venda mede quem chega e decide. A plataforma mede se quem pagou está usando, e quem usa renova.</p></div>
+<div class="lk"><b>Página de venda</b><a href="https://bizuraco-memoria-policial.lovable.app" target="_blank" rel="noopener">bizuraco-memoria-policial.lovable.app</a>
+<b>Plataforma</b><span>Bizuraço Carreiras Policiais (Lovable)</span><b>Na bio</b><span>Botão "Bizuraço"</span></div></div></section>
+<div class="alert"><b>Furo:</b> na plataforma, a tela de <b>trocar senha</b> teve 91 acessos e a de <b>esqueci a senha</b> mais 20, contra 146 no login, em 30 dias. Muita aluna pagante está travando para entrar. <b>Ação:</b> mande no grupo um passo a passo de acesso com print e me peça para investigar onde o login falha. Aluna que não entra não estuda e não renova.</div>
+<div class="pk" id="bzK"></div>
+<section class="pane"><div class="eyebrow">Página de venda</div><div class="ph">Visitas por dia desde que entrou no ar</div><div id="bzVd"></div>
+<div class="note"><b>Leitura:</b> cada pessoa fica em média 9 segundos e 53% saem sem tocar em nada. Com 9 segundos ninguém chega ao preço. <b>Ação:</b> coloque a dor, a prova e o preço na primeira tela. Efeito provável: se o tempo subir para 30 segundos, mais gente vê o preço e as vendas tendem a acompanhar.</div>
+<div class="bgrid"><div><h3>De onde vieram</h3><div id="bzVo"></div></div><div><h3>Aparelho</h3><div id="bzVa"></div></div></div></section>
+<section class="pane"><div class="eyebrow">Plataforma</div><div class="ph">Alunas usando por dia, últimos 30 dias</div><div id="bzPd"></div>
+<div class="bgrid"><div><h3>Telas mais abertas</h3><div id="bzPp"></div></div><div><h3>De onde chegam</h3><div id="bzPo"></div></div></div></section>
+<section class="pane"><div class="eyebrow">Indicadores</div><div class="ph">O que acompanhar neste produto</div><div class="kp" id="bzInd"></div></section>
+<p class="mini">Números do Lovable, retrato de 17/12. Ficam ao vivo quando o farejador for colocado nas duas páginas.</p>
+</div>
+
+<!-- ============ MENTORIA ============ -->
+<div data-v="mi" hidden>
+<section class="pane"><div class="eyebrow">Mentoria Individual · Método ANSP</div>
+<div class="prodh"><div><div class="ph">O produto principal</div>
+<p>É ele que paga a meta de R$ 100 mil por mês. A página de vendas fica em camilaquindere.com com três planos. O lead quente da avaliação (prontidão 70+) e o botão da bio "Mentoria Individual Pro" levam para cá ou para o seu WhatsApp.</p>
+<div class="chain" id="miChain"></div></div>
+<div class="lk"><b>Página de vendas</b><a href="https://camilaquindere.com/" target="_blank" rel="noopener">camilaquindere.com</a>
+<b>WhatsApp da bio</b><span>(61) 99561-9086</span>
+<b>Planos</b><span>Trimestral R$ 897 · Semestral R$ 1.497 · Anual R$ 2.497</span></div></div></section>
+<div class="alert" id="miAlert"><b>Atenção:</b> a página de vendas foi invadida (links escondidos de aposta e pornografia no rodapé) e o WordPress está com erro. Estamos limpando. Uma cópia limpa da página foi guardada.</div>
+<div class="pk" id="miK"></div>
+<section class="pane"><div class="eyebrow">Meta mensal</div><div class="ph">Quantas vendas a mentoria precisa por mês</div><div id="miMeta"></div><p class="mini">Conta simples com preço cheio e sem descontos. Faturamento líquido real depende de taxas e parcelamento.</p></section>
+<section class="pane"><div class="eyebrow">Indicadores</div><div class="ph">O que acompanhar neste produto</div><div class="kp" id="miInd"></div></section>
+</div>
+
+<!-- ============ PÁGINAS ============ -->
+<div data-v="pg" hidden>
+<section class="pane"><div class="eyebrow">Todas as páginas</div><div class="ph">Onde o farejador está e onde falta</div>
+<div class="tw"><table id="pgT"><thead><tr><th>Página</th><th>Onde fica</th><th>Estado</th><th>Farejador</th><th>Pixel Meta (ID)</th></tr></thead><tbody></tbody></table></div></section>
+<section class="pane"><div class="eyebrow">Farejador ao vivo</div><div class="ph">Visitas, tempo, rolagem e cliques por página</div><div id="pgLive"></div></section>
+</div>
+
+<!-- ============ CAMPANHAS ============ -->
+<div data-v="ca" hidden>
+<section class="pane"><div class="eyebrow">Campanhas na Meta</div><div class="ph">Os números dos anúncios</div>
+<div class="alert" id="caAlert"></div>
+<p>Como um número puxa o outro, do anúncio até a venda:</p>
+<div class="chain" id="caChain"></div></section>
+<section class="pane"><div class="eyebrow">Indicadores</div><div class="ph">O que vamos medir em cada anúncio</div><div class="kp" id="caInd"></div></section>
+</div>
+
+<!-- ============ DESAFIO MINHA FARDA ============ -->
+<div data-v="dz" hidden>
+<style>.dzn{cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:0}.dzn:hover .big{text-decoration:underline}.dzl{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:280px;overflow:auto;font-size:13px}.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.cd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.cd.hoje{border-color:var(--red);box-shadow:0 0 0 2px #C0392B22}.cd h4{margin:0 0 6px;font-family:'Playfair Display',serif;font-size:15px}.ci{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}.ci input{margin-top:3px;width:16px;height:16px;accent-color:#5C3D2E}.ci.ok span.t{text-decoration:line-through;opacity:.55}.who{display:inline-block;font-size:10.5px;font-weight:700;background:#F2EDE6;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-top:2px}.prov{color:var(--red);font-size:10.5px}.fl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.fl button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}.fl button[aria-pressed=true]{background:#5C3D2E;color:#fff}.cal{display:block}.cms{display:flex;flex-wrap:wrap;gap:20px}.cm{width:280px;max-width:100%}.cm h4{text-transform:capitalize;margin:0 0 6px;font-family:'Playfair Display',serif;font-size:15px}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}.cg b{color:var(--mut);font-weight:600}.cdy{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9bdb3;font-size:12px}button.cdy{min-height:0;padding:0;cursor:pointer;color:#fff;font-weight:700;font-size:13px;line-height:1.1}button.cdy i{font-style:normal;font-size:10px;font-weight:600;opacity:.9}.cdy.red{background:#C0392B;border-color:#C0392B}.cdy.red.fut{background:#E8A39A;border-color:#E8A39A;color:#5C3D2E}.cdy.green{background:#2E7D4F;border-color:#2E7D4F}.cdy.today{outline:2px solid #1A1210;outline-offset:1px}.cdy.sel{box-shadow:0 0 0 3px #F2C14E}.cday{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px}.obs{display:flex;gap:6px;align-items:flex-start;margin:2px 0 10px 24px}.obs textarea{flex:1;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#FDFAF7;color:var(--ink);resize:vertical}.obs button{min-height:32px;font-size:12px;padding:0 10px;background:#fff;color:var(--red)}.cday h4{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:16px}</style>
+<style>.kcb{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}.kcb:hover,.kcb.on{border-color:var(--red);box-shadow:0 0 0 2px #c0392b22}.ddet{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;font-size:14px}.dh{margin:18px 0 8px;font-size:15px}.ddet .dh:first-child{margin-top:0;font-size:18px}table.dt{border-collapse:collapse;width:100%;font-size:13px}table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.dt th{color:var(--mut);font-weight:600;white-space:nowrap}.dwait{background:#FBF6F0;border:1px dashed #d8c6b6;border-radius:8px;padding:10px 12px;margin:8px 0;color:var(--mut)}.dl{margin:6px 0 0 18px;padding:0}.dl li{margin:4px 0}.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.mc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}.mc .big{font-size:26px;font-weight:700;color:var(--red)}.mbar{height:8px;background:#efe6dc;border-radius:6px;overflow:hidden;margin:6px 0}.mbar span{display:block;height:100%;background:var(--red)}#dzPgSel button{color:var(--ink)}#dzPgSel button[aria-pressed=true]{color:#fff}</style><nav class="dzNav"><a href="https://claude.ai/artifact/RvUjdQ2N7YXMrbkn6Pqtjf" target="_blank" rel="noopener">Todos os leads e quem abordar (Painel de Leads) ↗</a><button data-go="dzJorSec">Leads do Desafio, pessoa por pessoa</button><button data-go="dzMeta">Meta de R$ 100 mil</button><button data-go="dzInd">Indicadores farejadores</button><button data-go="dzCalSec">Calendário</button></nav><style>.dzNav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.dzNav a,.dzNav button{font:inherit;font-size:13px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}.dzNav a{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}</style><section class="pane"><div class="eyebrow">Marcos do lançamento</div><div class="ph" id="dzCd">Marcos do lançamento</div><div class="chain" id="dzMarcos"></div><p class="mini">Cada marco lê a tarefa do calendário. Só vira feito quando a tarefa for marcada depois de testada.</p><button id="dzAtu">Atualizar agora</button> <button id="dzGoCal">Ver o calendário de ações completo</button> <span class="mini" id="dzAuto">Atualiza sozinho a cada 2 minutos.</span></section>
+<section class="pane"><div class="eyebrow">Meta do lançamento</div><div class="ph">R$ 100 mil e 1.000 ingressos</div><div id="dzMeta"></div></section><section class="pane"><div class="eyebrow">Indicadores farejadores</div><div class="ph">Clique em um indicador para ver tudo o que está por trás</div><div class="kp" id="dzInd"></div><div id="dzDet" class="ddet" hidden></div></section><section class="pane"><div class="eyebrow">Movimento orgânico</div><div class="ph">Quanto estamos mexendo com o público</div><p class="mini">E-mails, Instagram, site e WhatsApp, só produção. Clique em um número para ver o detalhe.</p><div class="pk" id="mvK"></div><div class="dzl" id="mvL" hidden></div></section>
+<section class="pane"><div class="eyebrow">Orgânico x pago</div><div class="ph">Quem entrou, quem saiu e quem comprou</div><p class="mini">Pago = utm_medium paid. Orgânico = organic, dm, group ou email. Sem origem = chegou sem UTM. Clique em uma linha para ver as pessoas.</p><div class="fl" id="dzTouch2"></div><div class="tw"><table id="dzOP"><thead><tr><th>Entrada</th><th>Visitas</th><th>Cadastros</th><th>Ingresso</th><th>Bump</th><th>Mentoria</th><th>Saíram</th><th>Carrinho parado</th><th>Receita</th></tr></thead><tbody></tbody></table></div><div class="dzl" id="dzOPL" hidden></div><p class="mini">Saíram = reembolso, estorno ou cancelamento. Carrinho parado = pedido pendente que não foi pago. Descadastro do e-mail entra quando a régua de follow-up existir.</p></section>
+<section class="pane" id="dzJorSec"><div class="eyebrow">Super farejador · jornada por pessoa</div><div class="ph">Onde cada pessoa parou e o que fazer com ela</div><p class="mini">Junta cadastro no Radar, PDF, carrinho, compra, bump, boas-vindas, mentoria e saída, ligados pelo e-mail (que fica só no banco e aqui aparece mascarado). Clique numa etapa para ver as pessoas, as paradas há mais tempo primeiro.</p><div class="fl" id="jCan"></div><div class="pk" id="jEt"></div><p class="mini" id="jTempo"></p><div id="jLista"></div><p class="mini">Ainda depende de outras frentes: aberturas, cliques e descadastros da série de e-mails; entrada no grupo e na Farda Preta (o WhatsApp não informa entrada, só o clique); presença nas aulas (falta a plataforma); @ do Instagram (o Radar não pede).</p></section>
+<section class="pane"><div class="eyebrow">Quadro da operação</div><div class="ph">Hoje, atrasadas e o que espera decisão</div><div class="fl" id="dzAr"></div><div class="pk" id="dzQ"></div><div class="dzl" id="dzQL" hidden></div></section>
+<section class="pane"><div class="eyebrow">KPIs do lançamento</div><div class="ph">O que vamos acompanhar, com a meta de cada um</div><p class="mini">A coluna Agora vem do banco e se atualiza sozinha. Meta marcada como proposta ainda precisa do seu ok.</p><div class="tw"><table id="dzKpi"><thead><tr><th>Área</th><th>Indicador</th><th>Agora</th><th>Meta</th></tr></thead><tbody></tbody></table></div></section>
+<section class="pane"><div class="eyebrow">Farejador do tráfego</div><div class="ph">Da visita à mentoria, por origem</div><p class="mini">Conta só o ambiente de produção (testes ficam fora). Clique em um número para ver quem compõe.</p><div class="pk" id="dzT"></div><div class="dzl" id="dzTL" hidden></div>
+<h3 class="mini" style="margin:16px 0 6px;text-transform:uppercase;letter-spacing:.1em">Funil do lançamento</h3><div class="fun" id="dzFun"></div>
+<h3 class="mini" style="margin:16px 0 6px;text-transform:uppercase;letter-spacing:.1em">Por origem</h3><div class="fl" id="dzTouch"></div><div class="tw"><table id="dzOri"><thead><tr><th>Origem / meio</th><th>Cadastros</th><th>Ingressos</th><th>Bump</th><th>Mentoria</th><th>Receita</th></tr></thead><tbody></tbody></table></div>
+<div class="bgrid" style="margin-top:14px"><div><h3>Posts que mais trazem cadastro (utm_content)</h3><div id="dzPost"></div></div><div><h3>Carreira escolhida</h3><div id="dzCar"></div></div></div>
+<h3 class="mini" style="margin:16px 0 6px;text-transform:uppercase;letter-spacing:.1em">Cadastros por dia</h3><div id="dzDia"></div></section>
+<section class="pane"><div class="eyebrow">Saúde dos dados</div><div class="ph">Furos que atrapalham a leitura do tráfego</div><div id="dzPdfA"></div><div class="pk" id="dzS"></div><div class="dzl" id="dzSL" hidden></div></section>
+<section class="pane" id="dzCalSec"><div class="eyebrow">Desafio Minha Farda · 04 a 08/01/2027</div><div class="ph">Calendário de ações</div>
+<div class="note">Cada tarefa tem data, responsável e caixa para marcar. O que está marcado como <span class="prov">a confirmar</span> ainda é proposta. A ChatGPT traz a demanda de cada dia e eu lanço aqui.</div>
+<div class="fl" id="dzFl"></div><div id="dzCalMsg" class="mini"></div><div class="cal" id="dzCal"></div></section>
+<section class="pane"><div class="eyebrow">Números</div><div class="ph">Clique em um número para ver quem compõe</div><div class="pk" id="dzK"></div><div class="dzl" id="dzList" hidden></div></section>
+<section class="pane"><div class="eyebrow">Base já aquecida</div><div class="ph">Quem pode ouvir falar do desafio primeiro</div><p class="mini">Registro ao vivo das ações sobre a base. Atualiza sozinho a cada 2 minutos. Clique em um número para ver o detalhe.</p><div class="pk" id="dzBaseK"></div><div class="dzl" id="dzBaseL" hidden></div><div id="dzHoje"></div><div class="tw"><table id="dzBase"><thead><tr><th>Grupo</th><th>Pessoas</th><th>Como abordar</th><th>Já feito (ao vivo)</th></tr></thead><tbody></tbody></table></div><div class="note">A base de e-mail vem do banco, ao vivo. As outras linhas são o retrato do Painel de Leads em 17/12 até a ligação automática.</div></section>
+
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('pt-BR');
+const brl=n=>'R$ '+(Math.round(n*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const pct=(a,b)=>b?Math.round(a/b*100):null;
+const P=v=>v==null?'–':v+'%';
+const dt=s=>{if(!s)return'–';const [y,m,d]=String(s).slice(0,10).split('-');return `${d}/${m}`};
+const BIZUS=14.90;
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{if(tip.style.display==='block'){tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+12)+'px'}});
+function hov(el){el.querySelectorAll('[data-tip]').forEach(n=>{n.addEventListener('mouseenter',()=>{tip.innerHTML=n.dataset.tip;tip.style.display='block'});n.addEventListener('mouseleave',()=>tip.style.display='none');n.addEventListener('focus',()=>{tip.innerHTML=n.dataset.tip;tip.style.display='block'});n.addEventListener('blur',()=>tip.style.display='none')})}
+
+/* abas */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)});
+{const h=location.hash.slice(1);const b=document.querySelector(`#tabs button[data-t="${h}"]`);if(b)b.click();else document.querySelector('#tabs button[data-t="dz"]').click()}
+
+/* gráficos */
+function cols(el,rows,{h=150,lab=r=>r.l,val=r=>r.v,tipf}={}){
+ if(!rows.length){$(el).innerHTML='<p class="mini">Sem dados ainda.</p>';return}
+ const W=Math.max(260,rows.length*40),mx=Math.max(1,...rows.map(val)),bw=Math.min(28,W/rows.length-6),top=18,bot=22,ih=h-top-bot;
+ let s=`<svg class="col" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" style="max-width:100%" role="img" aria-label="gráfico de colunas"><line x1="0" x2="${W}" y1="${h-bot}" y2="${h-bot}" stroke="#E8DFD5"/>`;
+ rows.forEach((r,i)=>{const v=val(r),bh=v/mx*ih,x=i*(W/rows.length)+(W/rows.length-bw)/2,y=h-bot-bh;
+  s+=`<g tabindex="0" data-tip="${esc(tipf?tipf(r):lab(r)+': '+fmt(v))}"><rect x="${x-3}" y="${top}" width="${bw+6}" height="${ih}" fill="transparent"/>${v?`<rect class="b" x="${x}" y="${y}" width="${bw}" height="${Math.max(bh,2)}" rx="3"/>`:''}${v?`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" style="fill:#5C3D2E;font-weight:700">${fmt(v)}</text>`:''}<text x="${x+bw/2}" y="${h-6}" text-anchor="middle">${esc(lab(r))}</text></g>`});
+ $(el).innerHTML=`<div class="tw">${s}</svg></div>`;hov($(el))}
+function hbars(el,rows,lab,val,{hi,suf=''}={}){const mx=Math.max(1,...rows.map(val));$(el).innerHTML=rows.length?rows.map(r=>`<div class="step${hi&&hi(r)?' lem':''}"><span>${lab(r)}</span><div class="bar"><i style="width:${val(r)/mx*100}%;${hi&&hi(r)?'background:#1A1210;opacity:1':''}"></i></div><span class="num">${fmt(val(r))}${suf}</span></div>`).join(''):'<p class="mini">Sem dados ainda.</p>'}
+function funnel(el,steps){const mx=Math.max(1,steps[0].n);let worst=null;
+ $(el).innerHTML=steps.map((s,i)=>{let drop='';if(i){const prev=steps[i-1].n,lost=prev-s.n,c=pct(s.n,prev);if(prev&&(!worst||lost>worst.lost))worst={lost,name:s.l,i};drop=`<div></div><div class="drop">${prev?`${P(c)} seguiram · <b>${fmt(lost)} ficaram aqui</b>`:'sem gente na etapa anterior'}${s.h?' · '+s.h:''}</div>`}
+  return `${drop}<div class="fr" tabindex="0" data-tip="${esc(s.l)}: ${fmt(s.n)} pessoas"><span>${esc(s.l)}</span><div class="bar"><i style="width:${s.n/mx*100}%"></i></div><span class="num">${fmt(s.n)}</span></div>`}).join('');hov($(el));return worst}
+const chip=k=>k==='on'?'<span class="chip on">ao vivo</span>':k==='bad'?'<span class="chip bad">alerta</span>':'<span class="chip wait">aguardando</span>';
+function cards(el,list){$(el).innerHTML=list.map(c=>`<div class="kc"><div class="kn">${esc(c.n)} ${chip(c.s)}</div><div class="kv${c.v==null?' off':''}">${c.v==null?esc(c.w||'aguardando'):esc(c.v)}</div><div class="ke">${esc(c.e)}</div>${c.a?`<div class="ka">↳ ${esc(c.a)}</div>`:''}</div>`).join('')}
+const pk=(el,list)=>$(el).innerHTML=list.map(k=>`<div class="pkc"><span class="big">${esc(k.v)}</span><div class="pl">${esc(k.l)}</div><div class="ps">${esc(k.s||'')}</div></div>`).join('');
+const chain=(el,list)=>$(el).innerHTML=list.map(c=>`<div class="lnk"><b>${esc(c[0])}</b>${esc(c[1]||'')}</div>`).join('');
+function slider(el,defs,cb){$(el).innerHTML=defs.map(d=>`<label>${esc(d.l)} <span class="res" id="${d.id}v"></span><input type="range" id="${d.id}" min="${d.min}" max="${d.max}" step="${d.st||1}" value="${d.v}"><span class="mini">${esc(d.h||'')}</span></label>`).join('');
+ const run=()=>{const o={};defs.forEach(d=>{o[d.id]=+$(d.id).value;$(d.id+'v').textContent=d.f?d.f(o[d.id]):fmt(o[d.id])});cb(o)};defs.forEach(d=>$(d.id).addEventListener('input',run));run()}
+
+/* dados fixos (retrato) */
+const BZV={d:[['10/12',5],['11/12',5],['12/12',3],['13/12',4],['14/12',6],['15/12',0],['16/12',6],['17/12',1]],o:[['Sem origem (link colado)',18],['Instagram',6],['Facebook',4],['Bio (links)',2]],a:[['Celular',27],['Computador',3]]};
+const BZP={d:[11,14,4,3,4,22,15,8,13,9,1,4,1,2,3,26,32,44,22,13,18,23,10,16,14,24,5,10,5,11,7],p:[['Painel (dashboard)',190],['Login',146],['Início',137],['Pacote principal',130],['Trocar senha',91],['Deck mais estudado',35],['2º deck',33],['Jornada',26],['Estudar deck',21],['Esqueci a senha',20]],o:[['Sem origem',329],['Gmail (app)',27],['Google',10],['Gmail (web)',7],['Outlook',4],['Página de venda',2]]};
+
+const SQL=`select json_build_object(
+'vis',(select coalesce(json_agg(v),'[]') from (select visita_id, chegou_em, coalesce(utm_medium,'direto') meio, utm_source, clicou_comecar, deu_dados, viu_resultado, clicou_oferta, saiu_na_pergunta, concluiu from vw_avaliacao_visitas where coalesce(utm_source,'')<>'teste_claude' and coalesce(utm_medium,'')<>'verificacao') v),
+'av',(select coalesce(json_agg(a order by a.criado_em desc),'[]') from (select split_part(nome_completo,' ',1) nome, instagram, criado_em, ambiente, concluiu, prontidao, coalesce(utm_medium, case when ambiente='lovable' then 'lovable' else 'direto' end) meio, coalesce(consentimento_comercial,false) com, coalesce(cliques_oferta_pagina,0) cpag, coalesce(cliques_oferta_email,0) cmail, coalesce(comprou,false) comprou, comprou_em, pdf_status from avaliacoes where ambiente in ('producao','lovable')) a),
+'mc',(select coalesce(json_agg(c),'[]') from vw_connect_rate_manychat c where automacao<>'teste_claude'),
+'tempo',(select coalesce(json_agg(t order by passo),'[]') from vw_avaliacao_tempo_pergunta t),
+'mail',(select coalesce(json_agg(e),'[]') from (select etapa, count(*) filter (where status='enviado') env, count(*) filter (where aberturas>0) abriu, count(*) filter (where cliques>0) clicou, count(*) filter (where compra_atribuida) compras from envios_email group by 1) e),
+'site',(select coalesce(json_agg(s),'[]') from vw_site_resumo s),
+'sclk',(select coalesce(json_agg(s order by cliques desc),'[]') from vw_site_cliques s),
+'sori',(select coalesce(json_agg(s order by visitas desc),'[]') from vw_site_origem s),
+'meta',json_build_object('linhas',(select count(*) from meta_insights_diario),'msg',(select mensagem from meta_execucoes order by id desc limit 1))) x`;
+const parse=r=>{let t=(r?.content||[]).map(c=>c.text||'').join('\n');let p=r?.payload;if(!t)t=typeof p==='string'?p:JSON.stringify(p??'');try{const o=JSON.parse(t);if(typeof o?.result==='string')t=o.result;else if(Array.isArray(o))return o}catch(_){}const m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('sem dados');return JSON.parse(m[0])};
+let D=null;
+const ORIG={manychat:'ManyChat (novo seguidor)',bio:'Bio do Instagram',lovable:'Avaliação antiga (Lovable)',direto:'Sem origem',anuncio:'Anúncio Meta'};
+const on=o=>ORIG[o]||o;
+
+function renderAv(){
+ const A=D.av,V=D.vis,M=D.mc;
+ const tot=A.length,con=A.filter(a=>a.concluiu).length,q=A.filter(a=>+a.prontidao>=70).length,clk=A.filter(a=>a.cpag+a.cmail>0).length,buy=A.filter(a=>a.comprou).length;
+ const mcClk=M.length,mcLoad=M.filter(m=>m.pagina_carregou).length;
+ pk('avK',[{v:fmt(tot),l:'Avaliações feitas',s:`${fmt(con)} terminaram (${P(pct(con,tot))})`},{v:fmt(q),l:'Leads quentes',s:`prontidão 70+ · ${P(pct(q,con))} de quem terminou`},{v:P(pct(mcLoad,mcClk)),l:'Connect rate do ManyChat',s:`${mcLoad} de ${mcClk} cliques abriram a página`},{v:brl(buy*BIZUS),l:'Faturamento gerado',s:`${buy} compra(s) dos Bizus · ${clk} clicaram na oferta`}]);
+ chain('avChain',[['Conteúdo / anúncio','traz a pessoa'],['Clique','ManyChat, bio, anúncio'],['Avaliação','18 perguntas'],['Prontidão','70+ = quente'],['Venda','Bizus R$ 14,90 ou Mentoria']]);
+ const vv=V.length;
+ funnel('avCon',[{l:'Clicou no link do ManyChat',n:mcClk},{l:'A página abriu',n:mcLoad,h:'é o connect rate'}]);
+ const w=funnel('avFun',[{l:'Visitas (todas as origens)',n:vv},{l:'Clicou em começar',n:V.filter(v=>v.clicou_comecar).length},{l:'Deixou o contato',n:V.filter(v=>v.deu_dados).length},{l:'Viu o resultado',n:V.filter(v=>v.viu_resultado).length},{l:'Clicou na oferta',n:V.filter(v=>v.clicou_oferta).length+A.filter(a=>a.cmail>0).length},{l:'Comprou',n:buy}]);
+ $('avFunNote').innerHTML=`<div class="note"><b>Leitura:</b> ${vv<20?'ainda são poucas pessoas para conclusões firmes, mas o desenho já aparece. ':''}${V.filter(v=>!v.concluiu&&v.clicou_comecar).length?'Algumas pessoas param no meio das perguntas. ':'Quem começa, termina: ninguém abandonou no meio das perguntas. '}${V.filter(v=>!v.clicou_comecar).length?`${V.filter(v=>!v.clicou_comecar).length} pessoa(s) abriram e saíram na tela inicial sem começar. `:''}O gargalo está <b>depois do resultado</b>: ${w?`a maior perda é em "${esc(w.name)}"`:'na oferta'}. <b>Ação:</b> reforçar a passagem do resultado para a oferta (o botão "Quero transformar meu diagnóstico em ação") e conferir se o checkout abre no celular. Efeito provável: cada 1% a mais de cliques na oferta vira venda direto, sem precisar de mais tráfego.</div>`;
+ /* tendência */
+ const byD={};V.forEach(v=>{const d=String(v.chegou_em).slice(0,10);(byD[d]??={t:0,o:{}}).t++;byD[d].o[v.meio]=(byD[d].o[v.meio]||0)+1});
+ cols('avDia',Object.keys(byD).sort().map(d=>({l:dt(d),v:byD[d].t,o:byD[d].o})),{tipf:r=>`${r.l}: ${r.v} visitas<br>`+Object.entries(r.o).map(([k,n])=>`${esc(on(k))}: ${n}`).join('<br>')});
+ /* tempo */
+ const T=D.tempo;const mxT=Math.max(0,...T.map(t=>+t.mediana_seg));
+ hbars('avTempo',T,t=>`${t.passo+1}. ${esc(t.pergunta)}`,t=>+t.mediana_seg,{hi:t=>+t.mediana_seg===mxT,suf:'s'});
+ const ab={};V.filter(v=>!v.concluiu&&v.clicou_comecar&&v.saiu_na_pergunta).forEach(v=>ab[v.saiu_na_pergunta]=(ab[v.saiu_na_pergunta]||0)+1);
+ $('avAband').innerHTML=Object.keys(ab).length?`<div class="note"><b>Abandono:</b> ${Object.entries(ab).map(([k,n])=>`${esc(k)}: ${n}`).join(' · ')}</div>`:`<div class="note"><b>Abandono por pergunta: zero até agora.</b> A pergunta do SONHO é a mais demorada (${fmt(mxT)}s), e isso é bom: é onde a pessoa se compromete com o próprio objetivo.</div>`;
+ /* origem */
+ const G={};A.forEach(a=>{const g=G[a.meio]??={n:0,c:0,q:0,p:[],b:0};g.n++;if(a.concluiu)g.c++;if(+a.prontidao>=70)g.q++;if(a.prontidao!=null)g.p.push(+a.prontidao);if(a.comprou)g.b++});
+ $('avOrig').tBodies[0].innerHTML=Object.entries(G).sort((a,b)=>b[1].n-a[1].n).map(([k,g])=>`<tr><td>${esc(on(k))}</td><td>${g.n}</td><td>${g.c}</td><td>${g.q} (${P(pct(g.q,g.c))})</td><td>${g.p.length?fmt(g.p.reduce((a,b)=>a+b,0)/g.p.length):'–'}</td><td>${g.b}</td><td>${brl(g.b*BIZUS)}</td></tr>`).join('');
+ /* pessoas */
+ $('avLeads').innerHTML=`<div class="lead h"><span>Pessoa</span><span>Quando</span><span>Origem</span><span>Prontidão</span><span>Oferta</span></div>`+A.slice(0,15).map(a=>`<div class="lead"><span><b>${esc(a.nome||'–')}</b> ${a.instagram?`<span class="mini">@${esc(String(a.instagram).replace(/^@/,''))}</span>`:''}</span><span>${dt(a.criado_em)}</span><span>${esc(on(a.meio))}</span><span>${a.prontidao==null?'–':`<b style="color:${+a.prontidao>=70?'#C0392B':'inherit'}">${fmt(+a.prontidao)}</b>`}</span><span>${a.comprou?'comprou':a.cpag+a.cmail?'clicou':a.com?'aceitou oferta':'sem aceite'}</span></div>`).join('');
+ /* simulador */
+ const rc=pct(con,tot)||80,rq=pct(q,con)||15;
+ slider('avSim',[{id:'sV',l:'Visitas por mês na avaliação',min:50,max:5000,st:50,v:500,h:'mais conteúdo com palavra do ManyChat e anúncio aumentam isto'},{id:'sC',l:'% que termina',min:20,max:100,v:Math.min(95,rc),f:v=>v+'%',h:`hoje: ${P(pct(con,tot))}`},{id:'sQ',l:'% que sai quente (70+)',min:5,max:50,v:rq,f:v=>v+'%',h:`hoje: ${P(pct(q,con))}. Sobe com público mais qualificado`},{id:'sB',l:'% que compra os Bizus',min:1,max:20,v:5,f:v=>v+'%',h:'estimativa até termos vendas reais'},{id:'sM',l:'% dos quentes que fecham mentoria',min:1,max:40,v:10,f:v=>v+'%',h:'estimativa; depende do seu atendimento'}],o=>{
+  const c=o.sV*o.sC/100,qq=c*o.sQ/100,b=(c-qq)*o.sB/100,m=qq*o.sM/100,rb=b*BIZUS,rm=m*1497;
+  chain('avSimOut',[[fmt(o.sV)+' visitas',''],[fmt(c)+' terminam',''],[fmt(qq)+' quentes',''],[fmt(b)+' Bizus',brl(rb)],[fmt(m)+' mentorias',brl(rm)+' (semestral)'],[brl(rb+rm),'por mês']]);
+  $('avSimNote').textContent=`Para a meta de R$ 100 mil, com estas taxas, você precisaria de cerca de ${fmt(100000/((o.sC/100)*((o.sQ/100)*(o.sM/100)*1497+(1-o.sQ/100)*(o.sB/100)*BIZUS)))} visitas por mês na avaliação. Repare: subir a % de quentes ou de fechamento mexe mais no resultado do que só trazer mais gente.`});
+ /* indicadores */
+ cards('avInd',[
+  {n:'Connect rate',s:'on',v:P(pct(mcLoad,mcClk)),e:'Dos cliques no link, quantos realmente abriram a página.',a:'Abaixo de 80%: página lenta ou link quebrado. Afeta tudo depois.'},
+  {n:'Taxa de início',s:'on',v:P(pct(V.filter(v=>v.clicou_comecar).length,vv)),e:'De quem abriu a página, quantos clicaram em começar.',a:'Mede se a primeira tela convence.'},
+  {n:'Conclusão',s:'on',v:P(pct(con,tot)),e:'De quem começou, quantos terminaram as 18 perguntas.',a:'Abaixo de 60%: avaliação longa demais.'},
+  {n:'Abandono por pergunta',s:'on',v:Object.keys(ab).length?Object.keys(ab).length+' perguntas':'zero',e:'Em qual pergunta a pessoa desiste.'},
+  {n:'Tempo na avaliação',s:'on',v:fmt(T.reduce((a,t)=>a+(+t.mediana_seg||0),0)/60)+' min',e:'Soma das medianas de cada pergunta.'},
+  {n:'% de leads quentes',s:'on',v:P(pct(q,con)),e:'Quem sai com prontidão 70+. É o lead que compra mentoria.',a:'É o número que mais mexe no faturamento.'},
+  {n:'Clique na oferta',s:'on',v:P(pct(clk,con)),e:'De quem viu o resultado, quantos clicaram para comprar.'},
+  {n:'Custo por lead quente',s:'wait',w:'aguardando token Meta',e:'Quanto o anúncio gastou para trazer cada lead 70+.',a:'O número mais importante para saber se o anúncio se paga.'},
+  {n:'Tempo até a compra',s:A.some(a=>a.comprou)?'on':'wait',w:'sem compras ainda',e:'Horas entre terminar a avaliação e comprar.'},
+  {n:'Receita por origem',s:'on',v:brl(buy*BIZUS),e:'Quanto cada canal gerou em dinheiro. Veja a tabela Origem.'},
+  {n:'UTM por anúncio',s:'wait',w:'parâmetros não aplicados',e:'Etiqueta em cada anúncio para saber qual trouxe cada pessoa.',a:'Aplicar quando o token sair.'},
+  {n:'Qualidade do Pixel (EMQ)',s:'wait',w:'aguardando token Meta',e:'Nota de 0 a 10 dos dados que a Meta recebe. Acima de 6 o anúncio otimiza melhor.'}]);
+}
+
+function renderBo(){
+ const A=D.av,con=A.filter(a=>a.concluiu),com=con.filter(a=>a.com),cp=A.filter(a=>a.cpag>0).length,cm=A.filter(a=>a.cmail>0).length,buy=A.filter(a=>a.comprou).length;
+ pk('boK',[{v:brl(buy*BIZUS),l:'Faturamento',s:`${buy} venda(s) atribuída(s)`},{v:fmt(com.length),l:'Viram a oferta',s:'terminaram a avaliação e aceitaram ofertas'},{v:fmt(cp+cm),l:'Cliques para o checkout',s:`${cp} na página · ${cm} no e-mail`},{v:'R$ 14,90',l:'Preço',s:'menos de 50 centavos por dia'}]);
+ chain('boChain',[['Oferta vista','fim da avaliação ou e-mail'],['Clique','abre o checkout Tutory'],['Pagamento','Pix ou cartão'],['Acesso','login Tutory']]);
+ funnel('boFun',[{l:'Terminaram a avaliação',n:con.length},{l:'Aceitaram receber oferta',n:com.length},{l:'Clicaram (página ou e-mail)',n:A.filter(a=>a.cpag+a.cmail>0).length},{l:'Compraram',n:buy}]);
+ $('boNote').innerHTML=`<div class="note"><b>Furo:</b> a compra feita na Tutory ainda não volta automaticamente para cá, então a venda pode ter acontecido e não aparecer. <b>Ação:</b> ligar o aviso de venda da Tutory (webhook) ao banco, ou eu cruzo pela planilha Vendas ANSP. Sem isso não dá para saber qual e-mail vendeu.</div>`;
+ const ET={bv0:'Boas-vindas',bv3:'Boas-vindas dia 3',d1:'Dia 1',d3:'Dia 3',d5:'Dia 5 (Antes da Farda)',d7:'Dia 7'};
+ const Mx=D.mail.sort((a,b)=>String(a.etapa).localeCompare(String(b.etapa)));
+ $('boMail').innerHTML=Mx.length?`<div class="tw"><table><thead><tr><th>E-mail</th><th>Enviados</th><th>Abriram</th><th>Clicaram</th><th>Venderam</th></tr></thead><tbody>${Mx.map(m=>`<tr><td>${esc(ET[m.etapa]||m.etapa)}</td><td>${m.env}</td><td>${m.abriu} (${P(pct(m.abriu,m.env))})</td><td>${m.clicou} (${P(pct(m.clicou,m.env))})</td><td>${m.compras}</td></tr>`).join('')}</tbody></table></div><p class="mini">O e-mail do PDF (devolutiva) foi enviado para ${A.filter(a=>a.pdf_status==='enviado').length} pessoas e é contado na avaliação.</p>`:'<p class="mini">Nenhum e-mail enviado ainda.</p>';
+ slider('boSim',[{id:'bV',l:'Pessoas que veem a oferta por mês',min:20,max:3000,st:10,v:300,h:'vem da avaliação, e-mails, bio e anúncios'},{id:'bC',l:'% que clica',min:1,max:60,v:Math.max(5,pct(A.filter(a=>a.cpag+a.cmail>0).length,com.length)||15),f:v=>v+'%',h:'sobe com prova e urgência na oferta'},{id:'bK',l:'% do checkout que paga',min:5,max:80,v:30,f:v=>v+'%',h:'estimativa; checkout simples e Pix ajudam'}],o=>{
+  const c=o.bV*o.bC/100,b=c*o.bK/100;chain('boSimOut',[[fmt(o.bV)+' veem',''],[fmt(c)+' clicam',''],[fmt(b)+' compram',''],[brl(b*BIZUS),'por mês']]);
+  $('boSimNote').textContent=`Cada comprador dos Bizus é um aluno que já confiou em você com dinheiro: é o melhor público para a mentoria depois.`});
+ cards('boInd',[{n:'Faturamento',s:'on',v:brl(buy*BIZUS),e:'Vendas atribuídas × R$ 14,90.'},{n:'Clique na oferta',s:'on',v:P(pct(A.filter(a=>a.cpag+a.cmail>0).length,com.length)),e:'De quem viu a oferta, quantos clicaram.'},{n:'Conversão do checkout',s:'wait',w:'ligar vendas Tutory',e:'De quem abriu o checkout, quantos pagaram.'},{n:'E-mail que vendeu',s:'wait',w:'ligar vendas Tutory',e:'Qual e-mail da régua trouxe cada venda.'},{n:'Tempo até a compra',s:'wait',w:'sem compras ainda',e:'Horas entre ver a oferta e pagar.'},{n:'Custo por venda (anúncio)',s:'wait',w:'aguardando token Meta',e:'Quanto o anúncio gasta para cada Bizus vendido. Precisa ser menor que R$ 14,90 ou virar mentoria depois.'}]);
+}
+
+function renderBz(){
+ pk('bzK',[{v:'30',l:'Visitas na página de venda',s:'de 10 a 17/12'},{v:'9s',l:'Tempo médio na venda',s:'53% saem sem tocar'},{v:'394',l:'Pessoas na plataforma',s:'últimos 30 dias'},{v:'1min37',l:'Tempo médio na plataforma',s:'3,8 telas por visita'}]);
+ cols('bzVd',BZV.d.map(([l,v])=>({l,v})));
+ const lst=(el,a)=>hbars(el,a,r=>esc(r[0]),r=>r[1]);lst('bzVo',BZV.o);lst('bzVa',BZV.a);
+ const d0=new Date('2026-11-17T12:00:00Z');cols('bzPd',BZP.d.map((v,i)=>{const d=new Date(d0.getTime()+i*864e5);return{l:String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0'),v}}),{h:160});
+ lst('bzPp',BZP.p);lst('bzPo',BZP.o);
+ cards('bzInd',[{n:'Tempo na página de venda',s:'bad',v:'9s',e:'Quanto a pessoa fica antes de decidir.',a:'Meta: passar de 30s.'},{n:'Saída sem interação',s:'bad',v:'53%',e:'Quem chega e vai embora sem tocar em nada.'},{n:'Cliques no botão da bio',s:'wait',w:'farejador na bio',e:'Quantas pessoas tocam em "Bizuraço" na bio.'},{n:'Conversão da página',s:'wait',w:'farejador + vendas',e:'De quem visita, quantos compram.'},{n:'Travas de login',s:'bad',v:'111',e:'Acessos a trocar/esqueci a senha em 30 dias.',a:'Aluna que não entra não renova.'},{n:'Alunas ativas por dia',s:'on',v:'~13',e:'Média de pessoas por dia na plataforma em 30 dias.'},{n:'Faturamento',s:'wait',w:'ligar vendas Tutory',e:'Planos mensal e anual.'}]);
+}
+
+function renderMi(){
+ pk('miK',[{v:'123',l:'Visitantes no site',s:'Hostinger, últimos dias (+62%)'},{v:'R$ 897',l:'Trimestral',s:'12x de R$ 91,14'},{v:'R$ 1.497',l:'Semestral',s:'12x de R$ 152,11'},{v:'R$ 2.497',l:'Anual',s:'12x de R$ 253,71'}]);
+ chain('miChain',[['Conteúdo','autoridade'],['Avaliação','prontidão 70+'],['WhatsApp ou página','conversa com você'],['Mentoria','R$ 897 a 2.497']]);
+ const need=[['Só trimestral',897],['Só semestral',1497],['Só anual',2497]].map(([l,p])=>[l,Math.ceil(100000/p)]);
+ hbars('miMeta',need,r=>esc(r[0]),r=>r[1],{suf:' vendas'});
+ $('miMeta').insertAdjacentHTML('beforeend',`<div class="note"><b>Como um número puxa o outro:</b> 67 vendas semestrais por mês. Se 1 em cada 10 leads quentes fecha, você precisa de 670 quentes. Se 15% de quem termina a avaliação sai quente, são cerca de 4.500 avaliações por mês. Por isso a % de quentes e o seu fechamento valem mais que volume.</div>`);
+ cards('miInd',[{n:'Página de vendas',s:'bad',v:'invadida',e:'Spam escondido e erro no WordPress. Em limpeza.'},{n:'Cliques no botão da bio',s:'wait',w:'farejador na bio',e:'Quantas pessoas tocam em "Mentoria Individual Pro".'},{n:'Tempo e rolagem na página',s:'wait',w:'farejador no site',e:'Até onde a pessoa lê. Se ninguém chega aos preços, o problema é o topo.'},{n:'Cliques nos planos',s:'wait',w:'farejador no site',e:'Qual plano é mais clicado.'},{n:'Leads quentes do mês',s:'on',v:String(D.av.filter(a=>+a.prontidao>=70).length),e:'Da avaliação, prontos para a mentoria.'},{n:'Faturamento',s:'wait',w:'ligar planilha de vendas',e:'Vendas da mentoria por mês.'}]);
+}
+
+function renderPg(){
+ const S=Object.fromEntries((D.site||[]).map(s=>[s.site,s]));
+ const rows=[['Avaliação gratuita','avaliacao.camilaquindere.com','GitHub','no ar','completo (próprio)','sim'],['Links da bio','links.camilaquindere.com','GitHub','no ar',S.bio?'ao vivo':'pronto para instalar','sim'],['Página de vendas da mentoria','camilaquindere.com','Hostinger (WordPress)','invadida · em limpeza','depois da limpeza','não'],['Quiz antigo','quiz.camilaquindere.com','Hostinger','no ar',S.quiz?'ao vivo':'pronto para instalar','não'],['App','app.camilaquindere.com','Hostinger','fora do ar (certificado)','–','–'],['Bizuraço (venda)','bizuraco-memoria-policial.lovable.app','Lovable','no ar','pronto para instalar','?'],['Bizuraço (plataforma)','Bizuraço Carreiras Policiais','Lovable','no ar','pronto para instalar','?']];
+ const PXI={'Avaliação gratuita':'tem pixel · ID a confirmar','Links da bio':'828167902882228 · Pixel Camila Quinderé (confirmado no Events Manager)','Bizuraço (venda)':'sem pixel (só um comentário no código)','Bizuraço (plataforma)':'sem pixel'};
+ rows.forEach(r=>{if(PXI[r[0]])r[5]=PXI[r[0]]});
+ [['Guia PPPE (PP Pernambuco)','Lovable (conta do Nunes)','no ar','–','sem pixel'],['40 Aprendizados','Lovable (conta do Nunes)','no ar','–','2432054160639482 · dono a confirmar'],['Seu sonho cabe na sua vida','Lovable (conta do Nunes)','no ar','–','2432054160639482 · dono a confirmar'],['Rotina blindada de estudo','Lovable (conta do Nunes)','no ar','–','2432054160639482 · dono a confirmar'],['Como começar a estudar','Lovable (conta do Nunes)','no ar','–','2432054160639482 · dono a confirmar'],['E-book Close Friends','Lovable (conta do Nunes)','no ar','–','2432054160639482 · dono a confirmar'],['Missão Farda Preta (captação)','Lovable (conta do Nunes)','no ar','–','dispara Lead, mas sem pixel instalado'],['Readiness Compass (avaliação antiga)','Lovable (conta do Nunes)','no ar','–','campo do pixel vazio'],['Páginas antigas: PP MA, PC PR, PP RS, PM SC, PP RN, Redação do Zero, LP Flashcards, Aprovação Com Propósito','Lovable (conta do Nunes)','no ar','–','sem pixel']].forEach(r=>rows.push(r));
+ $('pgT').closest('.pane').insertAdjacentHTML('beforeend','<div class="note"><b>Retrato de 17/12, lido do código de cada página.</b> Pixel padrão da empresa: 828167902882228 (Pixel Camila Quinderé, no portfólio dela). O pixel 2432054160639482 aparece em 5 páginas e ainda não confirmei de quem é. Ao abrir o Gerenciador de Eventos dele, a Meta mostrou "Seu acesso à publicidade foi restringido", o que também pode explicar por que os anúncios não rodam.</div>');
+ $('pgT').tBodies[0].innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="l">${esc(r[1])}<br><span class="mini">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join('');
+ if(!D.site.length){$('pgLive').innerHTML='<p class="mini">O farejador está pronto no banco. Os números aparecem aqui assim que ele for colocado nas páginas, o que só faço com o seu ok.</p>';return}
+ $('pgLive').innerHTML=`<div class="tw"><table><thead><tr><th>Página</th><th>Visitas</th><th>Tempo (mediana)</th><th>Rolagem média</th><th>Clicaram</th><th>Saíram em 10s</th></tr></thead><tbody>${D.site.map(s=>`<tr><td>${esc(s.site)}</td><td>${fmt(+s.visitas)}</td><td>${fmt(+s.mediana_seg)}s</td><td>${fmt(+s.rolagem_media)}%</td><td>${P(+s.pct_clicou)}</td><td>${P(+s.pct_saiu_10s)}</td></tr>`).join('')}</tbody></table></div><div class="bgrid"><div><h3>Onde mais clicam</h3><div id="pgC"></div></div><div><h3>De onde vêm</h3><div id="pgO"></div></div></div>`;
+ hbars('pgC',D.sclk.slice(0,12),r=>`${esc(r.alvo)} <span class="mini">${esc(r.site)}</span>`,r=>+r.cliques);
+ hbars('pgO',D.sori.slice(0,10),r=>`${esc(r.origem)} <span class="mini">${esc(r.site)}</span>`,r=>+r.visitas);
+}
+
+function renderCa(){
+ const ok=+D.meta.linhas>0;
+ $('caAlert').innerHTML=ok?`<b>Ao vivo:</b> ${fmt(+D.meta.linhas)} linhas de anúncios no banco.`:`<b>Aguardando o token da Meta.</b> O robô tenta todo dia às 6h e responde: "${esc(D.meta.msg||'sem execução')}". Quando você salvar o token, esta aba se preenche sozinha com os últimos 90 dias.`;
+ chain('caChain',[['CPM','custo para aparecer'],['Hook rate','para nos 3 primeiros segundos'],['Hold rate','assiste até o fim'],['CTR','clica'],['Connect rate','a página abre'],['Lead quente','prontidão 70+'],['Venda','Bizus ou mentoria']]);
+ cards('caInd',[{n:'CPM',s:'wait',w:'aguardando token',e:'Quanto custa aparecer 1.000 vezes.',a:'Alto: público pequeno ou concorrido.'},{n:'Hook rate',s:'wait',w:'aguardando token',e:'% que para nos 3 primeiros segundos do vídeo.',a:'Abaixo de 25%: troque o começo do vídeo.'},{n:'Hold rate',s:'wait',w:'aguardando token',e:'% que assiste até o fim.',a:'Baixo: o meio do vídeo cansa.'},{n:'CTR',s:'wait',w:'aguardando token',e:'% de quem viu e clicou.',a:'Abaixo de 1%: a chamada não convence.'},{n:'Frequência',s:'wait',w:'aguardando token',e:'Quantas vezes a mesma pessoa viu o anúncio.',a:'Acima de 3 na semana: fadiga, hora de trocar o criativo.'},{n:'Custo por lead quente',s:'wait',w:'aguardando token',e:'Gasto ÷ leads com prontidão 70+.',a:'Compare com o que um quente gera em vendas.'},{n:'EMQ do Pixel',s:'wait',w:'aguardando token',e:'Nota da qualidade dos dados enviados à Meta.'},{n:'UTM por anúncio',s:'wait',w:'parâmetros a aplicar',e:'utm_source=meta&utm_medium=anuncio&utm_campaign={{campaign.name}}&utm_content={{ad.id}}'}]);
+}
+
+/* ===== Desafio ===== */
+let DZ={cal:[],radar:[]},dzDia=null;const DZW='aaqkaxvqqlbyfodwlyht';let dzFase='Todas',dzMcp=null;
+const ymd=d=>d.toISOString().slice(0,10);
+const dzSql=async q=>parse(await dzMcp.callTool('Supabase','execute_sql',{project_id:DZW,query:q}));
+async function dzLoad(){try{dzMcp=await claude.use('mcp');if(!dzMcp)return;
+ const r=await dzSql(`select json_build_object('cal',(select coalesce(json_agg(c order by data,id),'[]') from desafio_calendario c where c.ativo),'radar',(select coalesce(json_agg(r order by criado_em desc),'[]') from (select split_part(l.name,' ',1) nome,l.career car,coalesce(l.marketing_email,false) cons,l.lp_id lp,l.created_at criado_em,l.first_touch ft,l.last_touch lt,l.pdf_status pdf,l.pdf_error is not null perr,c.ingresso_status ing,c.bump_status bump,c.mentoria_status ment,(select coalesce(sum(p.valor_bruto),0) from dmf_pedido_eventos p where lower(p.email)=lower(l.email) and p.ambiente='producao' and lower(p.status) in ('aprovado','approved','paid','pago','completo')) rec from dmf_radar_leads l left join dmf_compradores c on lower(c.email)=lower(l.email) and c.ambiente='producao' where l.ambiente='producao') r),'sem',(select coalesce(json_agg(s),'[]') from (select c.ingresso_status ing,c.bump_status bump,c.mentoria_status ment,c.criado_em from dmf_compradores c where c.ambiente='producao' and not exists(select 1 from dmf_radar_leads l where lower(l.email)=lower(c.email) and l.ambiente='producao')) s),'conf',(select count(*) from dmf_compradores where ambiente='producao' and confirmacao_erro is not null),'ped',(select coalesce(json_agg(p),'[]') from (select coalesce(tipo,produto,'?') tp,lower(coalesce(status,'?')) st,count(*) n,coalesce(sum(valor_bruto),0) v from dmf_pedido_eventos where ambiente='producao' group by 1,2) p),'vis',(select json_build_object('n',count(distinct visita_id),'pg',(select coalesce(json_agg(g),'[]') from (select pagina,count(distinct visita_id) n from site_eventos where site ilike '%radar%' or pagina ilike '%/desafio%' or pagina ilike '%/radar%' group by 1 order by 2 desc limit 10) g)) from site_eventos where site ilike '%radar%' or pagina ilike '%/desafio%' or pagina ilike '%/radar%'),'gasto',(select coalesce(sum(gasto),0) from meta_insights_diario where nivel in ('campanha','campaign') and (campanha_nome ilike '%dmf%' or campanha_nome ilike '%farda%')),'pdfq',json_build_object('pend',(select count(*) from dmf_radar_leads where ambiente='producao' and pdf_status in ('pendente','falhou') and pdf_attempts<5),'hoje',(select count(*) from dmf_radar_leads where pdf_sent_at >= date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo'),'teto',(select valor from config_privada where chave='radar_teto_diario'),'def',(select count(*) from dmf_radar_leads where ambiente='producao' and pdf_attempts>=5 and pdf_status<>'enviado')),'vm',(select coalesce(json_object_agg(m,n),'{}') from (select coalesce(utm_medium,'') m,count(distinct visita_id) n from site_eventos where site='radar.camilaquindere.com' group by 1) z),'kp',json_build_object('vdes',(select count(distinct visita_id) from site_eventos where site='radar.camilaquindere.com' and pagina in ('/desafio/','/desafio/mulheres/')),'vrad',(select count(distinct visita_id) from site_eventos where site='radar.camilaquindere.com' and pagina='/radar/'),'ckc',(select count(distinct visita_id) from site_eventos where site='radar.camilaquindere.com' and tipo='clique' and dados->>'destino' ilike '%tutory%'),'rol',(select round(avg(valor)) from site_eventos where site='radar.camilaquindere.com' and tipo='saiu'),'tmp',(select percentile_cont(0.5) within group (order by valor) from site_eventos where site='radar.camilaquindere.com' and tipo='tempo'),'cel',(select count(distinct visita_id) filter (where dispositivo='celular') from site_eventos where site='radar.camilaquindere.com'),'wa',(select count(*) from dmf_radar_leads where ambiente='producao' and marketing_whatsapp),'bv',(select count(*) from dmf_compradores where ambiente='producao' and boas_vindas_acessos>0)),'jor',(select coalesce(json_agg(j order by entrada_em desc),'[]') from (select nome,email_mask,carreira,ft,lt,cadastro_em,pdf_status,ingresso_status,ingresso_em,bump_status,mentoria_status,mentoria_em,boas_vindas_primeiro_em,primeiro_pedido,abandono,pix_pendente,entrada_em from dmf_jornada) j),'mov',json_build_object('em',(select json_build_object('radar_t',count(*) filter (where pdf_sent_at is not null),'radar_h',count(*) filter (where pdf_sent_at>=date_trunc('day',now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo'),'radar_7',count(*) filter (where pdf_sent_at>now()-interval '7 days')) from dmf_radar_leads where ambiente='producao'),'conf',(select json_build_object('t',count(*) filter (where confirmacao_enviada_em is not null),'s7',count(*) filter (where confirmacao_enviada_em>now()-interval '7 days')) from dmf_compradores where ambiente='producao'),'serie',(select coalesce(json_agg(x),'[]') from (select peca, count(*) filter (where status='enviado') env, count(*) filter (where status<>'enviado') outros, max(enviado_em) ult from dmf_email_envios group by 1 order by 1) x),'cont',(select json_build_object('n',count(*),'des',count(*) filter (where descadastro_em is not null),'bounce',count(*) filter (where bounce_em is not null)) from dmf_email_contatos),'ig',(select coalesce(json_agg(x),'[]') from (select palavra, count(*) n, count(distinct ig_username) pessoas, count(*) filter (where comentado_em>now()-interval '1 day') h24 from ig_comentarios group by 1) x),'igf',(select json_build_object('pessoas',count(*),'cad',count(*) filter (where cadastrou_radar)) from ig_funil_comentarios),'igd',(select coalesce(json_agg(x order by data),'[]') from (select data,novos_seguidores,alcance,visitas_perfil,cliques_link from ig_conta_diario where data>current_date-8) x),'igv',(select count(distinct visita_id) from site_eventos where site='radar.camilaquindere.com' and utm_source='instagram'),'wa',(select count(*) from dmf_radar_leads where ambiente='producao' and marketing_whatsapp),'bv',(select count(*) from dmf_compradores where ambiente='producao' and boas_vindas_acessos>0),'bs',(select coalesce(json_agg(x),'[]') from (select coalesce(nullif(plataformas,''),origem,'?') o,count(*) n,count(*) filter (where descadastro_em is not null) d,count(*) filter (where bounce_em is not null) b from dmf_email_contatos group by 1 order by 2 desc) x),'env',(select coalesce(json_agg(x),'[]') from (select peca,coalesce(canal,'') canal,status,count(*) n,max(enviado_em) ult,count(*) filter (where enviado_em>=date_trunc('day',now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo') hoje from dmf_email_envios group by 1,2,3) x),'eret',(select coalesce(json_agg(x),'[]') from (select coalesce(utm_content,'(sem utm_content)') c,count(distinct visita_id) v,count(distinct visita_id) filter (where tipo='clique' and dados->>'destino' ilike '%tutory%') ck,count(distinct visita_id) filter (where tipo='form') fm from site_eventos where site='radar.camilaquindere.com' and utm_source='email' group by 1) x),'ecad',(select coalesce(json_agg(x),'[]') from (select coalesce(l.last_touch->>'utm_content',l.last_touch->>'content','(sem utm_content)') c,count(*) n,count(*) filter (where c.ingresso_status='aprovado') i from dmf_radar_leads l left join dmf_compradores c on lower(c.email)=lower(l.email) and c.ambiente='producao' where l.ambiente='producao' and coalesce(l.last_touch->>'utm_source',l.last_touch->>'source')='email' group by 1) x),'eped',(select count(distinct id_transacao) from dmf_pedido_eventos where ambiente='producao' and status='aprovado' and origem ilike '%"source":"email"%')),'det',json_build_object('meta',(select coalesce(json_agg(m),'[]') from (select data,nivel,nome,campanha_nome,conjunto_nome,gasto,impressoes,alcance,frequencia,cliques,cliques_link,leads,acoes,valores_acoes,video from meta_insights_diario where campanha_nome ilike '%dmf%' or campanha_nome ilike '%farda%' order by data desc limit 600) m),'pg',(select coalesce(json_agg(g),'[]') from (select pagina,tipo,coalesce(alvo,'') alvo,coalesce(dados->>'dobra','') dob,dispositivo dev,count(*) n,count(distinct visita_id) v,percentile_cont(0.5) within group (order by valor) me from site_eventos where site='radar.camilaquindere.com' and tipo in ('rolagem','clique','dobra','dobra_tempo','saiu','tempo','form') group by 1,2,3,4,5) g),'pv',(select coalesce(json_agg(g),'[]') from (select pagina,coalesce(utm_medium,'') med,count(distinct visita_id) v from site_eventos where site='radar.camilaquindere.com' and tipo='visita' group by 1,2) g),'ped',(select coalesce(json_agg(p),'[]') from (select coalesce(data_venda,recebido_em) quando,tipo,produto,status_origem so,status st,forma_pagamento fp,valor_bruto vb,valor_liquido vl,origem,left(email,2)||'…@'||split_part(email,'@',2) em,md5(lower(email)) eh,id_transacao tx from dmf_pedido_eventos where ambiente='producao' order by id) p),'av',(select coalesce(json_agg(a),'[]') from (select split_part(a.nome_completo,' ',1) nome,left(a.email,2)||'…@'||split_part(a.email,'@',2) em,md5(lower(a.email)) eh,a.criado_em,a.concurso,a.prontidao,a.rota,a.faixa_ipe,coalesce(a.consentimento_comercial,false) cc,a.comprou,exists(select 1 from dmf_radar_leads l where lower(l.email)=lower(a.email) and l.ambiente='producao') radar,(select c.ingresso_status from dmf_compradores c where lower(c.email)=lower(a.email) and c.ambiente='producao' limit 1) ing,(select c.mentoria_status from dmf_compradores c where lower(c.email)=lower(a.email) and c.ambiente='producao' limit 1) ment,(select json_agg(json_build_object('em',b.abordado_em,'ca',b.canal,'re',b.resultado) order by b.abordado_em) from dmf_abordagens b where b.ativo and lower(b.email)=lower(a.email)) ab from avaliacoes a where a.ambiente='producao' and a.concluiu order by a.criado_em desc limit 500) a))) x`);
+ DZ=r[0].x;dzRender();dzMc()}catch(e){$('dzCalMsg').textContent='Não consegui ler o calendário: '+(e?.message||e)}}
+function dzRender(){
+ const hoje=ymd(new Date(Date.now()-3*3600e3));const C=DZ.cal,fases=['Todas',...AREAS];
+ $('dzFl').innerHTML=fases.map(f=>`<button aria-pressed="${f===dzFase}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
+ $('dzFl').onclick=e=>{const b=e.target.closest('button');if(!b)return;dzFase=b.dataset.f;dzRender()};
+ const days={};C.filter(c=>dzFase==='Todas'||c.area===dzFase).forEach(c=>(days[String(c.data).slice(0,10)]??=[]).push(c));
+ const ks=Object.keys(days).sort();if(!dzDia||!days[dzDia])dzDia=days[hoje]?hoje:(ks.find(k=>days[k].some(c=>c.status!=='feito'))||ks[0]);
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cell=k=>{const L=days[k];if(!L)return `<div class="cdy"><span>${+k.slice(8)}</span></div>`;const ab=L.filter(c=>c.status!=='feito').length;return `<button class="cdy ${ab?'red':'green'}${ab&&k>hoje?' fut':''}${k===hoje?' today':''}${k===dzDia?' sel':''}" data-d="${k}" title="${ab?ab+' em aberto':'tudo feito'}" aria-label="${+k.slice(8)}: ${ab?ab+' em aberto':'tudo feito'}"><span>${+k.slice(8)}</span><i>${ab||'✓'}</i></button>`};
+const mon=ym=>{const [y,mm]=ym.split('-').map(Number),f=new Date(y,mm-1,1).getDay(),n=new Date(y,mm,0).getDate();let s=`<div class="cm"><h4>${MES[mm-1]} ${y}</h4><div class="cg">${['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')}`+'<div></div>'.repeat(f);for(let i=1;i<=n;i++)s+=cell(`${ym}-${String(i).padStart(2,'0')}`);return s+'</div></div>'};
+const DL=days[dzDia]||[],dab=DL.filter(c=>c.status!=='feito').length,[,dm,dd]=String(dzDia||'--').split('-');
+$('dzCal').innerHTML=ks.length?`<div class="cms">${[...new Set(ks.map(k=>k.slice(0,7)))].map(mon).join('')}</div><div class="cday"><h4>${dd}/${dm}${dzDia===hoje?' · hoje':''} · ${dab?dab+' missão(ões) em aberto':'tudo feito'}</h4>`+DL.map(c=>(c=>`<label class="ci${c.status==='feito'?' ok':''}"><input type="checkbox" data-id="${c.id}" ${c.status==='feito'?'checked':''}><div><span class="t">${esc(c.titulo)}</span>${c.detalhe?`<div class="mini">${esc(c.detalhe)}</div>`:''}<span class="who">${esc(c.area||'sem área')}</span>${c.aguarda_camila&&c.status!=='feito'?' <span class="prov">aguarda Camila</span>':''} <b class="mini">${esc(c.prioridade||'')}</b> ${c.confirmado?'':'<span class="prov">a confirmar</span>'}${c.dependencias?`<div class="mini">Depende de: ${esc(c.dependencias)}</div>`:''}</div></label>`)(c)+dzObs(c)).join('')+'</div>':'<p class="mini">Sem tarefas.</p>';
+$('dzCal').onclick=async e=>{const s=e.target.closest('button[data-sobs]');if(s){const id=+s.dataset.sobs,ta=$('obs'+id),v=ta.value.trim().slice(0,1000);s.disabled=true;s.textContent='Salvando…';try{await dzSql(`update desafio_calendario set obs=${v?"'"+v.replace(/'/g,"''")+"'":'null'},atualizado_em=now() where id=${id} returning id`);const c=DZ.cal.find(x=>x.id===id);c.obs=v;s.textContent='Salvo'}catch(er){s.textContent='Não salvou, tente de novo'}s.disabled=false;return}const b=e.target.closest('button.cdy');if(!b)return;dzDia=b.dataset.d;dzRender()};
+ $('dzCal').onchange=async e=>{const i=e.target.closest('input[data-id]');if(!i)return;const id=+i.dataset.id,f=i.checked;i.disabled=true;
+  try{await dzSql(`update desafio_calendario set status='${f?'feito':'pendente'}',atualizado_em=now() where id=${id} returning id`);const c=DZ.cal.find(x=>x.id===id);c.status=f?'feito':'pendente';dzRender()}catch(er){i.checked=!f;i.disabled=false;$('dzCalMsg').textContent='Não consegui salvar a marcação. Tente de novo.'}};
+ const feitas=C.filter(c=>c.status==='feito'),pend=C.filter(c=>c.status!=='feito'),atras=pend.filter(c=>String(c.data).slice(0,10)<hoje);
+ const R=DZ.radar;const lists={
+  radar:{t:'Cadastros no Radar',rows:R.map(r=>`${esc(r.nome)} · ${esc(r.car||'sem carreira')} · ${r.cons?'aceita ofertas':'sem consentimento de ofertas'}`)},
+  feitas:{t:'Tarefas feitas',rows:feitas.map(c=>`${dt(c.data)} · ${esc(c.titulo)} · ${esc(c.quem)}`)},
+  pend:{t:'Tarefas pendentes',rows:pend.map(c=>`${dt(c.data)} · ${esc(c.titulo)} · ${esc(c.quem)}`)},
+  atras:{t:'Atrasadas',rows:atras.map(c=>`${dt(c.data)} · ${esc(c.titulo)} · ${esc(c.quem)}`)},
+  cons:{t:'Podem receber oferta por e-mail',rows:R.filter(r=>r.cons).map(r=>esc(r.nome))}};
+ $('dzK').innerHTML=[['radar',R.length,'Cadastros no Radar','banco novo, ainda sem página ligada'],['cons',R.filter(r=>r.cons).length,'Com consentimento de ofertas','opcional, separado'],['pend',pend.length,'Tarefas pendentes',`${feitas.length} feitas de ${C.length}`],['atras',atras.length,'Atrasadas','data já passou e não foi marcada']].map(k=>`<div class="pkc"><button class="dzn" data-k="${k[0]}"><span class="big">${fmt(k[1])}</span></button><div class="pl">${k[2]}</div><div class="ps">${k[3]}</div></div>`).join('');
+ $('dzK').onclick=e=>{const b=e.target.closest('.dzn');if(!b)return;const l=lists[b.dataset.k],el=$('dzList');el.hidden=false;el.innerHTML=`<b>${l.t}</b><br>`+(l.rows.length?l.rows.map(r=>'• '+r).join('<br>'):'Nada aqui ainda.')};
+ dzBaseLive();
+ cards('dzInd',[{n:'Captação do Radar',s:'wait',w:'página não ligada',e:'Cadastros por origem e por carreira. Banco e função prontos.'},{n:'Tráfego Meta',s:'wait',w:'aguardando token',e:'Gasto, CPM, CTR e custo por cadastro.'},{n:'Página (visita para cadastro)',s:'wait',w:'farejador não instalado',e:'Só entra com o ok da Camila.'},{n:'Checkout e pagamento',s:'wait',w:'aguardando link da Tutory',e:'Vendas do desafio, bump de R$ 80 e origem de cada compra.'},{n:'Presença nas 5 aulas',s:'wait',w:'falta definir a plataforma',e:'Quem entrou em cada aula e quem sumiu.'},{n:'Mentoria R$ 1.197',s:'wait',w:'depois do dia 8',e:'Conversas, propostas e fechamentos.'},{n:'Dinheiro e ponto de equilíbrio',s:'wait',w:'depende das vendas',e:'Receita menos gasto em anúncio.'},{n:'Saúde dos dados',s:'wait',w:'depende das ligações',e:'Venda sem origem, cadastro duplicado, evento que não chegou.'}]);dzTrack()}
+
+let dzArea='Todas',dzTch='ft';
+const AREAS=['Captação','Páginas','Vendas','Order bump','Tráfego','WhatsApp','Desafio','Mentoria','Operação'];
+const okS=s=>['aprovado','approved','paid','pago','completo'].includes(String(s||'').toLowerCase());
+const tk=t=>t||{};
+const srcOf=t=>{t=tk(t);const s=t.utm_source||t.source,m=t.utm_medium||t.medium;return s?`${s} / ${m||'–'}`:'sem origem'};
+const SRC=['instagram','whatsapp','email','meta','youtube'],MED=['organic','organico','dm','group','email','paid'];
+function dzShow(el,t,rows){const e=$(el);e.hidden=false;e.innerHTML=`<b>${esc(t)}</b><br>`+(rows.length?rows.map(r=>'• '+r).join('<br>'):'Nada aqui ainda.')}
+function numBtns(el,list,lel){$(el).innerHTML=list.map((k,i)=>`<div class="pkc"><button class="dzn" data-i="${i}"><span class="big">${esc(k.v)}</span></button><div class="pl">${esc(k.l)}</div><div class="ps">${esc(k.s||'')}</div></div>`).join('');$(el).onclick=e=>{const b=e.target.closest('.dzn');if(!b)return;const k=list[+b.dataset.i];dzShow(lel,k.l,k.rows||[])}}
+function dzTrack(){
+ const now=Date.now()-3*3600e3,hoje=ymd(new Date(now)),em=n=>ymd(new Date(now+n*864e5));
+ const C=DZ.cal||[],feito=c=>c.status==='feito',d=c=>String(c.data).slice(0,10);
+ const byC=Object.fromEntries(C.map(c=>[c.codigo,c]));
+ const dias=Math.ceil((new Date('2027-01-04T12:00:00-03:00')-Date.now())/864e5);
+ $('dzCd').textContent=dias>0?`Faltam ${dias} dias para a aula 1 (04/01)`:'Desafio em andamento ou encerrado';
+ $('dzMarcos').innerHTML=[['DMF-008','Captura do Radar aberta'],['DMF-009','Checkout ligado'],['DMF-010','Rastreio ponta a ponta'],['DMF-011','ManyChat por post'],['DMF-012','Teste ponta a ponta'],['DMF-023','Tráfego pago'],['DMF-031','Aula 1'],['DMF-035','Pitch da mentoria'],['DMF-038','Fim do carrinho'],['DMF-041','Conciliação das vendas']].map(([k,l])=>{const c=byC[k];const st=!c?'–':feito(c)?'feito':d(c)<hoje?'atrasado':c.status==='andamento'?'em andamento':'previsto';return `<div class="lnk"><b>${esc(l)}</b>${c?dt(c.data):''} · <span style="color:${st==='atrasado'?'#C0392B':'inherit'};font-weight:600">${st}</span></div>`}).join('');
+ $('dzAr').innerHTML=['Todas',...AREAS].map(a=>`<button aria-pressed="${a===dzArea}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+ $('dzAr').onclick=e=>{const b=e.target.closest('button');if(!b)return;dzArea=b.dataset.a;dzTrack()};
+ const A=C.filter(c=>dzArea==='Todas'||c.area===dzArea),Pn=A.filter(c=>!feito(c));
+ const ln=c=>`${dt(c.data)} · ${esc(c.codigo||'')} ${esc(c.titulo)} · <b>${esc(c.area||'sem área')}</b>${c.status==='andamento'?' · em andamento':''}`;
+ const hj=Pn.filter(c=>d(c)===hoje),at=Pn.filter(c=>d(c)<hoje),px=Pn.filter(c=>d(c)>hoje&&d(c)<=em(7)),dp=Pn.filter(c=>d(c)<=em(14)&&c.dependencias&&!/^nenhuma/i.test(c.dependencias)),ag=Pn.filter(c=>c.aguarda_camila),ok=A.filter(feito);
+ numBtns('dzQ',[{v:hj.length,l:'Hoje',s:'previstas para hoje',rows:hj.map(ln)},{v:at.length,l:'Atrasadas',s:'data passou sem marcar feito',rows:at.map(ln)},{v:px.length,l:'Próximas',s:'próximos 7 dias',rows:px.map(ln)},{v:dp.length,l:'Dependências',s:'até 14 dias, com algo antes',rows:dp.map(c=>ln(c)+`<br>&nbsp;&nbsp;depende de: ${esc(c.dependencias)}`)},{v:ag.length,l:'Aguardando Camila',s:'decisão ou aprovação sua',rows:ag.map(ln)},{v:ok.length,l:'Concluídas',s:`de ${A.length} tarefas`,rows:ok.map(ln)}],'dzQL');
+ const R=DZ.radar||[],S=DZ.sem||[],ing=R.filter(r=>okS(r.ing)),bp=R.filter(r=>okS(r.bump)),mt=R.filter(r=>okS(r.ment));
+ const sI=S.filter(s=>okS(s.ing)).length,sB=S.filter(s=>okS(s.bump)).length,sM=S.filter(s=>okS(s.ment)).length,tI=ing.length+sI,tB=bp.length+sB,tM=mt.length+sM;
+ const PD=DZ.ped||[],rec=PD.filter(p=>okS(p.st)).reduce((a,p)=>a+ +p.v,0),reem=PD.filter(p=>/reemb|refund|estorn|chargeback/.test(p.st)).reduce((a,p)=>a+ +p.n,0);
+ const vis=+(DZ.vis?.n||0),gasto=+DZ.gasto||0;
+ numBtns('dzT',[{v:fmt(vis),l:'Visitas nas páginas',s:'farejador nas páginas do desafio',rows:(DZ.vis?.pg||[]).map(g=>`${esc(g.pagina)}: ${fmt(+g.n)}`)},{v:fmt(R.length),l:'Cadastros no Radar',s:vis?`${P(pct(R.length,vis))} das visitas`:'só produção',rows:R.slice(0,300).map(r=>`${esc(r.nome)} · ${esc(r.car||'–')} · ${esc(srcOf(r.ft))}`)},{v:fmt(tI),l:'Ingressos aprovados',s:`${sI} sem cadastro no Radar`,rows:ing.map(r=>`${esc(r.nome)} · ${esc(srcOf(r.ft))}`)},{v:P(pct(tB,tI)),l:'Bump (gravações)',s:`${tB} de ${tI} ingressos`,rows:bp.map(r=>esc(r.nome))},{v:fmt(tM),l:'Mentorias fechadas',s:'carrinho 08 a 11/01',rows:mt.map(r=>`${esc(r.nome)} · ${esc(srcOf(r.ft))}`)},{v:brl(rec),l:'Receita aprovada',s:`${reem} reembolso(s) ou estorno(s)`,rows:PD.map(p=>`${esc(p.tp)} · ${esc(p.st)}: ${fmt(+p.n)} · ${brl(+p.v)}`)},{v:gasto?brl(gasto):'–',l:'Gasto em anúncio',s:gasto?`por cadastro ${R.length?brl(gasto/R.length):'–'} · por ingresso ${tI?brl(gasto/tI):'–'}`:'tráfego pago ainda não ligado',rows:[]},{v:gasto&&rec?(rec/gasto).toFixed(2).replace('.',',')+'x':'–',l:'ROAS',s:'receita ÷ gasto',rows:[]}],'dzTL');
+ funnel('dzFun',[{l:'Visitas nas páginas',n:vis},{l:'Cadastro no Radar',n:R.length},{l:'Ingresso aprovado',n:tI},{l:'Levou o bump',n:tB},{l:'Fechou a mentoria',n:tM}]);
+ $('dzTouch').innerHTML=[['ft','Primeiro toque'],['lt','Último toque']].map(([k,l])=>`<button aria-pressed="${k===dzTch}" data-k="${k}">${l}</button>`).join('');
+ $('dzTouch').onclick=e=>{const b=e.target.closest('button');if(!b)return;dzTch=b.dataset.k;dzTrack()};
+ const G={};R.forEach(r=>{const g=G[srcOf(r[dzTch])]??={n:0,i:0,b:0,m:0,v:0};g.n++;if(okS(r.ing))g.i++;if(okS(r.bump))g.b++;if(okS(r.ment))g.m++;g.v+=+r.rec||0});
+ if(S.length)G['compra sem cadastro no Radar']={n:0,i:sI,b:sB,m:sM,v:0};
+ const rw=Object.entries(G).sort((a,b)=>b[1].v-a[1].v||b[1].n-a[1].n);
+ $('dzOri').tBodies[0].innerHTML=rw.length?rw.map(([k,g])=>`<tr><td>${esc(k)}</td><td>${g.n}</td><td>${g.i}${g.n?` (${P(pct(g.i,g.n))})`:''}</td><td>${g.b}</td><td>${g.m}</td><td>${brl(g.v)}</td></tr>`).join(''):'<tr><td colspan="6" class="mini">Sem cadastros ainda. A tabela se preenche quando a captura abrir.</td></tr>';
+ const cnt=(a,f)=>{const o={};a.forEach(x=>{const k=f(x);if(k)o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+ hbars('dzPost',cnt(R,r=>tk(r[dzTch]).utm_content||tk(r[dzTch]).content),r=>esc(r[0]),r=>r[1]);
+ hbars('dzCar',cnt(R,r=>r.car),r=>esc(r[0]),r=>r[1]);
+ const byD={};R.forEach(r=>{const k=String(r.criado_em).slice(0,10);byD[k]=(byD[k]||0)+1});
+ cols('dzDia',Object.keys(byD).sort().map(k=>({l:dt(k),v:byD[k]})));
+ const semU=R.filter(r=>!tk(r.ft).utm_source&&!tk(r.ft).source);
+ const fora=R.filter(r=>{const t=tk(r.ft),s=t.utm_source||t.source,m=t.utm_medium||t.medium,c=t.utm_campaign||t.campaign;return s&&(c!=='dmf_2027'||!SRC.includes(s)||!MED.includes(m))});
+ const pdfX=R.filter(r=>r.perr||(r.pdf!=='enviado'&&Date.now()-new Date(r.criado_em)>36e5));
+ {const q=DZ.pdfq||{},pe=+q.pend||0,hj=+q.hoje||0,te=+q.teto||0,df=+q.def||0,al=[];
+  if(te&&hj>=te)al.push(`<b>Teto do dia atingido:</b> ${fmt(hj)} PDFs enviados hoje, teto de ${fmt(te)}. O resto fica na fila para amanhã.`);
+  if(pe>100)al.push(`<b>Fila alta:</b> ${fmt(pe)} PDFs esperando entrega. Quem se cadastra agora pode só receber amanhã.`);
+  if(df)al.push(`<b>Falha definitiva:</b> ${fmt(df)} pessoa(s) não receberam o PDF depois de 5 tentativas. Precisa reenvio manual ou conferir o e-mail.`);
+  $('dzPdfA').innerHTML=(al.length?al.map(a=>`<div class="alert">${a}</div>`).join(''):'')+`<p class="mini">Entrega do PDF hoje: ${fmt(hj)}${te?` de ${fmt(te)} (teto diário)`:''} · na fila: ${fmt(pe)} · falha definitiva: ${fmt(df)}</p>`}
+ numBtns('dzS',[{v:semU.length,l:'Cadastro sem origem',s:'chegou sem UTM',rows:semU.map(r=>esc(r.nome))},{v:fora.length,l:'UTM fora do padrão',s:'campaign dmf_2027, source e medium da lista',rows:fora.map(r=>{const t=tk(r.ft);return `${esc(r.nome)} · ${esc(t.utm_source||t.source)} / ${esc(t.utm_medium||t.medium)} / ${esc(t.utm_campaign||t.campaign)}`})},{v:S.length,l:'Compra sem cadastro',s:'não liga ao lead pelo e-mail',rows:S.map(s=>`${dt(s.criado_em)} · ingresso ${esc(s.ing||'–')}`)},{v:pdfX.length,l:'PDF não entregue',s:'erro ou mais de 1h na fila',rows:pdfX.map(r=>`${esc(r.nome)} · ${esc(r.pdf||'sem status')}`)},{v:+DZ.conf||0,l:'Confirmação com erro',s:'e-mail de confirmação da compra',rows:[]}],'dzSL');
+ dzMov();dzJor();
+ {$('dzGoCal').onclick=()=>$('dzCalSec').scrollIntoView({behavior:'smooth'});
+  const grp=m=>m==='paid'?'Pago':['organic','organico','dm','group','email'].includes(m)?'Orgânico':m?'Outro meio ('+m+')':'Sem origem';
+  const med=t=>{t=tk(t);return t.utm_medium||t.medium||''};
+  const sai=s=>/reemb|refund|estorn|chargeback|cancel/.test(String(s||'').toLowerCase()),par=s=>/pend|aguard/.test(String(s||'').toLowerCase());
+  const O={};const ge=k=>O[k]??={v:0,n:0,i:0,b:0,m:0,s:0,p:0,r:0,L:[]};
+  ['Orgânico','Pago','Sem origem'].forEach(ge);
+  Object.entries(DZ.vm||{}).forEach(([m,n])=>ge(grp(m)).v+=+n);
+  R.forEach(r=>{const g=ge(grp(med(r[dzTch])));g.n++;if(okS(r.ing))g.i++;if(okS(r.bump))g.b++;if(okS(r.ment))g.m++;if(sai(r.ing))g.s++;if(par(r.ing))g.p++;g.r+=+r.rec||0;g.L.push(`${esc(r.nome)} · ${esc(srcOf(r[dzTch]))} · ${okS(r.ment)?'mentoria':okS(r.ing)?(okS(r.bump)?'ingresso + bump':'ingresso'):sai(r.ing)?'saiu ('+esc(r.ing)+')':par(r.ing)?'carrinho parado':'só cadastro'}`)});
+  if(S.length){const g=ge('Comprou sem cadastro no Radar');S.forEach(s=>{if(okS(s.ing))g.i++;if(okS(s.bump))g.b++;if(okS(s.ment))g.m++;if(sai(s.ing))g.s++;if(par(s.ing))g.p++;g.L.push(`${dt(s.criado_em)} · ingresso ${esc(s.ing||'–')}`)})}
+  const OK=Object.keys(O);
+  $('dzTouch2').innerHTML=[['ft','Pelo primeiro toque'],['lt','Pelo último toque']].map(([k,l])=>`<button aria-pressed="${k===dzTch}" data-k="${k}">${l}</button>`).join('');
+  $('dzTouch2').onclick=e=>{const b=e.target.closest('button');if(!b)return;dzTch=b.dataset.k;dzTrack()};
+  $('dzOP').tBodies[0].innerHTML=OK.map((k,i)=>{const g=O[k];return `<tr data-i="${i}" style="cursor:pointer" tabindex="0"><td><b>${esc(k)}</b></td><td>${fmt(g.v)}</td><td>${fmt(g.n)}</td><td>${fmt(g.i)}${g.n?` (${P(pct(g.i,g.n))})`:''}</td><td>${fmt(g.b)}</td><td>${fmt(g.m)}</td><td>${fmt(g.s)}</td><td>${fmt(g.p)}</td><td>${brl(g.r)}</td></tr>`}).join('');
+  $('dzOP').onclick=e=>{const t=e.target.closest('tr[data-i]');if(!t)return;const k=OK[+t.dataset.i];dzShow('dzOPL',k,O[k].L)};
+  const K=DZ.kp||{},vd=+K.vdes||0,vr=+K.vrad||0,ck=+K.ckc||0,pdfOk=R.filter(r=>r.pdf==='enviado').length;
+  const row=(a,n,v,m,e,live)=>`<tr><td>${esc(a)}</td><td class="l"><b>${esc(n)}</b><br><span class="mini">${esc(e)}</span></td><td>${live?esc(v):'<span class="mini">aguardando</span>'}</td><td class="l">${esc(m)}</td></tr>`;
+  $('dzKpi').tBodies[0].innerHTML=[
+   row('Páginas','Visitas nas LPs do desafio',fmt(vd),'crescer dia a dia','Geral e mulheres somadas. Base das outras taxas.',vis>0),
+   row('Páginas','Clique no botão de inscrição',P(pct(ck,vd)),'10% (proposta)','Visitas da LP que clicaram para o checkout. Baixo: oferta ou topo da página não convencem.',vd>0),
+   row('Páginas','Rolagem média e tempo (mediana)',`${K.rol==null?'–':fmt(+K.rol)+'%'} · ${K.tmp==null?'–':fmt(+K.tmp)+'s'}`,'chegar à oferta','Se a rolagem média não chega à inscrição, a oferta precisa subir.',K.rol!=null),
+   row('Páginas','Visitas pelo celular',P(pct(+K.cel||0,vis)),'–','Mostra onde fazer o QA primeiro.',vis>0),
+   row('Captação','Visita no Radar para cadastro',P(pct(R.length,vr)),'30% (proposta)','Mede se a página do Radar converte.',vr>0),
+   row('Captação','Cadastros com UTM',P(pct(R.length-semU.length,R.length)),'95%','Sem UTM não dá para saber qual post trouxe o lead.',R.length>0),
+   row('Captação','PDF entregue',P(pct(pdfOk,R.length)),'98% em até 1h','Teto de 350 por dia; o resto vai para o dia seguinte.',R.length>0),
+   row('WhatsApp','Aceite de WhatsApp no cadastro',P(pct(+K.wa||0,R.length)),'–','Público que pode receber convite pelo WhatsApp.',R.length>0),
+   row('Vendas','Ingressos aprovados',fmt(tI),'meta a definir pela Camila','Ingressos de R$ 19,90.',PD.length>0),
+   row('Vendas','Lead do Radar que comprou o ingresso',P(pct(ing.length,R.length)),'–','Quanto da isca vira comprador.',R.length>0),
+   row('Vendas','Reembolsos e estornos',P(pct(reem,tI+reem)),'até 5% (proposta)','Alto: promessa da página desalinhada com a entrega.',PD.length>0),
+   row('Order bump','Take rate do bump (R$ 49,90)',P(pct(tB,tI)),'30% (proposta)','De cada 10 ingressos, quantos levam as gravações.',tI>0),
+   row('WhatsApp','Comprador que abriu as boas-vindas',P(pct(+K.bv||0,tI)),'100%','Quem não abriu não pegou o link do grupo.',tI>0),
+   row('Tráfego','Gasto, custo por cadastro e por ingresso',gasto?`${brl(gasto)} · ${R.length?brl(gasto/R.length):'–'} · ${tI?brl(gasto/tI):'–'}`:'','custo por ingresso abaixo de R$ 69,80 (ingresso + bump)','Só com a conta de anúncios regularizada.',gasto>0),
+   row('Tráfego','ROAS do lançamento',gasto&&rec?(rec/gasto).toFixed(2).replace('.',',')+'x':'','acima de 1x no ingresso (proposta)','Receita ÷ gasto. A mentoria vem depois e soma.',gasto>0&&rec>0),
+   row('Desafio','Presença nas 5 aulas','','–','Depende da plataforma das aulas.',false),
+   row('Mentoria','Comprador do desafio que fechou a mentoria',P(pct(tM,tI)),'meta a definir','Fechamentos de 08 a 11/01.',tI>0),
+   row('Operação','Tarefas atrasadas',String(C.filter(c=>c.status!=='feito'&&d(c)<hoje).length),'0','Clique em Atrasadas no quadro acima.',true)].join('')}
+ {const AV=(DZ.det?.av)||[];dzIndCards([{n:'Captação do Radar',s:R.length?'on':'wait',v:R.length?fmt(R.length):null,w:'sem cadastros ainda',e:'Entradas por dia, ação de cada dia, quem entrou.'},{n:'Tráfego Meta',s:gasto?'on':'wait',v:gasto?brl(gasto):null,w:'conta em regularização',e:'CPM, frequência, hook, hold, CTR, connect rate, custo por compra, ROAS.'},{n:'Visitas e página',s:vis?'on':'wait',v:vis?fmt(vis)+' visitas':null,w:'sem visitas',e:'Onde a pessoa para, tempo por dobra, clique por botão.'},{n:'Checkout e pagamento',s:PD.length?'on':'wait',v:PD.length?brl(rec):null,w:'sem vendas',e:'Vendas, como compra, Pix parado, reembolso, recompra.'},{n:'Presença nas 5 aulas',s:'wait',w:'definir YouTube ou Meet',e:'Como vamos medir e o que entra no painel.'},{n:'Mentoria R$ 1.197',s:AV.length?'on':'wait',v:AV.length?fmt(AV.length)+' qualificados':null,w:'sem avaliações',e:'Quem já pode ser abordado, abordagens e fechamento.'}]);dzMeta();dzDet()}
+}
+/* ===== Indicadores farejadores (detalhe por clique) e meta de R$ 100 mil ===== */
+let dzIndSel=null,dzPg=null;
+const brT=s=>{if(!s)return'–';const d=new Date(new Date(s).getTime()-3*3600e3);return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}h${String(d.getUTCMinutes()).padStart(2,'0')}`};
+const brD=s=>s?ymd(new Date(new Date(s).getTime()-3*3600e3)):'';
+const tb=(h,rows,empty)=>`<div class="tw"><table class="dt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c??'–'}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="mini">${empty||'Sem dados ainda.'}</td></tr>`}</tbody></table></div>`;
+const h4=t=>`<h4 class="dh">${t}</h4>`;
+const nt=t=>`<p class="mini">${t}</p>`;
+const wait=t=>`<div class="dwait">${t}</div>`;
+const n2=v=>v==null||!isFinite(v)?'–':(Math.round(v*100)/100).toLocaleString('pt-BR');
+const pc1=(a,b)=>b?(Math.round(a/b*1000)/10).toLocaleString('pt-BR')+'%':'–';
+const grpBy=(a,f)=>{const o={};a.forEach(x=>{const k=f(x);(o[k]??=[]).push(x)});return o};
+const act=(o,keys)=>{if(!o)return 0;let s=0;if(Array.isArray(o))o.forEach(x=>{if(keys.includes(x.action_type))s+=+x.value||0});else keys.forEach(k=>{const v=o[k];s+=+(v&&typeof v==='object'?v.value:v)||0});return s};
+const PRECO={ing:19.9,bump:49.9,ment:1197},META_R=100000,META_I=1000,BASE=3000;
+function dzVendas(){const T={},L=(DZ.det?.ped)||[];L.slice().sort((a,b)=>new Date(a.quando)-new Date(b.quando)).forEach(p=>{T[p.tx||p.eh+p.quando]={...p}});
+ return Object.values(T)}
+function dzMeta(){const V=dzVendas(),ok=V.filter(v=>okS(v.st)),gasto=+DZ.gasto||0;
+ const bruto=ok.reduce((a,v)=>a+(+v.vb||0),0),comL=ok.filter(v=>v.vl!=null&&+v.vl>0),liqK=comL.reduce((a,v)=>a+ +v.vl,0),brK=comL.reduce((a,v)=>a+ +v.vb,0);
+ const taxa=brK?1-liqK/brK:null,liq=taxa==null?null:bruto*(1-taxa),lucro=liq==null?null:liq-gasto;
+ const nI=ok.filter(v=>v.tipo==='ingresso').length,nB=ok.filter(v=>v.tipo==='bump').length,nM=ok.filter(v=>v.tipo==='mentoria').length;
+ const dias=Math.max(1,Math.ceil((new Date('2027-01-04T07:00:00-03:00')-Date.now())/864e5)),pri=ok.filter(v=>v.tipo==='ingresso').map(v=>new Date(v.quando)).sort((a,b)=>a-b)[0];
+ const ritmo=pri?nI/Math.max(1,(Date.now()-pri)/864e5):0,falI=Math.max(0,META_I-nI),need=falI/dias,take=nI?nB/nI:null;
+ const bar=(v,m)=>`<div class="mbar"><span style="width:${Math.min(100,v/m*100)}%"></span></div>`;
+ const cen=[0.2,0.3,0.4].map(t=>{const rI=META_I*PRECO.ing,rB=Math.round(META_I*t)*PRECO.bump,falta=Math.max(0,META_R-rI-rB),m=Math.ceil(falta/PRECO.ment);return [`${Math.round(t*100)}% levam o bump <span class="mini">(proposta)</span>`,brl(rI),brl(rB),brl(falta),`<b>${m}</b> mentorias`,pc1(m,META_I)+' dos ingressos']});
+ const base=[0.05,0.1,0.2].map(c=>{const i=Math.round(BASE*c);return [`${Math.round(c*100)}% da base compra <span class="mini">(proposta)</span>`,fmt(i),fmt(Math.max(0,META_I-i)),'ingressos precisam vir de alcance novo (conteúdo, indicação, anúncio)']});
+ const R=DZ.radar||[],rI=R.filter(r=>okS(r.ing)).length;
+ const tkL=liq!=null&&nI?liq/nI:(PRECO.ing+(take??0)*PRECO.bump)*(taxa==null?1:1-taxa);
+ $('dzMeta').innerHTML=`<div class="mg">
+  <div class="mc"><div class="pl">Faturamento bruto</div><div class="big">${brl(bruto)}</div>${bar(bruto,META_R)}<div class="mini">de ${brl(META_R)} · faltam ${brl(Math.max(0,META_R-bruto))}</div></div>
+  <div class="mc"><div class="pl">Ingressos vendidos</div><div class="big">${fmt(nI)}</div>${bar(nI,META_I)}<div class="mini">de ${fmt(META_I)} · faltam ${fmt(falI)} em ${dias} dias</div></div>
+  <div class="mc"><div class="pl">Ritmo</div><div class="big">${n2(ritmo)}/dia</div><div class="mini">precisa de <b>${n2(need)} por dia</b> até 04/01 para fechar 1.000</div></div>
+  <div class="mc"><div class="pl">Lucro e margem</div><div class="big">${lucro==null?'–':brl(lucro)}</div><div class="mini">${liq==null?'aguardando a 1ª venda com valor líquido da Tutory':`líquido ${brl(liq)} (taxa real da Tutory ${pc1(taxa*100,100)}) − anúncio ${brl(gasto)} · margem ${pc1(lucro,bruto)}`}</div></div></div>
+  ${h4('Como chegar a R$ 100 mil com 1.000 ingressos')}${tb(['Cenário','Ingressos (R$ 19,90)','Bump (R$ 49,90)','Falta para R$ 100 mil','Mentorias de R$ 1.197','Conversão para mentoria'],cen)}
+  ${nt(`Ingresso e bump sozinhos somam no máximo ${brl(META_I*(PRECO.ing+PRECO.bump))} com 1.000 ingressos. O resto vem da mentoria. Hoje: bump em ${take==null?'–':pc1(nB,nI)} dos ingressos, ${fmt(nM)} mentoria(s).`)}
+  ${h4(`Quanto vem da base de ${fmt(BASE)} contatos`)}${tb(['Cenário','Ingressos da base','Faltam','De onde'],base)}
+  ${nt(`1.000 ingressos só com a base exigiriam 1 compra a cada 3 contatos. Por isso o painel separa o que vem da base e o que vem de alcance novo. Taxa real até agora: ${pc1(rI,R.length)} dos cadastros do Radar compraram.`)}
+  ${h4('Quanto posso pagar por venda no anúncio')}${nt(`Cada ingresso deixa hoje cerca de <b>${brl(tkL)}</b> líquidos (ingresso + bump, já com a taxa da Tutory${taxa==null?' quando houver':''}). Custo por ingresso acima disso dá prejuízo na frente; só se paga se a mentoria fechar depois. Esse é o teto de CPA do anúncio.`)}`}
+function dzIndCards(L){const g=$('dzInd');g.innerHTML=L.map((c,i)=>`<button class="kc kcb${dzIndSel===i?' on':''}" data-i="${i}"><div class="kn">${esc(c.n)} ${chip(c.s)}</div><div class="kv${c.v==null?' off':''}">${c.v==null?esc(c.w||'aguardando'):esc(c.v)}</div><div class="ke">${esc(c.e)}</div><div class="ka">Abrir o detalhe →</div></button>`).join('');
+ g.onclick=e=>{const b=e.target.closest('.kcb');if(!b)return;const i=+b.dataset.i;dzIndSel=dzIndSel===i?null:i;dzIndCards(L);dzDet(1)};}
+function dzDet(sc){const el=$('dzDet');if(dzIndSel==null){el.hidden=true;return}el.hidden=false;
+ const f=[detCap,detMeta,detVis,detChk,detPres,detMent][dzIndSel];try{el.innerHTML=f()}catch(er){el.innerHTML='Erro ao montar: '+esc(er.message)}
+ if(sc)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function detCap(){const R=DZ.radar||[],C=DZ.cal||[],tch=r=>tk(r.ft),src=r=>{const t=tch(r);return (t.utm_source||t.source||'sem origem')+' / '+(t.utm_medium||t.medium||'–')},cont=r=>{const t=tch(r);return t.utm_content||t.content||'(sem utm_content)'};
+ const D=grpBy(R,r=>brD(r.criado_em)),dias=Object.keys(D).sort().reverse();
+ const top=(a,f)=>Object.entries(grpBy(a,f)).sort((x,y)=>y[1].length-x[1].length).slice(0,4).map(([k,v])=>`${esc(k)} (${v.length})`).join('<br>');
+ const acoes=d=>C.filter(c=>String(c.data).slice(0,10)===d&&c.status==='feito').map(c=>`${esc(c.codigo||'')} ${esc(c.titulo)}`).join('<br>')||'<span class="mini">nenhuma marcada</span>';
+ const rows=dias.map(d=>[dt(d),`<b>${D[d].length}</b>`,top(D[d],src),top(D[d],cont),D[d].filter(r=>okS(r.ing)).length,acoes(d)]);
+ const A=Object.entries(grpBy(R,cont)).map(([k,v])=>[esc(k),v.length,v.filter(r=>okS(r.ing)).length,pc1(v.filter(r=>okS(r.ing)).length,v.length),v.filter(r=>okS(r.bump)).length]).sort((a,b)=>b[1]-a[1]);
+ const Ca=Object.entries(grpBy(R,r=>r.car||'–')).map(([k,v])=>[esc(k),v.length,v.filter(r=>okS(r.ing)).length]).sort((a,b)=>b[1]-a[1]);
+ const P_=R.slice(0,300).map(r=>[brT(r.criado_em),esc(r.nome),esc(r.car||'–'),esc(srcOf(r.ft))+'<br><span class="mini">'+esc(cont(r))+'</span>',esc(srcOf(r.lt)),esc(r.pdf||'–'),okS(r.ment)?'mentoria':okS(r.ing)?(okS(r.bump)?'ingresso + bump':'ingresso'):esc(r.ing||'só cadastro')]);
+ return h4(`Captação do Radar · ${fmt(R.length)} cadastros`)+h4('Por dia: quantos entraram, de onde e o que fizemos no dia')+tb(['Dia','Cadastros','Origem (1º toque)','Ação (utm_content)','Compraram','Missões feitas no dia'],rows)+nt('As missões vêm do calendário. Compare o dia em que um post, story ou e-mail saiu com o salto de cadastros.')
+ +h4('Qual ação traz gente e qual traz comprador')+tb(['Ação (utm_content)','Cadastros','Ingressos','Conversão','Bump'],A)+nt('Ação com muito cadastro e pouca compra atrai curioso. Ação com pouco cadastro e muita compra merece mais repetição.')
+ +h4('Por carreira')+tb(['Carreira','Cadastros','Ingressos'],Ca)
+ +h4('Quem entrou (mais recentes)')+tb(['Quando','Nome','Carreira','1º toque e ação','Último toque','PDF','Etapa'],P_)+nt('Só o primeiro nome. E-mail e telefone ficam no banco e não aparecem aqui.')}
+function detMeta(){const M=(DZ.det?.meta)||[],cmp=M.filter(m=>/camp/.test(m.nivel)),ads=M.filter(m=>/an[uú]ncio|^ad$/.test(m.nivel)),set=M.filter(m=>/conj|adset/.test(m.nivel));
+ const V=dzVendas().filter(v=>okS(v.st)),R=DZ.radar||[],paid=R.filter(r=>/paid/.test(tk(r.lt).utm_medium||tk(r.lt).medium||'')),pI=paid.filter(r=>okS(r.ing)).length;
+ const pvPaid=((DZ.det?.pv)||[]).filter(x=>x.med==='paid').reduce((a,x)=>a+ +x.v,0);
+ const agg=L=>{const g=Object.entries(grpBy(L,m=>m.nome||m.campanha_nome||'?')).map(([k,v])=>{const s=f=>v.reduce((a,x)=>a+(+x[f]||0),0),imp=s('impressoes'),gas=s('gasto'),cl=s('cliques_link'),lpv=v.reduce((a,x)=>a+act(x.acoes,['landing_page_view','omni_landing_page_view']),0),ld=v.reduce((a,x)=>a+act(x.acoes,['lead','offsite_conversion.fb_pixel_lead','complete_registration']),0),cp=v.reduce((a,x)=>a+act(x.acoes,['purchase','offsite_conversion.fb_pixel_purchase','omni_purchase']),0),rv=v.reduce((a,x)=>a+act(x.valores_acoes,['purchase','offsite_conversion.fb_pixel_purchase','omni_purchase']),0),v3=v.reduce((a,x)=>a+act(x.video,['video_3_sec','p3s','video_view'])+act(x.acoes,['video_view']),0),tp=v.reduce((a,x)=>a+act(x.video,['thruplay','video_thruplay_watched_actions','p15s']),0),alc=Math.max(...v.map(x=>+x.alcance||0));
+  return [esc(k),brl(gas),fmt(imp),fmt(alc),n2(imp&&alc?imp/alc:null),imp?brl(gas/imp*1000):'–',pc1(cl,imp),cl?brl(gas/cl):'–',pc1(lpv,cl),pc1(v3,imp),pc1(tp,v3),ld?brl(gas/ld):'–',cp?brl(gas/cp):'–',gas?n2(rv/gas)+'x':'–']});return g};
+ const H=['Nome','Gasto','Impressões','Alcance','Frequência','CPM','CTR link','CPC link','Connect rate','Hook rate','Hold rate','Custo por cadastro','Custo por compra','ROAS'];
+ const sem=!M.length;
+ return h4('Tráfego Meta · leitura de gestor')+(sem?wait('Sem números da Meta ainda: falta o token da conta de anúncios (conta em regularização). A estrutura abaixo já está pronta e se preenche sozinha quando a sincronização ligar.'):'')
+ +h4('Por campanha')+tb(H,agg(cmp),'Aguardando a Meta.')+h4('Por conjunto (público)')+tb(H,agg(set),'Aguardando a Meta.')+h4('Por anúncio (criativo)')+tb(H,agg(ads),'Aguardando a Meta.')
+ +h4('Do clique à venda (nosso lado)')+tb(['Etapa','Agora'],[['Visitas com utm_medium=paid',fmt(pvPaid)],['Cadastros com último toque pago',fmt(paid.length)],['Ingressos com último toque pago',fmt(pI)],['Receita aprovada total',brl(V.reduce((a,v)=>a+(+v.vb||0),0))]])
+ +h4('Como cada número é lido (para orçamento pequeno)')+`<ul class="dl">
+<li><b>CPM</b> (custo por mil impressões): preço do leilão. Subiu sem mudar nada = público pequeno ou saturado.</li>
+<li><b>Frequência</b>: quantas vezes a mesma pessoa viu. Subindo junto com CTR caindo = criativo cansou, trocar.</li>
+<li><b>Hook rate</b> (3 s ÷ impressões): se o começo do vídeo prende. Baixo = trocar os 3 primeiros segundos.</li>
+<li><b>Hold rate</b> (ThruPlay ÷ 3 s): se o meio segura. Baixo = vídeo longo ou promessa fraca.</li>
+<li><b>CTR link</b>: quem clicou no link. Baixo com hook bom = chamada para ação fraca.</li>
+<li><b>Connect rate</b> (visitas que carregaram ÷ cliques no link): baixo = página lenta ou link quebrado; o dinheiro foi pago e a pessoa não chegou.</li>
+<li><b>Custo por cadastro e por compra</b>: comparar com o teto do bloco "Meta de R$ 100 mil". Acima do teto por 3 dias seguidos = pausar o anúncio.</li>
+<li><b>ROAS</b>: receita ÷ gasto. Na frente (ingresso + bump) mede se o anúncio se paga; a mentoria entra depois.</li></ul>`
+ +nt('Com pouca verba: poucos anúncios por vez, cortar rápido o que passa do teto e colocar mais verba só no criativo que bate o custo por compra. Nenhuma meta aqui é benchmark de mercado: as metas são propostas até você aprovar.')}
+function detVis(){const G=(DZ.det?.pg)||[],PV=(DZ.det?.pv)||[],pags=[...new Set(PV.map(x=>x.pagina))];if(!dzPg||!pags.includes(dzPg))dzPg=pags.includes('/desafio/')?'/desafio/':pags[0];
+ if(!pags.length)return h4('Visitas')+wait('Sem visitas registradas ainda.');
+ const g=G.filter(x=>x.pagina===dzPg),vT=PV.filter(x=>x.pagina===dzPg).reduce((a,x)=>a+ +x.v,0),s=(t,f)=>g.filter(x=>x.tipo===t&&(!f||f(x)));
+ const sel=`<div class="fl" id="dzPgSel">${pags.map(p=>`<button aria-pressed="${p===dzPg}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
+ const sumV=a=>a.reduce((x,y)=>x+ +y.v,0);
+ const dob={};s('dobra').forEach(x=>{(dob[x.alvo]??={v:0,t:null,s:0}).v+=+x.v});s('dobra_tempo').forEach(x=>{(dob[x.alvo]??={v:0,t:null,s:0}).t=x.me});s('saiu').forEach(x=>{if(x.alvo&&dob[x.alvo])dob[x.alvo].s+=+x.v});
+ const DK=Object.keys(dob).sort();let prev=vT,maxQ=null;
+ const dRows=DK.map(k=>{const d=dob[k],q=prev?prev-d.v:0;if(maxQ==null||q>maxQ.q)maxQ={k,q};prev=d.v;return [esc(k),fmt(d.v),pc1(d.v,vT),q>0?`−${fmt(q)}`:'0',d.t==null?'–':n2(+d.t)+' s',fmt(d.s)]});
+ const roll=['25%','50%','75%','100%'].map(m=>[m,fmt(sumV(s('rolagem',x=>x.alvo===m))),pc1(sumV(s('rolagem',x=>x.alvo===m)),vT)]);
+ const bt=Object.entries(grpBy(s('clique'),x=>x.alvo+'|'+x.dob)).map(([k,a])=>{const [al,db]=k.split('|'),vv=sumV(a),dv=db&&dob[db]?dob[db].v:null;return [esc(al),esc(db||'(antes da medição por dobra)'),fmt(a.reduce((x,y)=>x+ +y.n,0)),fmt(vv),pc1(vv,vT),dv?pc1(vv,dv):'–']}).sort((a,b)=>parseInt(b[3].replace(/\D/g,''))-parseInt(a[3].replace(/\D/g,'')));
+ const tm=s('tempo'),dev=Object.entries(grpBy(tm,x=>x.dev||'–')).map(([k,a])=>[esc(k),fmt(sumV(a)),a[0]?.me==null?'–':fmt(+a[0].me)+' s']);
+ const fm=sumV(s('form'));
+ return h4(`Visitas · onde a pessoa para`)+sel+tb(['Página','Visitas','Por meio'],[[esc(dzPg),fmt(vT),PV.filter(x=>x.pagina===dzPg).map(x=>`${esc(x.med||'sem origem')}: ${fmt(+x.v)}`).join(' · ')]])
+ +h4('Dobra por dobra')+(DK.length?tb(['Dobra','Chegaram','% das visitas','Perdeu da anterior','Tempo na dobra (mediana)','Saíram aqui'],dRows)+(maxQ&&maxQ.q>0?`<div class="alert">Maior perda: antes de <b>${esc(maxQ.k)}</b> (−${fmt(maxQ.q)} pessoas). Tempo curto na dobra anterior = o texto não segurou; tempo longo e saída = ficou em dúvida ali.</div>`:''):wait('A medição por dobra entra quando a atualização do farejador for publicada no site (PR 14). Até lá, só a rolagem abaixo.'))
+ +h4('Rolagem')+tb(['Chegou a','Visitas','%'],roll)
+ +h4('Cada botão, em cada dobra')+tb(['Botão','Dobra','Cliques','Pessoas','% das visitas','% de quem viu a dobra'],bt)+(fm?nt(`Formulário enviado: ${fmt(fm)} (${pc1(fm,vT)} das visitas).`):'')
+ +h4('Tempo na página por aparelho')+tb(['Aparelho','Visitas com tempo','Mediana'],dev)
+ +nt('Connect rate do anúncio (visitas pagas ÷ cliques no link) aparece no detalhe da Meta. Abandono da página de vendas = visitas que não clicaram em nenhum botão de inscrição.')}
+function detChk(){const V=dzVendas(),ok=V.filter(v=>okS(v.st)),L=(DZ.det?.ped)||[];
+ const so=Object.entries(grpBy(L,p=>p.so||p.st)).map(([k,a])=>[esc(k),fmt(a.length)]);
+ const pixG=new Set(L.filter(p=>/pix_gerado/.test(p.so||'')).map(p=>p.tx)),pixP=[...pixG].filter(t=>L.some(p=>p.tx===t&&okS(p.st))).length;
+ const reem=V.filter(v=>/reemb|refund|estorn|chargeback|cancel/.test((v.st||'')+(v.so||''))&&L.some(p=>p.tx===v.tx&&okS(p.st))).length;
+ const byE=grpBy(ok,v=>v.eh),rec=Object.values(byE).filter(a=>a.length>1).length,nI=ok.filter(v=>v.tipo==='ingresso').length,nB=ok.filter(v=>v.tipo==='bump').length;
+ const brut=ok.reduce((a,v)=>a+(+v.vb||0),0),liq=ok.reduce((a,v)=>a+(+v.vl||0),0);
+ const dia=Object.entries(grpBy(ok,v=>brD(v.quando))).sort().reverse().map(([d,a])=>[dt(d),a.filter(v=>v.tipo==='ingresso').length,a.filter(v=>v.tipo==='bump').length,a.filter(v=>v.tipo==='mentoria').length,brl(a.reduce((x,v)=>x+(+v.vb||0),0))]);
+ const fp=Object.entries(grpBy(ok,v=>v.fp||'–')).map(([k,a])=>[esc(k),a.length,pc1(a.length,ok.length)]);
+ const org=o=>{try{const j=typeof o==='string'?JSON.parse(o):o||{};return [j.source,j.medium,j.content].filter(Boolean).join(' / ')||'sem origem'}catch(e){return 'sem origem'}};
+ const lst=V.sort((a,b)=>new Date(b.quando)-new Date(a.quando)).slice(0,300).map(v=>[brT(v.quando),esc(v.em),esc(v.tipo||v.produto),esc(v.so||v.st),esc(v.fp||'–'),brl(+v.vb||0),esc(org(v.origem)),byE[v.eh]?.length>1?'sim':'']);
+ return h4(`Checkout e pagamento · ${brl(brut)} aprovados`)+tb(['Indicador','Agora'],[['Ingressos aprovados',fmt(nI)],['Bump (take rate)',`${fmt(nB)} (${pc1(nB,nI)})`],['Ticket médio por comprador',Object.keys(byE).length?brl(brut/Object.keys(byE).length):'–'],['Pix gerado → pago',`${fmt(pixP)} de ${fmt(pixG.size)} (${pc1(pixP,pixG.size)})`],['Reembolso / estorno',`${fmt(reem)} (${pc1(reem,ok.length+reem)})`],['Compraram mais de um produto',`${fmt(rec)} pessoa(s)`],['Taxa real da plataforma',liq?`${brl(brut-liq)} (${pc1(brut-liq,brut)})`:'–']])
+ +h4('Vendas por dia')+tb(['Dia','Ingressos','Bump','Mentoria','Receita'],dia)+h4('Como compra')+tb(['Forma de pagamento','Vendas','%'],fp)+h4('Todos os eventos da Tutory')+tb(['Status','Eventos'],so)
+ +nt('Pix gerado e não pago é carrinho parado: aparece no super farejador para resgate. Recusado no cartão = oferecer Pix.')
+ +h4('Quem comprou')+tb(['Quando','E-mail','Produto','Status','Forma','Valor','Origem','Recompra'],lst)}
+function detPres(){return h4('Presença nas 5 aulas · como vamos medir')+wait('Ainda sem dados: as aulas são de 04 a 08/01. Precisa decidir a plataforma.')
+ +tb(['Onde','O que dá para medir','O que precisa'],[
+ ['YouTube (live)','Pico e média de pessoas ao vivo, mensagens no chat por pessoa (quem comenta, quem comenta primeiro, quantas vezes), tempo médio assistido e retenção depois da live','Live na conta da ANSP + chave da API do YouTube (você digita no painel do Supabase). Chat e audiência ao vivo vêm pela API de dados; retenção, pelo YouTube Analytics'],
+ ['Google Meet','Lista de quem entrou, hora de entrada e saída, tempo em chamada','Relatório de presença só existe nos planos pagos do Google Workspace. Na conta Gmail grátis não tem'],
+ ['Nosso lado','Clique no link da aula pelo e-mail e pelo grupo (com UTM por aula), quem comprou e não apareceu, quem apareceu nas 5','Links da aula com utm_content=aula1…aula5'] ])
+ +h4('Indicadores que entram no painel')+`<ul class="dl"><li>Presença por aula e queda da aula 1 para a 5</li><li>Quem chega primeiro (sinal de engajamento para a mentoria)</li><li>Quem mais interage no chat</li><li>Comprador que nunca apareceu (resgate pelo suporte)</li><li>Presença na aula do pitch (08/01) x fechamento da mentoria</li></ul>`
+ +nt('Fontes: <a href="https://developers.google.com/youtube/v3/live/docs/liveChatMessages/list" target="_blank" rel="noopener">API do chat ao vivo do YouTube</a> · <a href="https://support.google.com/meet/answer/10090454" target="_blank" rel="noopener">relatório de presença do Meet</a>.')}
+function detMent(){const A=(DZ.det?.av)||[],fun=A.filter(a=>a.radar||a.ing),ab=A.filter(a=>a.ab&&a.ab.length),fe=A.filter(a=>okS(a.ment)||a.comprou);
+ const pode=a=>a.cc&&!a.ab?.length&&!okS(a.ment);
+ const row=a=>[brT(a.criado_em),esc(a.nome),esc(a.em),esc(a.concurso||'–'),esc(a.prontidao??'–')+(a.faixa_ipe?`<br><span class="mini">${esc(a.faixa_ipe)}</span>`:''),esc(a.rota||'–'),(a.radar?'Radar ':'')+(okS(a.ing)?'· ingresso':a.ing?'· '+esc(a.ing):''),a.cc?'sim':'não',(a.ab||[]).map(b=>`${brT(b.em)} · ${esc(b.ca||'')} · ${esc(b.re)}`).join('<br>')||'–',okS(a.ment)?'<b>fechou</b>':`<select data-eh="${a.eh}" class="abS"><option value="">registrar…</option><option>abordado</option><option>respondeu</option><option>proposta enviada</option><option>sem interesse</option><option>fechou</option></select>`];
+ return h4('Mentoria R$ 1.197 · quem já está qualificado')+tb(['Indicador','Agora'],[['Fizeram a avaliação (concluída)',fmt(A.length)],['Estão no funil do Desafio (Radar ou ingresso)',fmt(fun.length)],['Prontos para abordagem (aceitaram contato comercial e ainda não foram abordados)',fmt(A.filter(pode).length)],['Abordados',fmt(ab.length)],['Fecharam',`${fmt(fe.length)} (${pc1(fe.length,ab.length)} dos abordados)`]])
+ +`<div class="alert">Antes de abordar: aluno ativo da Tutory não recebe proposta de venda, e quem tem conversa aberta ou proposta em andamento não recebe mensagem nova. Abordagem é feita pelo comercial.</div>`
+ +h4('Pessoas qualificadas pela avaliação')+tb(['Quando','Nome','E-mail','Concurso','Prontidão','Rota','No Desafio','Aceitou contato','Abordagens','Registrar'],A.map(row),'Ninguém concluiu a avaliação ainda.')
+ +nt('Registrar abordagem grava data, área (comercial) e resultado. A taxa de fechamento por origem e por prontidão aparece aqui conforme os registros entram. As respostas do Radar (histórico e horas de estudo) também entram na qualificação na próxima versão.')}
+document.addEventListener('change',async e=>{const s=e.target.closest&&e.target.closest('select.abS');if(!s||!s.value)return;const eh=s.dataset.eh.replace(/[^a-f0-9]/g,''),r=s.value.replace(/'/g,"''");s.disabled=true;
+ try{await dzSql(`insert into dmf_abordagens(email,area,canal,resultado) select email,'Vendas','comercial','${r}' from avaliacoes where md5(lower(email))='${eh}' and ambiente='producao' limit 1 returning id`);await dzLoad()}catch(er){s.disabled=false;s.title='Não salvou, tente de novo'}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#dzPgSel button');if(!b)return;dzPg=b.dataset.p;$('dzDet').innerHTML=detVis()});
+
+function dzBaseLive(){const M=DZ.mov||{},BS=M.bs||[],EV=M.env||[],ER=M.eret||[],EC=M.ecad||[],C=DZ.cal||[];
+ const nB=BS.reduce((a,x)=>a+ +x.n,0),des=BS.reduce((a,x)=>a+ +x.d,0),bo=BS.reduce((a,x)=>a+ +x.b,0);
+ const byP=grpBy(EV,x=>x.peca),st=(a,s)=>a.filter(x=>x.status===s).reduce((q,x)=>q+ +x.n,0);
+ const env=EV.filter(x=>x.status==='enviado').reduce((a,x)=>a+ +x.n,0),fila=EV.filter(x=>x.status==='fila').reduce((a,x)=>a+ +x.n,0),hj=EV.reduce((a,x)=>a+ +(x.hoje||0),0);
+ const falha=EV.filter(x=>!['enviado','fila'].includes(x.status)).reduce((a,x)=>a+ +x.n,0);
+ const vE=ER.reduce((a,x)=>a+ +x.v,0),cE=EC.reduce((a,x)=>a+ +x.n,0),iE=EC.reduce((a,x)=>a+ +x.i,0),ult=EV.map(x=>x.ult).filter(Boolean).sort().pop();
+ numBtns('dzBaseK',[
+  {v:fmt(nB),l:'Base de e-mail',s:'compradores e leads com permissão',rows:BS.map(x=>`${esc(x.o)}: ${fmt(+x.n)}${+x.d?` · ${fmt(+x.d)} descadastrados`:''}${+x.b?` · ${fmt(+x.b)} inválidos`:''}`)},
+  {v:fmt(env),l:'E-mails da régua enviados',s:`hoje: ${fmt(hj)} · na fila: ${fmt(fila)}${ult?' · último '+brT(ult):''}`,rows:Object.entries(byP).map(([k,a])=>`<b>${esc(k)}</b>: ${fmt(st(a,'enviado'))} enviados · ${fmt(st(a,'fila'))} na fila${a.filter(x=>!['enviado','fila'].includes(x.status)).length?' · '+a.filter(x=>!['enviado','fila'].includes(x.status)).map(x=>`${esc(x.status)} ${fmt(+x.n)}`).join(', '):''} · ${[...new Set(a.map(x=>x.canal).filter(Boolean))].map(esc).join(', ')||'canal –'}`)},
+  {v:fmt(des+bo),l:'Descadastros e inválidos',s:`${fmt(des)} saíram · ${fmt(bo)} voltaram${falha?` · ${fmt(falha)} envios com falha`:''}`,rows:[`Descadastros: ${fmt(des)}`,`E-mails inválidos: ${fmt(bo)}`,`Envios com falha: ${fmt(falha)}`]},
+  {v:fmt(vE),l:'Visitas vindas do e-mail',s:env?`${pc1(vE,env)} dos enviados clicaram e abriram a página`:'sem envios ainda',rows:ER.map(x=>`${esc(x.c)}: ${fmt(+x.v)} visitas · ${fmt(+x.fm)} enviaram formulário · ${fmt(+x.ck)} foram ao checkout`)},
+  {v:`${fmt(cE)} · ${fmt(iE)}`,l:'Cadastros · ingressos pelo e-mail',s:`último toque e-mail · ${fmt(+M.eped||0)} venda(s) com origem e-mail`,rows:EC.map(x=>`${esc(x.c)}: ${fmt(+x.n)} cadastros no Radar · ${fmt(+x.i)} ingressos`)}],'dzBaseL');
+ const hoje=ymd(new Date(Date.now()-3*3600e3)),H=C.filter(c=>String(c.data).slice(0,10)===hoje||(c.status==='andamento'&&String(c.data).slice(0,10)<=hoje));
+ $('dzHoje').innerHTML=H.length?`<p class="mini" style="margin-top:10px"><b>Ações de hoje e em andamento:</b><br>${H.map(c=>`${c.status==='feito'?'✓':c.status==='andamento'?'◐':'○'} ${esc(c.codigo||'')} ${esc(c.titulo)}${c.obs?` <span class="mini">· ${esc(String(c.obs).split('\n').pop().slice(0,140))}</span>`:''}`).join('<br>')}</p>`:'';
+ const eRow=`${fmt(env)} e-mails enviados, ${fmt(fila)} na fila · ${fmt(vE)} visitas e ${fmt(cE)} cadastros vindos do e-mail`;
+ $('dzBase').tBodies[0].innerHTML=[['Base de e-mail (compradores e leads)',fmt(nB),'Régua de 2 em 2 dias: Radar, Farda Preta, Desafio. Sem venda para aluno ativo da mentoria.',eRow],['Faixa A (nota 60+)','133','Convite para a live e depois a oferta. Conversa individual.','–'],['Faixa B (40 a 59)','1.382','Convite para a live; oferta depois de participar.','–'],['PPPE','1.680','Falar da prova. A inscrição fecha em 04/01, primeiro dia do desafio.','–'],['Podem receber WhatsApp hoje','1.217','Lotes pequenos, com pausas. Nunca em quem já tem conversa aberta nem em aluno da Tutory.','nenhum envio registrado'],['Base total','3.691','Instagram, ManyChat, WhatsApp e Ranking.','–']].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="l">${esc(r[2])}</td><td class="l">${esc(r[3])}</td></tr>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dzNav button');if(!b)return;const t=document.getElementById(b.dataset.go);t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
+const dzObs=c=>`<div class="obs"><textarea id="obs${c.id}" rows="2" maxlength="1000" placeholder="Observação (bloqueio, pendência, decisão)" aria-label="Observação de ${esc(c.titulo)}">${esc(c.obs||'')}</textarea><button data-sobs="${c.id}">Salvar observação</button></div>`;
+async function dzMc(){try{const f=d=>ymd(new Date(d.getTime()-3*3600e3));const r=await dzMcp.callTool('Metricool Social Media Management','getAnalyticsDataByMetrics',{brandId:'8812092',from:f(new Date(Date.now()-13*864e5))+'T00:00:00-03:00',to:f(new Date())+'T23:59:59-03:00',metrics:['IGEV01','IGEV43','IGEV44','IGEV06','IGEV05','IGEV42','IGEV37','IGEV18']});
+ let p=r?.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch(_){p=null}if(!p?.rows){const t=(r?.content||[]).map(c=>c.text||'').join('');p=JSON.parse(t)}const cols=p.headers[0].columns;DZ.mc=p.rows.map(x=>Object.fromEntries(cols.map((c,i)=>[c,x[i]])));DZ.mcErr=null}catch(e){DZ.mcErr=String(e?.code||e?.message||e).slice(0,80)}try{dzMov()}catch(_){}}
+function dzMov(){const M=DZ.mov||{},E=M.em||{},C=M.conf||{},S=M.serie||[],K=M.cont||{},I=M.ig||[],IF=M.igf||{},D=M.igd||[];
+ const sEnv=S.reduce((a,x)=>a+ +x.env,0),tot=(+E.radar_t||0)+(+C.t||0)+sEnv,ig=I.reduce((a,x)=>a+ +x.n,0),ig24=I.reduce((a,x)=>a+ +x.h24,0),sum=k=>D.reduce((a,x)=>a+(+x[k]||0),0);
+ numBtns('mvK',[
+  {v:fmt(tot),l:'E-mails enviados',s:`hoje: ${fmt(+E.radar_h||0)} PDFs do Radar`,rows:[`PDF do Radar: ${fmt(+E.radar_t||0)} (7 dias: ${fmt(+E.radar_7||0)})`,`Confirmação de compra: ${fmt(+C.t||0)}`,`Régua de e-mails: ${fmt(sEnv)}`]},
+  {v:fmt(sEnv),l:'Régua de e-mails (E1 a E8)',s:S.length?`${S.length} peça(s) enviadas`:'começa em 19/12 (E1)',rows:S.map(x=>`${esc(x.peca)}: ${fmt(+x.env)} enviados${+x.outros?` · ${fmt(+x.outros)} com falha ou na fila`:''}`)},
+  {v:fmt((+K.des||0)+(+K.bounce||0)),l:'Descadastros e e-mails inválidos',s:`de ${fmt(+K.n||0)} contatos na base da régua`,rows:[`Descadastros: ${fmt(+K.des||0)}`,`E-mails inválidos (bounce): ${fmt(+K.bounce||0)}`]},
+  {v:fmt(ig),l:'Comentários com palavra-chave',s:`últimas 24h: ${fmt(ig24)}`,rows:I.map(x=>`${esc(x.palavra)}: ${fmt(+x.n)} comentários de ${fmt(+x.pessoas)} pessoa(s)`)},
+  {v:IF.pessoas?P(pct(+IF.cad,+IF.pessoas)):'–',l:'Comentou e se cadastrou no Radar',s:`${fmt(+IF.cad||0)} de ${fmt(+IF.pessoas||0)} pessoas que comentaram`,rows:[]},
+  {v:fmt(+M.igv||0),l:'Visitas vindas do Instagram',s:'comentário, story, Direct, bio e inferidas',rows:[]},
+  ...(()=>{const MC=(DZ.mc||[]).filter(x=>x.IGEV01!=null||x.IGEV06!=null),L7=MC.slice(-7),s=k=>L7.reduce((a,x)=>a+(+x[k]||0),0),fo=MC.length?+MC[MC.length-1].IGEV01:null,lin=x=>`${dt(String(x.evdate).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'))}: alcance ${fmt(+x.IGEV06||0)} · visualizações ${fmt(+x.IGEV05||0)} · ${x.IGEV43==null?'seguidores ainda não fechados':`+${fmt(+x.IGEV43)} / −${fmt(+x.IGEV44||0)} seguidores`} · ${fmt(+x.IGEV42||0)} contas engajadas · ${fmt(+x.IGEV37||0)} conteúdos · stories alcance ${fmt(+x.IGEV18||0)}`;if(!MC.length)return [{v:'–',l:'Instagram (Metricool)',s:DZ.mcErr?'não consegui ler o Metricool: '+DZ.mcErr:'carregando…',rows:[]}];const rows=MC.slice().reverse().map(lin);return [{v:(s('IGEV43')-s('IGEV44')>=0?'+':'')+fmt(s('IGEV43')-s('IGEV44')),l:'Seguidores no Instagram (7 dias)',s:`ganhou ${fmt(s('IGEV43'))}, perdeu ${fmt(s('IGEV44'))} · total ${fmt(fo)}`,rows},{v:fmt(s('IGEV06')),l:'Alcance do Instagram (soma diária, 7 dias)',s:`${fmt(s('IGEV05'))} visualizações · orgânico + pago · via Metricool`,rows},{v:fmt(s('IGEV42')),l:'Contas que interagiram (7 dias)',s:`${fmt(s('IGEV37'))} conteúdos publicados`,rows}]})(),
+  {v:fmt(+M.wa||0),l:'Aceitaram receber WhatsApp',s:'no cadastro do Radar',rows:[]},
+  {v:'–',l:'Mensagens automáticas no WhatsApp',s:'ainda não passam por este banco',rows:['Entra quando a régua de WhatsApp existir: cada envio grava um registro aqui.']},
+  {v:fmt(+M.bv||0),l:'Entradas no grupo de compradores',s:'estimativa: abriram as boas-vindas com o link',rows:['O WhatsApp não avisa quem entrou no grupo. Contamos quem abriu a página com o link do grupo.']}],'mvL')}
+let jEt='todas',jCan='todos';
+const canalDe=t=>{t=tk(t);const s=String(t.utm_source||t.source||'').toLowerCase(),m=String(t.utm_medium||t.medium||'').toLowerCase(),c=String(t.utm_content||t.content||'').toLowerCase();
+ if(!s&&!m)return 'Sem origem';if(m==='paid')return 'Pago (anúncio)';if(c.includes('comentario'))return 'Instagram comentário';if(c.includes('story'))return 'Story/Direct';if(m==='dm')return 'Direct';if(m==='group')return 'Grupo';if(m==='email'||s==='email')return 'E-mail';if(s==='whatsapp')return 'WhatsApp';if(s==='youtube')return 'YouTube';return 'Orgânico'};
+const etapaDe=j=>{const i=String(j.ingresso_status||'').toLowerCase();
+ if(okS(j.mentoria_status))return 'Mentoria';
+ if(/reemb|cancel|estorn/.test(i))return 'Saiu';
+ if(okS(i))return !j.boas_vindas_primeiro_em?'Comprou e não abriu boas-vindas':okS(j.bump_status)?'Comprou com bump':'Comprou sem bump';
+ if(j.pix_pendente||j.abandono)return 'Carrinho parado';
+ if(j.cadastro_em)return 'Cadastrou e não comprou';return 'Outro'};
+const ETS=['Cadastrou e não comprou','Carrinho parado','Comprou e não abriu boas-vindas','Comprou sem bump','Comprou com bump','Mentoria','Saiu'];
+const ACAO={'Cadastrou e não comprou':'Comercial: convite ao desafio, só com permissão','Carrinho parado':'Vendas: recuperar o pagamento','Comprou e não abriu boas-vindas':'Suporte: reenviar acesso e grupo','Comprou sem bump':'Vendas: oferecer as gravações','Comprou com bump':'Desafio: garantir presença','Mentoria':'Mentoria: onboarding','Saiu':'Suporte: entender o motivo'};
+const diasDe=j=>{const e=j.et,ts=e==='Cadastrou e não comprou'?j.cadastro_em:e==='Carrinho parado'?j.primeiro_pedido:e==='Mentoria'?j.mentoria_em:(j.ingresso_em||j.entrada_em);return ts?Math.floor((Date.now()-new Date(ts))/864e5):null};
+const medn=a=>{a=a.filter(x=>x!=null&&isFinite(x)&&x>=0).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};
+const hrsE=(a,b)=>a&&b?(new Date(b)-new Date(a))/36e5:null;
+function dzJor(){
+ const J=(DZ.jor||[]).map(j=>{const o={...j,et:etapaDe(j),cf:canalDe(j.ft),cl:canalDe(j.lt)};o.d=diasDe(o);return o});
+ const cans=['todos',...new Set(J.map(j=>j.cf))];
+ $('jCan').innerHTML=cans.map(c=>`<button aria-pressed="${c===jCan}" data-c="${esc(c)}">${esc(c==='todos'?'Todos os canais':c)}</button>`).join('');
+ $('jCan').onclick=e=>{const b=e.target.closest('button');if(!b)return;jCan=b.dataset.c;dzJor()};
+ const F=J.filter(j=>jCan==='todos'||j.cf===jCan);
+ $('jEt').innerHTML=ETS.map(k=>`<div class="pkc"${k===jEt?' style="border-left-color:#1A1210;box-shadow:0 0 0 2px #1A121022"':''}><button class="dzn" data-e="${esc(k)}"><span class="big">${F.filter(j=>j.et===k).length}</span></button><div class="pl">${esc(k)}</div><div class="ps">${esc(ACAO[k])}</div></div>`).join('');
+ $('jEt').onclick=e=>{const b=e.target.closest('.dzn');if(!b)return;jEt=b.dataset.e;dzJor()};
+ const hh=v=>v==null?'–':v<48?fmt(v)+' h':fmt(v/24)+' dias';
+ $('jTempo').innerHTML=`Tempo mediano: cadastro até ingresso <b>${hh(medn(J.map(j=>hrsE(j.cadastro_em,j.ingresso_em))))}</b> · ingresso até abrir as boas-vindas <b>${hh(medn(J.map(j=>hrsE(j.ingresso_em,j.boas_vindas_primeiro_em))))}</b> · ingresso até mentoria <b>${hh(medn(J.map(j=>hrsE(j.ingresso_em,j.mentoria_em))))}</b> · pessoas na jornada: <b>${fmt(J.length)}</b>`;
+ const L=F.filter(j=>jEt==='todas'||j.et===jEt).sort((a,b)=>(b.d??-1)-(a.d??-1));
+ $('jLista').innerHTML=`<div class="mini" style="margin:6px 0"><b>${esc(jEt==='todas'?'Todas as etapas':jEt)}</b> · ${L.length} pessoa(s)${jEt!=='todas'?' · <button class="dzn" id="jTodas" style="color:#C0392B;text-decoration:underline">ver todas</button>':''}</div><div class="tw"><table><thead><tr><th>Pessoa</th><th>Etapa</th><th>Parada há</th><th>Primeiro toque</th><th>Último toque</th><th>Carreira</th></tr></thead><tbody>${L.slice(0,300).map(j=>`<tr><td><b>${esc(j.nome||'–')}</b> <span class="mini">${esc(j.email_mask)}</span></td><td>${esc(j.et)}</td><td>${j.d==null?'–':j.d+' d'}</td><td>${esc(j.cf)} <span class="mini">${esc(tk(j.ft).utm_content||tk(j.ft).content||'')}</span></td><td>${esc(j.cl)}</td><td>${esc(j.carreira||'–')}</td></tr>`).join('')||'<tr><td colspan="6" class="mini">Ninguém nesta etapa.</td></tr>'}</tbody></table></div>`;
+ const t=$('jTodas');if(t)t.onclick=()=>{jEt='todas';dzJor()};
+}
+
+function render(){renderAv();renderBo();renderBz();renderMi();renderPg();renderCa();dzLoad()}
+async function load(){
+ $('sub').textContent='Lendo o banco…';
+ try{const mcp=await claude.use('mcp');
+  if(!mcp){$('aviso').innerHTML='<div class="note">Este painel precisa do conector Supabase para ler os dados. Abra pelo claude.ai com o Supabase conectado.</div>';$('sub').textContent='Sem acesso ao banco nesta visualização.';return}
+  const r=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQL});D=parse(r)[0].x;render();
+  $('sub').textContent='Cada produto com faturamento, links, página, tráfego e o caminho até a venda.';
+  $('fresh').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · Bizuraço: retrato de 17/12';
+ }catch(err){$('aviso').innerHTML='<div class="note">Não consegui ler o banco: '+esc(err?.code||err?.message||err)+'. Toque em Atualizar para tentar de novo.</div>';$('sub').textContent='Falha ao ler o banco.'}
+}
+$('atu').addEventListener('click',load);load();setInterval(()=>{if(document.visibilityState==='visible')load()},120000);document.addEventListener('click',e=>{if(e.target.closest('#dzAtu'))load()});
+}
+
+</script></body></html>

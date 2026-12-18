@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Alunos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#F2EDE6;font:15px/1.5 "DM Sans",system-ui,sans-serif;color:#5C3D2E}
+.wrap{display:flex;flex-direction:column;height:100vh}
+nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid #E8DFD5;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#8B5E52;font:inherit;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px 12px 9px;cursor:pointer;white-space:nowrap;min-height:44px}
+nav button[aria-selected=true]{color:#1A1210;border-color:#C0392B}
+.st{position:relative;flex:1}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style></head>
+<body><div class="wrap">
+<nav role="tablist" id="t"><button role="tab" data-s="central.html">Central do Aluno</button><button role="tab" data-s="tutory.html">Tutory</button><button role="tab" data-s="dna.html">DNA das Alunas</button></nav>
+<div class="st" id="st"></div></div>
+<script>
+{const F={},st=document.getElementById('st');
+function go(s){if(!F[s]){const f=document.createElement('iframe');f.src=s;f.title=s;st.append(f);F[s]=f}for(const k in F)F[k].style.display=k===s?'':'none';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s))}
+document.getElementById('t').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)});go('central.html')}
+</script></body></html>

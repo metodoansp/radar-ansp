@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="central"><head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central do Aluno ANSP</title>
+<meta name="claude:search" content="Central do Aluno da Mentoria ANSP: ficha única de cada aluno com DNA, estudo na Tutory, Raio X enviados e pendentes, pagamentos, cancelamentos, reembolsos, contratos, vencimentos e renovações, com risco de não renovar e o que fazer hoje com nomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B;--dark:#1A1210;--ok:#5C3D2E;--warn:#D9822B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 24px 18px 30px;background:var(--dark);color:#FDFAF7;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.hin,main{max-width:1100px;margin:0 auto}
+main{padding:8px 20px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.eyebrow:after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#FDFAF7;line-height:1.1}
+h1 em{color:var(--red);font-style:italic}
+.sub{color:#d9c9bd;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+nav a{font-size:12px;font-weight:600;color:#FDFAF7;text-decoration:none;border:1px solid rgba(253,250,247,.3);border-radius:999px;padding:4px 10px}
+nav a:hover{background:var(--red);border-color:var(--red)}
+.ph{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;margin:2px 0 10px;line-height:1.2}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(92,61,46,.06)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.pkc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;color:var(--red)}
+.pl{font-weight:600;margin-top:4px}.ps{font-size:13px;color:var(--mut);font-weight:300}
+.mini{font-size:13px;color:var(--mut)}
+.note{background:rgba(192,57,43,.08);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.note b{color:var(--red)}
+.leigo{background:#F2EDE6;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.leigo:before{content:"Em português claro: ";font-weight:700}
+.acoes{display:grid;gap:12px}
+.ac{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:14px 16px}
+.ac.c2{border-left-color:var(--warn)}.ac.c3{border-left-color:var(--ok)}
+.ac h3{margin:0 0 4px;font-size:17px}
+.ac .why{font-size:14px;margin:4px 0}
+.ac .do{font-size:14px;font-weight:600;color:var(--red);margin-top:6px}
+.ac.c3 .do{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#F2EDE6;color:var(--ink);cursor:default}
+.chip small{color:var(--mut)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.br .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--red)}
+.bar.ok i{background:var(--ok)}.bar.w i{background:var(--warn)}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600;cursor:pointer;position:sticky;top:0;background:#fff}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select{font:inherit;font-size:14px;min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.two h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.two .ac h3{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;margin:0 0 4px}
+.br .num small{font-weight:400}
+.tap,[data-n],[data-l]{cursor:pointer}
+.br.tap{border-radius:6px;padding:3px 4px;margin:0 -4px}
+.br.tap:hover,.br.tap:focus-visible,tr.tap:hover,tr.tap:focus-visible{background:#F7F2EC;outline:none}
+.stack .tap:hover,.stack .tap:focus-visible{filter:brightness(1.15);outline:none}
+.chip[data-n]{border:1px solid transparent}.chip[data-n]:hover,.chip[data-n]:focus-visible{border-color:var(--red);outline:none}
+.pkc.tap:hover,.pkc.tap:focus-visible{box-shadow:0 2px 8px rgba(92,61,46,.15);outline:none}
+.pkc .ver,.vl{display:inline-block;margin-top:8px;font:600 12.5px "DM Sans",sans-serif;color:var(--red);background:none;border:1px solid var(--red);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.vl:hover{background:var(--red);color:#fff}
+#mdl{position:fixed;inset:0;background:rgba(26,18,16,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#mdl.on{display:flex}
+.mbox{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:18px 20px;border-top:5px solid var(--red)}
+.mtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mtop h2{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0;line-height:1.2}
+#mx{background:var(--dark);color:#fff;border:0;border-radius:999px;font:600 13px "DM Sans",sans-serif;padding:8px 14px;min-height:40px;cursor:pointer;flex:none}
+#mback{background:none;border:0;color:var(--red);font:600 13px "DM Sans",sans-serif;padding:6px 0;cursor:pointer}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.mg div{background:#F2EDE6;border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--mut)}.mg b{display:block;font-size:18px;color:var(--ink)}
+@media (max-width:600px){#mdl{padding:0;align-items:flex-end}.mbox{max-height:92vh;border-radius:14px 14px 0 0;padding:16px}#mc .tw{overflow:visible}#mc table thead{display:none}#mc table tr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}#mc table td{border:0;padding:0;text-align:left;white-space:normal;font-size:13px}#mc table td:first-child{flex-basis:100%;font-weight:700;font-size:14.5px}#mc table td:nth-child(5):before{content:'Semana: '}#mc table td:nth-child(6):before{content:'Acerto: '}#mc table td:nth-child(7):before{content:'Último: '}#mc table td:nth-child(n+5){color:var(--mut)}}
+svg text{font-family:"DM Sans",sans-serif}
+.dot{cursor:pointer}
+#tip{position:fixed;pointer-events:none;background:var(--dark);color:#FDFAF7;font-size:12.5px;padding:6px 9px;border-radius:6px;display:none;z-index:9;max-width:260px}
+details summary{cursor:pointer;font-weight:600;color:var(--red)}
+.gl dt{font-weight:700;margin-top:8px}.gl dd{margin:0 0 0 0;font-size:14px}
+</style></head><body>
+<div id="tip"></div><div id="mdl" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><div class="mtop"><div><button id="mback" hidden>‹ Voltar para a lista</button><h2 id="mt"></h2></div><button id="mx">Fechar</button></div><div id="mc"></div></div></div>
+<header><div class="hin">
+<div class="eyebrow">ANSP · MENTORIA</div>
+<h1>Central do <em>Aluno</em></h1>
+<div class="sub"><span id="sub">Carregando os dados do banco da ANSP…</span><br>Toque em qualquer número, barra, linha ou nome para ver quem são os alunos e abrir a ficha completa.</div>
+<nav><a href="#hoje">O que fazer hoje</a><a href="#risco">Risco de não renovar</a><a href="#renov">Renovações</a><a href="#dinheiro">Pagamentos</a><a href="#raiox">Raio X</a><a href="#base">Ficha completa?</a><a href="#todos">Todos os alunos</a><a href="#como">Como funciona</a></nav>
+</div></header>
+<main>
+<div id="aviso"></div>
+<div class="pk" id="kpis"></div>
+
+<section class="pane" id="hoje"><div class="eyebrow">Prioridades</div><div class="ph">O que fazer hoje, com nomes</div>
+<p class="mini">Nada aqui é enviado sozinho para os alunos. A Central só aponta quem precisa de contato; a mensagem passa pela ficha DNA e pelo seu ok.</p>
+<div class="acoes" id="acoes"></div></section>
+
+<section class="pane" id="risco"><div class="eyebrow">Investigação</div><div class="ph">Quem pode não renovar</div>
+<div class="leigo">Cruzamos o vencimento do contrato com o estudo na Tutory, o Raio X e os pagamentos. Quem vence logo e parou de estudar é quem mais corre risco de ir embora.</div>
+<div id="matriz"></div>
+<div class="note" id="riscoNota"></div></section>
+
+<section class="pane" id="renov"><div class="eyebrow">Contratos</div><div class="ph">Vencimentos e renovações</div>
+<div class="two">
+<div><h3>Vencimentos nas próximas 8 semanas</h3><div class="bars" id="venc"></div><p class="mini">Cada barra é uma semana a partir de hoje.</p></div>
+<div><h3>Histórico de renovação</h3><div class="bars" id="renovs"></div><p class="mini">Renovação = contrato do tipo Renovação ou Recorrência no Onboarding, ou Raio X de renovação.</p></div>
+</div></section>
+
+<section class="pane" id="dinheiro"><div class="eyebrow">Vendas da mentoria</div><div class="ph">Pagamentos, cancelamentos e reembolsos</div>
+<div id="meses"></div>
+<div class="leg" id="mesLeg"></div>
+<div class="two" style="margin-top:14px">
+<div><h3>O que aconteceu com cada pagamento</h3><div class="bars" id="tipos"></div></div>
+<div><h3>Quem tentou e não concluiu</h3><div class="acoes" id="recup"></div></div>
+</div></section>
+
+<section class="pane" id="raiox"><div class="eyebrow">Raio X</div><div class="ph">Raio X enviados, parados e os próximos</div>
+<div class="two">
+<div><h3>Situação dos Raio X</h3><div class="bars" id="rxst"></div></div>
+<div><h3>Raio X feitos por mês</h3><div class="bars" id="rxmes"></div></div>
+</div>
+<div class="acoes" id="rxacoes" style="margin-top:14px"></div></section>
+
+<section class="pane" id="base"><div class="eyebrow">Qualidade da base</div><div class="ph">A ficha de cada aluno está completa?</div>
+<div class="leigo">Cada aluno deveria ter as 5 peças: DNA (como falar com ele), conta na Tutory, Raio X, pagamento registrado e contrato com data de fim. Toque numa barra para ver quem está sem a peça.</div>
+<div class="bars" id="pecas"></div>
+<div class="note" id="baseNota"></div></section>
+
+<section class="pane" id="todos"><div class="eyebrow">Lista completa</div><div class="ph">Todos os alunos</div>
+<div class="ctl"><input id="busca" placeholder="Buscar nome, apelido ou plano" aria-label="Buscar"><select id="fs" aria-label="Situação"><option value="ativo">Ativos</option><option value="ex_aluno">Ex-alunos</option><option value="">Todos</option></select><select id="fg" aria-label="Estudo"><option value="">Qualquer estudo</option></select></div>
+<div class="tw"><table id="tAl"><thead><tr><th data-k="nome">Aluno</th><th data-k="g" class="l">Estudo (Tutory)</th><th data-k="plano" class="l">Plano</th><th data-k="vd">Vence em</th><th data-k="d7">Dias (7d)</th><th data-k="acc">Acerto</th><th data-k="n_rx">Raio X</th><th data-k="pago">Pago</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="pane" id="como"><div class="eyebrow">Como funciona</div><div class="ph">De onde vem cada informação</div>
+<dl class="gl">
+<dt>Alunos</dt><dd>Uma ficha por pessoa, juntando o DNA, a Tutory, os Raio X e as vendas. Fichas repetidas (mesma pessoa com nome escrito diferente) foram marcadas como repetidas e apontam para a ficha certa. Nada foi apagado.</dd>
+<dt>Estudo (Tutory)</dt><dd>Foto diária da Tutory às 7h13. Ritmo forte, no ritmo, escorregando, sumiu na semana, não arrancou, parado há mais de 30 dias.</dd>
+<dt>Vence em</dt><dd>Data de vencimento da ficha DNA; se não tiver, o fim do contrato na planilha de Onboarding.</dd>
+<dt>Pagamentos</dt><dd>Planilha Vendas ANSP (Hotmart e Hubla), só produtos de mentoria. Aprovado, reembolso, chargeback, cancelado, recusado, pendente e carrinho abandonado.</dd>
+<dt>Raio X</dt><dd>Todos os Raio X gerados até agora, com a situação do envio. Os próximos entram no mesmo banco.</dd>
+</dl></section>
+</main>
+<script>
+const PID='aaqkaxvqqlbyfodwlyht';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G={forte:['Ritmo forte','#5C3D2E'],ritmo:['No ritmo','#8B5E52'],escorregando:['Escorregando','#D9822B'],sumiu7:['Sumiu na semana','#C0392B'],novo:['Não arrancou','#E0614F'],parado:['Parado +30 dias','#1A1210'],sem:['Sem conta na Tutory','#B8A99C']};
+const TP={aprovado:['Aprovado','#5C3D2E'],reembolso:['Reembolso','#C0392B'],chargeback:['Chargeback','#1A1210'],cancelado:['Cancelado','#E0614F'],recusado:['Cartão recusado','#D9822B'],pendente:['Pix/boleto não pago','#C9A27E'],abandono:['Carrinho abandonado','#B8A99C']};
+const RXS={enviado:['Enviado','#5C3D2E'],pendente_whatsapp:['Pronto, falta enviar no WhatsApp','#C0392B'],rascunho:['Rascunho','#D9822B'],sem_estudo:['Sem estudo no período','#B8A99C'],substituido:['Trocado por versão nova','#E8DFD5']};
+const SIT={ativo:'Ativo',ex_aluno:'Ex-aluno'};
+const RUIM=['sumiu7','novo','parado'];
+let A=[],P=[],R=[],DIA_T='',LIVE=false,mcp=null;
+const byId=new Map();
+const T0=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const days=s=>s?Math.round((new Date(String(s).slice(0,10)+'T00:00:00')-T0)/864e5):null;
+const dbr=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'–';
+const brl=v=>v==null?'–':'R$ '+Math.round(+v).toLocaleString('pt-BR');
+const first=n=>String(n||'').split(' ')[0];
+const short=n=>{const p=String(n||'').trim().split(/\s+/).filter(w=>!/^(de|da|do|dos|das|e)$/i.test(w));return p.slice(0,2).join(' ')};
+const gOf=a=>a.g||'sem';
+const tag=(t,c,dark)=>`<span class="tag" style="background:${c};${dark?'color:#5C3D2E':''}">${esc(t)}</span>`;
+const gTag=a=>tag(G[gOf(a)][0],G[gOf(a)][1]);
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';tip.style.top=(e.clientY+12)+'px'}
+function hideTip(){tip.style.display='none'}
+let LST=[];const L=(t,xs,note)=>{LST.push({t,xs,note});return ` data-l="${LST.length-1}" tabindex="0" role="button"`};
+const N=id=>` data-n="${id}" tabindex="0" role="button"`;
+const chip=(a,extra)=>`<span class="chip"${N(a.id)} title="${esc(a.nome)}">${esc(short(a.nome))}${extra?` <small>${esc(extra)}</small>`:''}</span>`;
+const vd=a=>days(a.vence);
+const vtxt=a=>{const d=vd(a);return d==null?'sem data':d<0?`venceu há ${-d} dias`:d===0?'vence hoje':`vence em ${d} dias`};
+const ativos=()=>A.filter(a=>a.sit==='ativo');
+
+function bar(label,n,tot,xs,cls,t,note,numTxt){const p=tot?Math.round(n/tot*100):0;return `<div class="br tap"${L(t||label,xs,note)}><span class="lb">${esc(label)}</span><div class="bar ${cls||''}"><i style="width:${Math.min(p,100)}%"></i></div><span class="num">${numTxt??n}</span></div>`}
+function card(cls,title,why,doTxt,xs,detail,note){const shown=xs.slice(0,14);return `<div class="ac ${cls}"><h3>${esc(title)} <span style="color:var(--red)">(${xs.length})</span></h3><div class="why">${why}</div>${xs.length?`<div class="chips">${shown.map(a=>chip(a,detail?detail(a):'')).join('')}</div>${xs.length>shown.length?`<button class="vl"${L(title,xs.map(a=>[a.id,detail?detail(a):'']),note)}>Ver os ${xs.length}</button>`:`<button class="vl"${L(title,xs.map(a=>[a.id,detail?detail(a):'']),note)}>Ver lista com detalhes</button>`}`:'<p class="mini">Ninguém neste grupo hoje.</p>'}<div class="do">${doTxt}</div></div>`}
+
+function pagProblemas(){const m=new Map();P.forEach(([id,d,t])=>{if(!byId.has(id))return;const o=m.get(id)||{ap:null,tent:null,tentT:'',canc:null,cancT:''};if(t==='aprovado'){if(!o.ap||d>o.ap)o.ap=d}else if(['recusado','abandono','pendente'].includes(t)){if(!o.tent||d>o.tent){o.tent=d;o.tentT=t}}else if(['reembolso','chargeback','cancelado'].includes(t)){if(!o.canc||d>o.canc){o.canc=d;o.cancT=t}}m.set(id,o)});return m}
+
+function renderAll(){LST=[];
+const at=ativos(),PM=pagProblemas();
+const v30=at.filter(a=>{const d=vd(a);return d!=null&&d>=0&&d<=30}).sort((x,y)=>vd(x)-vd(y));
+const v15=v30.filter(a=>vd(a)<=15);
+const venc=at.filter(a=>{const d=vd(a);return d!=null&&d<0}).sort((x,y)=>vd(y)-vd(x));
+const risco=at.filter(a=>{const d=vd(a);return d!=null&&d<=30&&(RUIM.includes(a.g)||!a.g)}).sort((x,y)=>vd(x)-vd(y));
+const rxp=A.filter(a=>a.rx_pend>0).sort((x,y)=>y.rx_pend-x.rx_pend);
+const sum=at.filter(a=>RUIM.includes(a.g));
+const canc=A.filter(a=>PM.get(a.id)?.canc).sort((x,y)=>PM.get(y.id).canc.localeCompare(PM.get(x.id).canc));
+const recup=A.filter(a=>{const o=PM.get(a.id);return o&&o.tent&&days(o.tent)>=-45&&(!o.ap||o.ap<o.tent)});
+const pecas=a=>[a.dna,!!a.g,a.n_rx>0,a.n_aprov>0,!!(a.fim||a.vence)].filter(Boolean).length;
+const incomp=at.filter(a=>pecas(a)<5);
+const semDna=at.filter(a=>!a.dna);
+const k=(n,l,s,t,xs,note)=>`<div class="pkc tap"${L(t,xs,note)}><span class="big">${n}</span><div class="pl">${l}</div><div class="ps">${s}</div></div>`;
+$('kpis').innerHTML=[
+k(at.length,'Alunos ativos','com ficha na Central','Alunos ativos',at.map(a=>[a.id,a.plano||a.pt||''])),
+k(v30.length,'Vencem em 30 dias',`${v15.length} nos próximos 15`,'Vencem em até 30 dias',v30.map(a=>[a.id,vtxt(a)])),
+k(venc.length,'Já venceram','sem renovação registrada','Venceram sem renovação registrada',venc.map(a=>[a.id,vtxt(a)])),
+k(risco.length,'Risco alto','vencem logo e pararam','Vencem em até 30 dias e pararam de estudar',risco.map(a=>[a.id,vtxt(a)+' · '+G[gOf(a)][0]])),
+k(rxp.reduce((s,a)=>s+a.rx_pend,0),'Raio X parados',`de ${rxp.length} alunos`,'Raio X prontos que não foram enviados',rxp.map(a=>[a.id,a.rx_pend+' pendente(s) · último '+dbr(a.rx_ult)])),
+k(sum.length,'Pararam na Tutory','sumiram, não arrancaram ou parados','Ativos que pararam na Tutory',sum.map(a=>[a.id,G[a.g][0]+(a.ult?' · último estudo '+a.ult:'')])),
+k(canc.length,'Cancelaram ou reembolso','em toda a história','Cancelamentos, reembolsos e chargebacks',canc.map(a=>[a.id,TP[PM.get(a.id).cancT][0]+' em '+dbr(PM.get(a.id).canc)])),
+k(incomp.length,'Fichas incompletas','falta alguma das 5 peças','Ativos com ficha incompleta',incomp.map(a=>[a.id,pecas(a)+' de 5 peças']))
+].join('');
+
+$('acoes').innerHTML=[
+card('','Renovar antes de vencer','Contrato vence nos próximos 15 dias. É a hora do contato de renovação, com o link certo e o Pix sem juros.','Fazer hoje: mensagem de renovação pela ficha DNA (Betina envia depois do seu ok).',v15,a=>vtxt(a)),
+card('','Risco alto: vence logo e parou de estudar','Vence em até 30 dias e está sumido, parado ou não arrancou na Tutory (ou nem tem conta). Esses quase nunca renovam sem uma conversa antes.','Fazer hoje: ligação ou áudio pessoal para destravar o estudo antes de falar de renovação.',risco,a=>vtxt(a)+' · '+G[gOf(a)][0]),
+card('c2','Venceu e não aparece renovação','A data de vencimento passou e não há renovação registrada no banco. Pode ter renovado por fora (confirmar) ou saído.','Conferir: renovou? Se não, oferta de retorno; se saiu, marcar como ex-aluno.',venc,a=>vtxt(a)),
+card('c2','Raio X prontos e não enviados','O Raio X foi gerado, mas ainda não saiu no WhatsApp. Cada dia parado deixa o Raio X mais velho.','Revisar e liberar o envio (nada sai sem o seu ok).',rxp,a=>a.rx_pend+' pendente(s)'),
+card('c2','Tentou pagar e não concluiu','Cartão recusado, Pix ou boleto não pago ou carrinho abandonado nos últimos 45 dias, sem pagamento aprovado depois.','Mandar o link de novo com a opção de Pix.',recup,a=>{const o=PM.get(a.id);return TP[o.tentT][0]+' '+dbr(o.tent)}),
+card('c2','Pararam na Tutory','Ativos que sumiram na semana, não arrancaram ou estão parados há mais de 30 dias.','Mensagem curta e pessoal oferecendo ajustar o plano.',sum,a=>G[a.g][0]),
+card('c3','Sem ficha DNA','Sem DNA não dá para escrever do jeito certo para o aluno.','Preencher o DNA antes do próximo contato.',semDna,a=>a.plano||'')
+].join('');
+
+// matriz de risco
+const VB=[['Já venceu',d=>d!=null&&d<0],['Até 15 dias',d=>d!=null&&d>=0&&d<=15],['16 a 30 dias',d=>d!=null&&d>15&&d<=30],['31 a 60 dias',d=>d!=null&&d>30&&d<=60],['Mais de 60 dias',d=>d!=null&&d>60],['Sem data',d=>d==null]];
+const GB=[['Estudando bem',a=>a.g==='forte'||a.g==='ritmo',0],['Escorregando',a=>a.g==='escorregando',1],['Parou',a=>RUIM.includes(a.g),2],['Sem Tutory',a=>!a.g,2]];
+let mh=`<div class="tw"><table><thead><tr><th class="l">Vencimento</th>${GB.map(g=>`<th>${g[0]}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
+VB.forEach(([vl,vf],ri)=>{const row=at.filter(a=>vf(vd(a)));mh+=`<tr><td class="l"><b>${vl}</b></td>`;GB.forEach(([gl,gf,lev])=>{const xs=row.filter(gf);const hot=lev===2&&ri<=2,warm=(lev===1&&ri<=2)||(lev===2&&ri===3);const bg=!xs.length?'#fff':hot?'#C0392B':warm?'#F4D3B5':'#F2EDE6';const fc=hot&&xs.length?'#fff':'#5C3D2E';mh+=`<td class="tap"${L(vl+' · '+gl,xs.map(a=>[a.id,vtxt(a)+' · '+G[gOf(a)][0]]))} style="background:${bg};color:${fc};font-weight:700;text-align:center">${xs.length||'·'}</td>`});mh+=`<td class="tap"${L(vl,row.map(a=>[a.id,vtxt(a)]))}>${row.length}</td></tr>`});
+mh+='</tbody></table></div><p class="mini">Vermelho = vence em até 30 dias (ou já venceu) e parou de estudar. Laranja = atenção. Toque em qualquer número.</p>';
+$('matriz').innerHTML=mh;
+const pagos=at.filter(a=>vd(a)!=null&&vd(a)<=30);
+$('riscoNota').innerHTML=`<b>Leitura:</b> dos ${pagos.length} ativos que vencem em até 30 dias ou já venceram, <b>${pagos.filter(a=>RUIM.includes(a.g)||!a.g).length}</b> pararam de estudar ou não têm conta na Tutory. Começar por eles protege a renovação.`;
+
+// vencimentos por semana
+const wk=[];for(let i=0;i<8;i++){const xs=at.filter(a=>{const d=vd(a);return d!=null&&d>=i*7&&d<i*7+7});const ini=new Date(T0.getTime()+i*7*864e5);wk.push([`Semana de ${String(ini.getDate()).padStart(2,'0')}/${String(ini.getMonth()+1).padStart(2,'0')}`,xs])}
+const mw=Math.max(1,...wk.map(w=>w[1].length));
+$('venc').innerHTML=wk.map(([l,xs])=>bar(l,xs.length,mw,xs.map(a=>[a.id,vtxt(a)+' · '+G[gOf(a)][0]]),xs.some(a=>RUIM.includes(a.g)||!a.g)?'':'ok','Vencem na '+l.toLowerCase())).join('');
+const ren=at.filter(a=>a.n_renov>0),pri=at.filter(a=>!a.n_renov&&a.n_ct>0),semc=at.filter(a=>!a.n_ct),ex=A.filter(a=>a.sit==='ex_aluno');
+const mr=Math.max(ren.length,pri.length,semc.length,ex.length,1);
+$('renovs').innerHTML=bar('Ativos que já renovaram',ren.length,mr,ren.map(a=>[a.id,a.n_renov+' renovação(ões) · '+(a.mod||'')]),'ok')+bar('Ativos no 1º contrato',pri.length,mr,pri.map(a=>[a.id,(a.mod||'')+' · '+vtxt(a)]),'w')+bar('Ativos sem contrato no Onboarding',semc.length,mr,semc.map(a=>[a.id,vtxt(a)]),'w','Ativos sem contrato no Onboarding','Alunos antigos (antes da planilha de Onboarding). A data vem do DNA ou do último pagamento.')+bar('Ex-alunos (saíram)',ex.length,mr,ex.map(a=>[a.id,a.ult_compra?'última compra '+dbr(a.ult_compra):'']),'');
+
+// pagamentos por mês
+const mm=[];const now=new Date(T0);for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);mm.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+const grp=[['Aprovados',['aprovado'],'#5C3D2E'],['Cancelou ou reembolso',['reembolso','chargeback','cancelado'],'#C0392B'],['Tentou e não pagou',['recusado','pendente','abandono'],'#D9822B']];
+const agg=mm.map(m=>grp.map(([l,ts])=>{const rows=P.filter(p=>byId.has(p[0])&&String(p[1]).slice(0,7)===m&&ts.includes(p[2]));return rows}));
+const mx=Math.max(1,...agg.map(g=>g.reduce((s,r)=>s+r.length,0)));
+const W=720,H=180,bw=W/12;
+let sv=`<svg viewBox="0 0 ${W} ${H+28}" width="100%" role="img" aria-label="Pagamentos por mês">`;
+agg.forEach((g,i)=>{let y=H;g.forEach((rows,j)=>{if(!rows.length)return;const h=rows.length/mx*(H-14);y-=h;const nm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm[i].slice(5)-1]+'/'+mm[i].slice(2,4);sv+=`<rect class="dot" x="${i*bw+6}" y="${y}" width="${bw-12}" height="${h}" fill="${grp[j][2]}"${L(grp[j][0]+' em '+nm,rows.map(p=>[p[0],TP[p[2]][0]+' '+dbr(p[1])+(p[3]?' · '+brl(p[3]):'')]))} data-tip="${nm}: ${rows.length} ${grp[j][0].toLowerCase()}"></rect>`});const tot=g.reduce((s,r)=>s+r.length,0);if(tot)sv+=`<text x="${i*bw+bw/2}" y="${y-4}" text-anchor="middle" font-size="11" fill="#5C3D2E">${tot}</text>`;sv+=`<text x="${i*bw+bw/2}" y="${H+16}" text-anchor="middle" font-size="11" fill="#8B5E52">${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm[i].slice(5)-1]}</text>`});
+sv+='</svg>';$('meses').innerHTML='<h3 class="mini" style="margin:0 0 6px">Movimentos de pagamento da mentoria por mês (últimos 12 meses)</h3>'+sv;
+$('mesLeg').innerHTML=grp.map(g=>`<span style="--c:${g[2]}">${g[0]}</span>`).join('');
+const tt=Object.keys(TP).map(t=>[t,P.filter(p=>byId.has(p[0])&&p[2]===t)]);const mt=Math.max(1,...tt.map(x=>x[1].length));
+$('tipos').innerHTML=tt.map(([t,rows])=>bar(TP[t][0],rows.length,mt,rows.sort((a,b)=>String(b[1]).localeCompare(a[1])).map(p=>[p[0],dbr(p[1])+(p[3]?' · '+brl(p[3]):'')+(p[4]?' · '+p[4]:'')]),t==='aprovado'?'ok':['recusado','pendente','abandono'].includes(t)?'w':'','Pagamentos: '+TP[t][0])).join('');
+$('recup').innerHTML=card('c2','Recuperar nos últimos 45 dias','Sem pagamento aprovado depois da tentativa.','Reenviar o link com Pix.',recup,a=>{const o=PM.get(a.id);return TP[o.tentT][0]+' '+dbr(o.tent)})+card('','Cancelaram ou pediram reembolso','Toque para ver quando e o que dizia o estudo e o Raio X da pessoa antes de sair.','Investigar o motivo na ficha e registrar.',canc,a=>{const o=PM.get(a.id);return TP[o.cancT][0]+' '+dbr(o.canc)});
+
+// raio x
+const RV=R.filter(r=>byId.has(r[0]));
+const st=Object.keys(RXS).map(s=>[s,RV.filter(r=>r[3]===s)]);const ms=Math.max(1,...st.map(x=>x[1].length));
+$('rxst').innerHTML=st.map(([s,rows])=>bar(RXS[s][0],rows.length,ms,rows.sort((a,b)=>String(b[1]).localeCompare(a[1])).map(r=>[r[0],(r[2]==='renovacao'?'Raio X de renovação ':'Raio X ')+dbr(r[1])]),s==='enviado'?'ok':s==='pendente_whatsapp'?'':'w','Raio X: '+RXS[s][0])).join('');
+const rm=[...new Set(RV.map(r=>String(r[1]).slice(0,7)))].sort().slice(-8);const mrm=Math.max(1,...rm.map(m=>RV.filter(r=>String(r[1]).slice(0,7)===m).length));
+$('rxmes').innerHTML=rm.map(m=>{const rows=RV.filter(r=>String(r[1]).slice(0,7)===m);const env=rows.filter(r=>r[3]==='enviado').length;return bar(m.slice(5)+'/'+m.slice(0,4),rows.length,mrm,rows.map(r=>[r[0],RXS[r[3]]?.[0]||r[3]]),'','Raio X de '+m.slice(5)+'/'+m.slice(0,4),null,`${rows.length} <small class="mini">${env} env.</small>`)}).join('');
+const prox=at.filter(a=>{const d=days(a.rx_prox);return d!=null&&d>=0&&d<=7}).sort((x,y)=>days(x.rx_prox)-days(y.rx_prox));
+const atr=at.filter(a=>{const d=days(a.rx_prox);return d!=null&&d<0}).sort((x,y)=>days(x.rx_prox)-days(y.rx_prox));
+const nunca=at.filter(a=>!a.n_rx);
+$('rxacoes').innerHTML=card('c3','Próximos Raio X (7 dias)','Data prevista do próximo Raio X nos próximos 7 dias.','Preparar com os dados da Tutory.',prox,a=>'previsto '+dbr(a.rx_prox))+card('c2','Raio X atrasados','A data prevista do próximo Raio X já passou.','Gerar o Raio X desta semana.',atr,a=>'era '+dbr(a.rx_prox))+card('c2','Ativos que nunca receberam Raio X','Sem nenhum Raio X no banco.','Incluir na próxima rodada.',nunca,a=>a.plano||'');
+
+// peças
+const PC=[['DNA (como falar com o aluno)',a=>a.dna],['Conta na Tutory',a=>!!a.g],['Pelo menos 1 Raio X',a=>a.n_rx>0],['Pagamento registrado',a=>a.n_aprov>0],['Data de fim do contrato',a=>!!(a.fim||a.vence)]];
+$('pecas').innerHTML=PC.map(([l,f])=>{const tem=at.filter(f),sem=at.filter(a=>!f(a));const p=Math.round(tem.length/Math.max(at.length,1)*100);return `<div class="br tap"${L('Sem: '+l,sem.map(a=>[a.id,a.plano||'']),'Ativos que estão sem esta peça na ficha.')}><span class="lb">${esc(l)}</span><div class="bar ${p>=80?'ok':p>=50?'w':''}"><i style="width:${p}%"></i></div><span class="num">${p}% <small class="mini">${sem.length} sem</small></span></div>`}).join('');
+const comp=at.filter(a=>pecas(a)===5);
+$('baseNota').innerHTML=`<b>${comp.length}</b> de ${at.length} ativos têm a ficha completa. <span class="tap" style="text-decoration:underline"${L('Ativos com ficha completa',comp.map(a=>[a.id,a.plano||'']))}>Ver quem</span>.`;
+draw()}
+
+// tabela
+let sk='vd',sd=1;
+function draw(){const q=$('busca').value.toLowerCase(),fs=$('fs').value,fg=$('fg').value;
+let xs=A.filter(a=>(!fs||a.sit===fs)&&(!fg||gOf(a)===fg)&&[a.nome,a.ap,a.plano,a.pt].join(' ').toLowerCase().includes(q));
+const val=a=>sk==='vd'?(vd(a)??9e9):sk==='g'?Object.keys(G).indexOf(gOf(a)):sk==='plano'?(a.plano||a.pt||'~'):a[sk]??(typeof A[0]?.[sk]==='string'?'~':-1);
+xs.sort((x,y)=>{const p=val(x),q2=val(y);return (typeof p==='string'?p.localeCompare(q2):p-q2)*sd});
+$('tAl').querySelector('tbody').innerHTML=xs.map(a=>`<tr class="tap"${N(a.id)}><td>${esc(a.nome)}${a.sit==='ex_aluno'?' <small class="mini">(ex-aluno)</small>':''}</td><td class="l">${gTag(a)}</td><td class="l" style="white-space:normal;max-width:240px">${esc(a.plano||a.pt||'–')}</td><td>${vd(a)==null?'–':`<span style="color:${vd(a)<0?'#C0392B':vd(a)<=15?'#D9822B':'inherit'}">${vd(a)<0?'venceu':vd(a)+' d'}</span>`}</td><td>${a.g?a.d7+'/'+(a.disp7??7):'–'}</td><td>${a.acc?Math.round(a.acc)+'%':'–'}</td><td>${a.n_rx?a.rx_env+'/'+a.n_rx:'–'}</td><td>${a.pago?brl(a.pago):'–'}</td></tr>`).join('')||'<tr><td colspan="8">Ninguém com esse filtro.</td></tr>'}
+$('fg').innerHTML='<option value="">Qualquer estudo</option>'+Object.keys(G).map(g=>`<option value="${g}">${G[g][0]}</option>`).join('');
+['busca','fs','fg'].forEach(i=>$(i).addEventListener('input',draw));
+document.querySelectorAll('#tAl th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sk===k)sd=-sd;else{sk=k;sd=1}draw()}));
+
+// modal
+let lastL=null;
+function openM(t,html,back){$('mt').textContent=t;$('mc').innerHTML=html;$('mback').hidden=!back;$('mdl').classList.add('on');$('mdl').querySelector('.mbox').scrollTop=0;$('mx').focus()}
+function closeM(){$('mdl').classList.remove('on')}
+function openList(i){lastL=i;const o=LST[i];const xs=o.xs;
+const rows=xs.map(([id,ex])=>{const a=byId.get(id);if(!a)return '';return `<tr class="tap"${N(id)}><td>${esc(a.nome)}</td><td class="l" style="white-space:normal">${esc(ex||'')}</td><td class="l">${gTag(a)}</td><td class="l" style="white-space:normal">${esc(a.plano||a.pt||'')}</td><td>${esc(vtxt(a))}</td></tr>`}).join('');
+openM(o.t+' ('+xs.length+')',(o.note?`<p class="mini">${o.note}</p>`:'')+(xs.length?`<div class="tw"><table><thead><tr><th class="l">Aluno</th><th class="l">Detalhe</th><th class="l">Estudo</th><th class="l">Plano</th><th>Contrato</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mini">Toque num aluno para abrir a ficha completa.</p>`:'<p>Ninguém neste grupo.</p>'),false)}
+const H3=t=>`<h3 style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px">${t}</h3>`;
+function fichaBase(a){const PM=pagProblemas().get(a.id);return `<p>${tag(SIT[a.sit]||a.sit,'#8B5E52')} ${gTag(a)} <span class="mini">${esc(a.plano||a.pt||'')}</span></p>${a.ap?`<p class="mini">Apelido: <b>${esc(a.ap)}</b></p>`:''}<div class="mg"><div><b>${esc(vtxt(a))}</b>${a.vence?'contrato até '+dbr(a.vence):'contrato'}</div><div><b>${a.g?a.d7+' de '+(a.disp7??7):'–'}</b>dias na semana</div><div><b>${a.g?a.d30+' de '+(a.disp30??30):'–'}</b>dias no mês</div><div><b>${a.h30!=null?a.h30+'h':'–'}</b>no mês</div><div><b>${a.prog!=null?Math.round(a.prog)+'%':'–'}</b>do plano feito</div><div><b>${a.acc?Math.round(a.acc)+'%':'–'}</b>acerto</div><div><b>${a.atraso??'–'}</b>dias de atraso</div><div><b>${esc(a.ult||'–')}</b>último estudo</div><div><b>${a.n_rx?a.rx_env+' de '+a.n_rx:'0'}</b>Raio X enviados${a.rx_pend?` · <span style="color:#C0392B">${a.rx_pend} parado(s)</span>`:''}</div><div><b>${brl(a.pago)}</b>pago (${a.n_aprov||0} compras)</div>${a.n_renov?`<div><b>${a.n_renov}</b>renovações</div>`:''}${PM?.canc?`<div><b style="color:#C0392B">${TP[PM.cancT][0]}</b>em ${dbr(PM.canc)}</div>`:''}</div>`}
+async function openAluno(id,fromList){const a=byId.get(id);if(!a)return;openM(a.nome,fichaBase(a)+(LIVE?'<p class="mini">Carregando DNA, pagamentos, contratos e Raio X…</p>':'<p class="mini">Abra a Central dentro do Claude para ver DNA, pagamentos e Raio X.</p>'),fromList);if(!LIVE)return;
+try{const q=`select json_build_object('a',(select row_to_json(c) from central_alunos c where id=${+id}),
+'p',(select json_agg(json_build_object('data',(data at time zone 'America/Sao_Paulo')::date,'produto',produto,'plataforma',plataforma,'tipo',tipo,'valor',coalesce(valor_liquido,valor_bruto),'forma',forma_pagamento) order by data desc) from aluno_pagamentos where aluno_id=${+id}),
+'c',(select json_agg(json_build_object('produto',produto,'mod',modalidade,'ini',inicio,'fim',fim,'valor',valor) order by inicio desc nulls last) from aluno_contratos where aluno_id=${+id}),
+'r',(select json_agg(json_build_object('data',data,'tipo',tipo,'plano',plano,'sit',situacao,'st',status_envio,'prox',proximo,'ini',periodo_ini,'fim',periodo_fim,'res',resumo,'msg',mensagem) order by data desc nulls last) from aluno_raiox where aluno_id=${+id}),
+'dup',(select json_agg(nome) from alunos where juntado_em=${+id})) x`;
+const x=parse(await mcp.callTool('Supabase','execute_sql',{project_id:PID,query:q}))[0].x;if($('mt').textContent!==a.nome)return;
+const d=x.a||{};let h=fichaBase(a);
+if(x.dup?.length)h+=`<p class="mini">Também aparece como: ${x.dup.map(esc).join(', ')} (fichas repetidas juntadas aqui).</p>`;
+if(d.alerta)h+=`<div class="note"><b>Alerta:</b> ${esc(d.alerta)}</div>`;
+const dna=[['Como chamar',d.como_chamar],['Como fala',d.como_fala],['Contexto',d.contexto],['Histórico',d.historico],['Diagnóstico',d.diagnostico],['Próximo passo',d.proximo_passo],['Devolutiva',d.devolutiva]].filter(r=>r[1]);
+h+=H3('DNA do aluno')+(dna.length?`<dl class="gl">${dna.map(([k,v])=>`<dt>${k}</dt><dd style="white-space:pre-wrap">${esc(v)}</dd>`).join('')}</dl>`:'<p class="mini">Sem ficha DNA ainda.</p>');
+h+=H3('Contratos (Onboarding)')+(x.c?.length?`<div class="tw"><table><thead><tr><th class="l">Tipo</th><th>Início</th><th>Fim</th><th>Valor</th></tr></thead><tbody>${x.c.map(c=>`<tr><td class="l">${esc(c.mod||c.produto||'')}</td><td>${dbr(c.ini)}</td><td>${dbr(c.fim)}</td><td>${brl(c.valor)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mini">Sem contrato na planilha de Onboarding.</p>');
+h+=H3('Pagamentos')+(x.p?.length?`<div class="tw"><table><thead><tr><th class="l">Data</th><th class="l">O que aconteceu</th><th class="l">Produto</th><th>Valor</th></tr></thead><tbody>${x.p.map(p=>`<tr><td class="l">${dbr(p.data)}</td><td class="l">${tag(TP[p.tipo]?.[0]||p.tipo,TP[p.tipo]?.[1]||'#8B5E52',p.tipo==='abandono')}</td><td class="l" style="white-space:normal">${esc(p.produto||'')} <small class="mini">${esc(p.plataforma||'')}${p.forma?' · '+esc(p.forma):''}</small></td><td>${brl(p.valor)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mini">Nenhum pagamento encontrado na planilha de vendas.</p>');
+const rs=(x.r||[]);
+h+=H3('Raio X ('+rs.length+')');
+if(rs.length){const ev=rs.filter(r=>r.res&&r.res.pct_acertos!=null).slice().reverse();
+if(ev.length>1){const W=600,Hh=70,mxh=Math.max(1,...ev.map(r=>+r.res.horas||0));h+=`<svg viewBox="0 0 ${W} ${Hh+18}" width="100%" role="img" aria-label="Horas por Raio X">${ev.map((r,i)=>{const bw=W/ev.length,hh=(+r.res.horas||0)/mxh*Hh;return `<rect x="${i*bw+3}" y="${Hh-hh}" width="${bw-6}" height="${Math.max(hh,1)}" fill="#8B5E52"><title>${dbr(r.data)}: ${r.res.horas||0}h, acerto ${r.res.pct_acertos}%</title></rect><text x="${i*bw+bw/2}" y="${Hh+13}" font-size="10" text-anchor="middle" fill="#8B5E52">${dbr(r.data).slice(0,5)}</text>`}).join('')}</svg><p class="mini">Horas estudadas em cada período de Raio X.</p>`}
+h+=rs.map(r=>{const s=r.res||{};const k=[s.horas!=null&&`${s.horas}h${s.horas_ant!=null?` (antes ${s.horas_ant}h)`:''}`,s.dias_ativos!=null&&`${s.dias_ativos} dias ativos`,s.pct_acertos!=null&&`acerto ${s.pct_acertos}%`,s.questoes!=null&&`${s.questoes} questões`,s.pct_meta!=null&&`meta ${s.pct_meta}%`,s.dias_atraso!=null&&`${s.dias_atraso} dias de atraso`].filter(Boolean).join(' · ');const stt=r.st||r.sit;return `<details style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0"><summary>${dbr(r.data)} · ${r.tipo==='renovacao'?'Raio X de renovação':'Raio X'} ${tag(RXS[stt]?.[0]||stt||'',RXS[stt]?.[1]||'#8B5E52',stt==='substituido')}</summary><p class="mini">${esc(r.plano||'')}${r.ini?` · período ${dbr(r.ini)} a ${dbr(r.fim)}`:''}${r.prox?` · próximo ${dbr(r.prox)}`:''}</p>${k?`<p style="font-size:14px">${esc(k)}</p>`:''}${r.msg?`<div style="white-space:pre-wrap;font-size:13.5px;background:#F2EDE6;border-radius:8px;padding:10px">${esc(r.msg)}</div>`:''}</details>`}).join('')}else h+='<p class="mini">Nenhum Raio X ainda.</p>';
+$('mc').innerHTML=h}catch(e){$('mc').insertAdjacentHTML('beforeend','<p class="mini">Não consegui carregar o restante da ficha agora.</p>')}}
+document.addEventListener('click',e=>{if(e.target.id==='mx'||e.target.id==='mdl'){closeM();return}if(e.target.id==='mback'){openList(lastL);return}
+const el=e.target.closest('[data-n],[data-l]');if(!el)return;const inM=!!el.closest('#mdl');
+if(el.dataset.n!==undefined){hideTip();openAluno(+el.dataset.n,inM&&lastL!==null)}else{openList(+el.dataset.l)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-n],[data-l]')&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}});
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(e,esc(t.dataset.tip));else hideTip()});
+
+const parse=r=>{let t=(r?.content||[]).map(c=>c.text||'').join('\n');let p=r?.payload;if(!t)t=typeof p==='string'?p:JSON.stringify(p??'');try{const o=JSON.parse(t);if(typeof o?.result==='string')t=o.result;else if(Array.isArray(o))return o}catch(_){}const m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('sem dados');return JSON.parse(m[0])};
+const SQL=`select json_build_object(
+'dia',(select to_char(max(dia),'DD/MM/YYYY') from tutory_alunos_foto),
+'a',(select json_agg(json_build_object('id',id,'nome',nome,'sit',situacao,'ap',apelido,'plano',plano_atual,'vence',vence,'g',grupo,'pt',plano_tutory,'d7',d7,'disp7',disp7,'d30',d30,'disp30',disp30,'h30',h30,'acc',acc,'atraso',atraso,'prog',prog,'ult',ultimo_estudo,'n_rx',n_rx,'rx_env',rx_env,'rx_pend',rx_pend,'rx_ult',rx_ult,'rx_prox',rx_prox,'pago',pago,'n_aprov',n_aprov,'ult_compra',ult_compra::date,'fim',fim_contrato,'n_ct',n_contratos,'n_renov',coalesce(n_renov,0)+coalesce(rx_renov,0),'mod',modalidade,'dna',(como_chamar is not null or contexto is not null or como_fala is not null))) from central_alunos),
+'p',(select json_agg(json_build_array(aluno_id,(data at time zone 'America/Sao_Paulo')::date,tipo,coalesce(valor_liquido,valor_bruto),produto)) from aluno_pagamentos where aluno_id is not null),
+'r',(select json_agg(json_build_array(aluno_id,data,tipo,coalesce(status_envio,situacao),proximo)) from aluno_raiox)) x`;
+function load(x){A=(x.a||[]).map(a=>({...a,acc:a.acc==null?null:+a.acc,prog:a.prog==null?null:+a.prog,pago:a.pago==null?null:+a.pago,rx_pend:+a.rx_pend||0,rx_env:+a.rx_env||0,n_rx:+a.n_rx||0,n_aprov:+a.n_aprov||0,n_renov:+a.n_renov||0}));P=x.p||[];R=x.r||[];DIA_T=x.dia||'';byId.clear();A.forEach(a=>byId.set(a.id,a));renderAll()}
+(async()=>{try{mcp=await claude.use('mcp');if(!mcp){$('sub').textContent='Esta visualização não tem acesso ao banco. Abra a Central dentro do Claude.';return}
+const x=parse(await mcp.callTool('Supabase','execute_sql',{project_id:PID,query:SQL}))[0].x;LIVE=true;load(x);
+$('sub').textContent=`Dados ao vivo do banco da ANSP. Tutory de ${DIA_T}; vendas, contratos, DNA e Raio X como estão no banco agora. Equipe e contas de teste ficam de fora.`}
+catch(e){$('sub').textContent='Não consegui ler o banco da ANSP agora. Recarregue a página em instantes.';console.error(e)}})();
+</script></body></html>
