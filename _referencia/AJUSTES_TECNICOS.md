@@ -59,3 +59,9 @@ Trocado só o `<script>` do fim de `radar/index.html`, mais um `<div id="ts">` v
 
 ## 18/12/2026: captura do Radar aberta (pedido da Camila)
 `radar/index.html`: `privacyVersion:''` → `privacyVersion:'2026-12-18'`, igual ao secret PRIVACY_VERSION (versão 1 da /privacidade.html, de 18/12/2026). Com isso o formulário passa a enviar para a `radar-capture`, que exige o token do Turnstile.
+
+## 18/12/2026: prévia de link e links curtos para as DMs do Instagram (ajuste técnico, sem mudança de copy)
+Pedido da Camila: o link da DM automática deve aparecer com imagem, não como URL longa.
+- `desafio/index.html`, `desafio/mulheres/index.html`, `radar/index.html`: inseridas só tags no `<head>`, logo após o `<title>` (description, og:*, twitter:*), entre `<!-- prévia de link (Open Graph) -->` e `<!-- /prévia -->`. Títulos e descrições copiados do texto que já está na página. noindex mantido.
+- `og/farda.jpg`, `og/aprovada.jpg`, `og/radar.jpg` (1200x630): recortes do topo de cada página (originais em /mnt/project-files/manychat/imagens/). A da Mulheres tem as laterais completadas na cor do fundo para não cortar o título.
+- Links curtos `/d/`, `/m/`, `/r/`: páginas com as próprias tags og e redirecionamento (meta refresh + JS) para `/desafio/`, `/desafio/mulheres/` e `/radar/` com `utm_source=instagram&utm_medium=dm&utm_campaign=dmf_2027&utm_content=comentario_meta` e `lp_id` DMF_GERAL / DMF_MULHERES / RADAR_2027. Parâmetros no link curto substituem os padrão; atalho `?c=story` vira `utm_content=story_meta` (para as palavras-chave de Stories/Direct).
