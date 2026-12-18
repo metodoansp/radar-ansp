@@ -75,3 +75,6 @@ Pedido da Camila: o link da DM automática deve aparecer com imagem, não como U
 
 ## 18/12/2026: links curtos com redirecionamento 302 de servidor
 `functions/d|m|r/index.js` (Cloudflare Pages Functions): /d, /m e /r agora respondem 302 direto para a página com UTMs e lp_id, sem depender de JavaScript ou meta refresh (que falhavam em navegadores internos e redes restritas). Mesmas regras: parâmetros do link curto substituem os padrão; `?c=story` vira `utm_content=story_meta`. O robô do Instagram segue o 302 e lê a prévia (og) da página de destino. As páginas estáticas d/, m/, r/ ficam como reserva.
+
+## 18/12/2026: origem Instagram sem UTM (farejador)
+A Camila decidiu mandar nas automações os links diretos (/desafio/, /desafio/mulheres/, /radar/), sem UTM. `farejador.js`: quando a visita não traz UTM e vem do Instagram (referrer instagram.com/l.instagram.com ou navegador interno do app), grava `utm_source=instagram`, `utm_medium=organico`, `utm_content=inferido_referrer`. Nenhum dado pessoal. Removidos arquivos temporários `.wrangler/` que entraram por engano no PR 10 (e `.gitignore`).
