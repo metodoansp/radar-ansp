@@ -56,3 +56,6 @@ Trocado só o `<script>` do fim de `radar/index.html`, mais um `<div id="ts">` v
 - Turnstile da Cloudflare (widget "ANSP Radar", Site Key pública copiada do painel), `appearance: interaction-only`: só aparece se a Cloudflare desconfiar do visitante. O token vai no envio e o servidor confere com o secret. Depois de uma falha, o widget reinicia.
 - Envio passa a incluir `page_id=RADAR_2027`.
 - `privacyVersion` continua vazio: o formulário segue mostrando "O cadastro ainda não está aberto" e não envia nada. Para abrir, falta um commit de uma linha com `privacyVersion:'2026-12-18'`, igual ao secret PRIVACY_VERSION, feito depois que a Camila digitar os secrets.
+
+## 18/12/2026: captura do Radar aberta (pedido da Camila)
+`radar/index.html`: `privacyVersion:''` → `privacyVersion:'2026-12-18'`, igual ao secret PRIVACY_VERSION (versão 1 da /privacidade.html, de 18/12/2026). Com isso o formulário passa a enviar para a `radar-capture`, que exige o token do Turnstile.
