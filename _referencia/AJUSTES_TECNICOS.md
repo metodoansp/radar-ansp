@@ -49,3 +49,10 @@ Trocado só o `<script>` do fim de `desafio/boas-vindas/index.html`. Antes: `PUR
 
 ## 18/12/2026: oferta aberta (pedido da Camila: "quero as páginas no ar")
 `OFFER_OPEN=true` nas LPs geral e Mulheres e `offerOpen:true` no pós-Radar. noindex mantido até ela mandar tirar.
+
+## 18/12/2026: Turnstile e integração da captura no /radar (ajuste técnico, sem mudança de copy)
+Trocado só o `<script>` do fim de `radar/index.html`, mais um `<div id="ts">` vazio antes do botão de envio:
+- `captureEndpoint` = função `radar-capture` (Supabase avaliacao-individual-ansp); `confirmationUrl` = `/radar/confirmacao/`.
+- Turnstile da Cloudflare (widget "ANSP Radar", Site Key pública copiada do painel), `appearance: interaction-only`: só aparece se a Cloudflare desconfiar do visitante. O token vai no envio e o servidor confere com o secret. Depois de uma falha, o widget reinicia.
+- Envio passa a incluir `page_id=RADAR_2027`.
+- `privacyVersion` continua vazio: o formulário segue mostrando "O cadastro ainda não está aberto" e não envia nada. Para abrir, falta um commit de uma linha com `privacyVersion:'2026-12-18'`, igual ao secret PRIVACY_VERSION, feito depois que a Camila digitar os secrets.
