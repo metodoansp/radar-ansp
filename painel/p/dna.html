@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="dna">
+<head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA das Alunas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--card:#fff;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B;--dark:#1A1210;--soft:rgba(192,57,43,.10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+header{background:var(--dark);color:#FDFAF7;padding:22px 24px 18px 30px;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.eb{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:"Playfair Display",serif;font-weight:900;font-size:32px;margin:4px 0 4px}h1 em{color:var(--red)}
+.sub{color:rgba(253,250,247,.75);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kpi b{display:block;font-family:"Playfair Display",serif;font-size:30px;color:var(--red);line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi[aria-pressed=true]{background:var(--soft)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input[type=search]{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);flex:1;max-width:420px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.nm{font-weight:800;font-size:17px}
+.tag{font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid currentColor;color:var(--mut)}
+.tag.completo{color:#5C3D2E}.tag.base{color:#A04030}.tag.ausente{color:#922B21}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.al{background:var(--soft);border-left:4px solid var(--red);padding:8px 10px;border-radius:6px;margin-top:8px;font-weight:600}
+.mini{font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:700;color:var(--red);margin-top:8px}
+#msg{margin:10px 0;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="eb">ANSP · Alunos</div><h1>DNA das <em>Alunas</em></h1><div class="sub" id="sub">Como chamar, como cada uma fala, alertas e próximo passo. Leia antes de mandar qualquer mensagem.</div></header>
+<main>
+ <div class="kpis" id="k"></div>
+ <div class="bar"><input type="search" id="q" placeholder="Buscar por nome ou apelido" aria-label="Buscar aluna"></div>
+ <div id="msg">Lendo o banco…</div>
+ <div id="list"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=[],filtro='todas';
+const SQL=`select a.id, a.nome, coalesce(nullif(d.apelido,''),a.apelido) apelido, a.situacao, a.plano_atual, a.vence, d.como_chamar, d.contexto, d.como_fala, d.devolutiva, d.alerta, coalesce(nullif(d.dna_nivel,''),'sem nível') nivel, d.historico, d.proximo_passo, d.diagnostico, d.atualizado_em from aluno_dna d join alunos a on a.id=d.aluno_id order by (d.alerta is null or d.alerta=''), a.nome`;
+const NIV=[['todas','Todas'],['completo','DNA completo'],['base','DNA base'],['ausente','DNA ausente'],['alerta','Com alerta']];
+function kpis(){
+ const n=k=>k==='todas'?D.length:k==='alerta'?D.filter(x=>x.alerta).length:D.filter(x=>x.nivel===k).length;
+ $('k').innerHTML=NIV.map(([k,l])=>`<button class="kpi" aria-pressed="${k===filtro}" data-k="${k}"><b>${n(k)}</b><span>${l}</span></button>`).join('');
+}
+$('k').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.k;render()});
+$('q').addEventListener('input',render);
+const f=(l,v)=>v?`<div class="lbl">${l}</div><div>${esc(v)}</div>`:'';
+function render(){
+ kpis();
+ const q=$('q').value.trim().toLowerCase();
+ const L=D.filter(x=>(filtro==='todas'||(filtro==='alerta'?x.alerta:x.nivel===filtro))&&(!q||(x.nome+' '+(x.apelido||'')).toLowerCase().includes(q)));
+ $('msg').textContent=L.length+' aluna(s)';
+ $('list').innerHTML=L.map(x=>`<div class="card"><div class="row"><span class="nm">${esc(x.apelido||x.nome)}</span>${x.apelido?`<span class="mini">${esc(x.nome)}</span>`:''}<span class="tag ${esc(x.nivel)}">DNA ${esc(x.nivel)}</span>${x.situacao?`<span class="tag">${esc(x.situacao)}</span>`:''}${x.plano_atual?`<span class="tag">${esc(x.plano_atual)}</span>`:''}</div>
+ ${x.alerta?`<div class="al">${esc(x.alerta)}</div>`:''}
+ ${f('Como chamar',x.como_chamar)}${f('Próximo passo',x.proximo_passo)}${f('Como ela fala',x.como_fala)}
+ ${(x.contexto||x.diagnostico||x.devolutiva||x.historico)?`<details><summary>Contexto, diagnóstico e histórico</summary>${f('Contexto',x.contexto)}${f('Diagnóstico',x.diagnostico)}${f('Devolutiva',x.devolutiva)}${f('Histórico',x.historico)}</details>`:''}
+ <div class="mini" style="margin-top:6px">${x.atualizado_em?'DNA atualizado em '+new Date(x.atualizado_em).toLocaleDateString('pt-BR'):''}${x.vence?' · plano vence em '+new Date(x.vence+'T12:00').toLocaleDateString('pt-BR'):''}</div></div>`).join('');
+}
+(async()=>{try{const m=await claude.use('mcp');const r=await m.callTool('Supabase','execute_sql',{query:SQL});D=JSON.parse(r.content[0].text);render()}catch(e){$('msg').textContent='Não consegui ler o DNA: '+e.message}})();
+}
+</script>
+</body>
+</html>

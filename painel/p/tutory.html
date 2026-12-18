@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="tutory"><head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Tutory ANSP</title>
+<meta name="claude:search" content="Painel detalhado dos alunos da Mentoria ANSP na Tutory: quem está estudando, quem sumiu, quem nunca começou, progresso do plano, acertos em questões, turma PPPE Pós-Edital por disciplina e assunto, com o que fazer e nomes. Foto dos dados de 17/12/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B;--dark:#1A1210;--ok:#5C3D2E;--warn:#D9822B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 24px 18px 30px;background:var(--dark);color:#FDFAF7;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.hin,main{max-width:1100px;margin:0 auto}
+main{padding:8px 20px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.eyebrow:after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#FDFAF7;line-height:1.1}
+h1 em{color:var(--red);font-style:italic}
+.sub{color:#d9c9bd;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+nav a{font-size:12px;font-weight:600;color:#FDFAF7;text-decoration:none;border:1px solid rgba(253,250,247,.3);border-radius:999px;padding:4px 10px}
+nav a:hover{background:var(--red);border-color:var(--red)}
+.ph{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;margin:2px 0 10px;line-height:1.2}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(92,61,46,.06)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.pkc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;color:var(--red)}
+.pl{font-weight:600;margin-top:4px}.ps{font-size:13px;color:var(--mut);font-weight:300}
+.mini{font-size:13px;color:var(--mut)}
+.note{background:rgba(192,57,43,.08);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.note b{color:var(--red)}
+.leigo{background:#F2EDE6;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.leigo:before{content:"Em português claro: ";font-weight:700}
+.acoes{display:grid;gap:12px}
+.ac{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:14px 16px}
+.ac.c2{border-left-color:var(--warn)}.ac.c3{border-left-color:var(--ok)}
+.ac h3{margin:0 0 4px;font-size:17px}
+.ac .why{font-size:14px;margin:4px 0}
+.ac .do{font-size:14px;font-weight:600;color:var(--red);margin-top:6px}
+.ac.c3 .do{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#F2EDE6;color:var(--ink);cursor:default}
+.chip small{color:var(--mut)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.br .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--red)}
+.bar.ok i{background:var(--ok)}.bar.w i{background:var(--warn)}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600;cursor:pointer;position:sticky;top:0;background:#fff}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select{font:inherit;font-size:14px;min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.two h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.two .ac h3{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;margin:0 0 4px}
+.br .num small{font-weight:400}
+.tap,[data-n],[data-l]{cursor:pointer}
+.br.tap{border-radius:6px;padding:3px 4px;margin:0 -4px}
+.br.tap:hover,.br.tap:focus-visible,tr.tap:hover,tr.tap:focus-visible{background:#F7F2EC;outline:none}
+.stack .tap:hover,.stack .tap:focus-visible{filter:brightness(1.15);outline:none}
+.chip[data-n]{border:1px solid transparent}.chip[data-n]:hover,.chip[data-n]:focus-visible{border-color:var(--red);outline:none}
+.pkc.tap:hover,.pkc.tap:focus-visible{box-shadow:0 2px 8px rgba(92,61,46,.15);outline:none}
+.pkc .ver,.vl{display:inline-block;margin-top:8px;font:600 12.5px "DM Sans",sans-serif;color:var(--red);background:none;border:1px solid var(--red);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.vl:hover{background:var(--red);color:#fff}
+#mdl{position:fixed;inset:0;background:rgba(26,18,16,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#mdl.on{display:flex}
+.mbox{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:18px 20px;border-top:5px solid var(--red)}
+.mtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mtop h2{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0;line-height:1.2}
+#mx{background:var(--dark);color:#fff;border:0;border-radius:999px;font:600 13px "DM Sans",sans-serif;padding:8px 14px;min-height:40px;cursor:pointer;flex:none}
+#mback{background:none;border:0;color:var(--red);font:600 13px "DM Sans",sans-serif;padding:6px 0;cursor:pointer}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.mg div{background:#F2EDE6;border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--mut)}.mg b{display:block;font-size:18px;color:var(--ink)}
+@media (max-width:600px){#mdl{padding:0;align-items:flex-end}.mbox{max-height:92vh;border-radius:14px 14px 0 0;padding:16px}#mc .tw{overflow:visible}#mc table thead{display:none}#mc table tr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}#mc table td{border:0;padding:0;text-align:left;white-space:normal;font-size:13px}#mc table td:first-child{flex-basis:100%;font-weight:700;font-size:14.5px}#mc table td:nth-child(5):before{content:'Semana: '}#mc table td:nth-child(6):before{content:'Acerto: '}#mc table td:nth-child(7):before{content:'Último: '}#mc table td:nth-child(n+5){color:var(--mut)}}
+svg text{font-family:"DM Sans",sans-serif}
+.dot{cursor:pointer}
+#tip{position:fixed;pointer-events:none;background:var(--dark);color:#FDFAF7;font-size:12.5px;padding:6px 9px;border-radius:6px;display:none;z-index:9;max-width:260px}
+details summary{cursor:pointer;font-weight:600;color:var(--red)}
+.gl dt{font-weight:700;margin-top:8px}.gl dd{margin:0 0 0 0;font-size:14px}
+</style></head><body>
+<div id="tip"></div><div id="mdl" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><div class="mtop"><div><button id="mback" hidden>‹ Voltar para a lista</button><h2 id="mt"></h2></div><button id="mx">Fechar</button></div><div id="mc"></div></div></div>
+<header><div class="hin">
+<div class="eyebrow">ANSP · TUTORY</div>
+<h1>Painel dos <em>alunos</em></h1>
+<div class="sub"><span id="sub">Foto dos dados da Tutory em 17/12/2026. Contas de teste e da equipe ficam de fora.</span><br>Toque em qualquer número, barra, linha ou nome para ver quem são os alunos.</div>
+<nav><a href="#hoje">O que fazer hoje</a><a href="#mapa">Mapa da turma</a><a href="#quad">Progresso x acerto</a><a href="#planos">Por plano</a><a href="#pppe">Turma PPPE</a><a href="#saude">Saúde: indicadores</a><a href="#padroes">Quando param</a><a href="#materias">Matérias</a><a href="#propostas">Propostas</a><a href="#evo">Evolução</a><a href="#todos">Todos os alunos</a><a href="#hist">Base histórica</a><a href="#gloss">Glossário</a></nav>
+</div></header>
+<main>
+<div class="pk" id="kpis"></div>
+
+<section class="pane" id="hoje"><div class="eyebrow">Prioridades</div><div class="ph">O que fazer hoje, com nomes</div>
+<p class="mini">Ordem de urgência. Nenhuma mensagem sai para aluno sem passar pela ficha DNA dele e pelo seu ok.</p>
+<div class="acoes" id="acoes"></div></section>
+
+<section class="pane" id="mapa"><div class="eyebrow">Constância</div><div class="ph">Mapa da turma: quem está estudando</div>
+<div class="stack" id="stack"></div><div class="leg" id="leg"></div>
+<div class="leigo" id="mapaLeigo"></div>
+<div class="two" style="margin-top:14px">
+<div><h3>Dias estudados nos últimos 30 dias</h3><div class="bars" id="hist30"></div><p class="mini">Quantos alunos estudaram 0 a 5 dias, 6 a 10, e assim por diante, no último mês.</p></div>
+<div><h3>Tendência: mês x última semana</h3><div id="trend"></div></div>
+</div></section>
+
+<section class="pane" id="quad"><div class="eyebrow">Qualidade do estudo</div><div class="ph">Quem avança e quem acerta</div>
+<div class="leigo">Cada bolinha é um aluno. Para a direita, mais plano cumprido. Para cima, mais questões certas. O ideal é o canto de cima à direita. Passe o dedo ou o mouse na bolinha para ver o nome.</div>
+<div id="scatter"></div>
+<div class="two" id="quadLists"></div></section>
+
+<section class="pane" id="planos"><div class="eyebrow">Planos</div><div class="ph">Como está cada plano</div>
+<div class="tw"><table id="tPlanos"><thead><tr><th>Plano</th><th>Alunos</th><th>Estudaram na semana</th><th>Plano cumprido (média)</th><th>Acerto (média)</th><th>Atraso médio</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">Só alunos acompanhados (que estudaram nos últimos 30 dias ou estão na lista de atraso). "Estudaram na semana" = pelo menos 1 dia nos últimos 7.</p></section>
+
+<section class="pane" id="pppe"><div class="eyebrow">Raio X · maior turma</div><div class="ph">PPPE Policial Penal Pós-Edital</div>
+<div class="leigo">É a sua maior turma ativa (<span id="nPPPE"></span> alunos acompanhados). Aqui está onde a turma erra mais, quem usa o cronômetro e se refazer questões está funcionando.</div>
+<div class="two">
+<div><h3>Acerto por matéria (matérias com 300+ questões)</h3><div class="bars" id="disc"></div></div>
+<div><h3>Os 10 assuntos onde a turma mais erra</h3><div class="bars" id="piores"></div><p class="mini">Assuntos com pelo menos 40 questões feitas.</p></div>
+</div>
+<div class="two" style="margin-top:16px">
+<div><h3>Horas no cronômetro (desde o início)</h3><div class="bars" id="horas"></div></div>
+<div><h3>Refazer questões está ajudando?</h3><div id="serie"></div><div class="note" id="serieNote"></div></div>
+</div></section>
+
+<section class="pane" id="saude"><div class="eyebrow">Como medimos</div><div class="ph">Os indicadores de saúde do aluno</div>
+<div class="leigo">Cada aluno é medido por 6 sinais. Verde é saudável, amarelo pede atenção e vermelho pede ação. As barras mostram quantos alunos estão em cada cor hoje.</div>
+<div id="indic" class="acoes"></div>
+<p class="mini">O sinal "Entrega da meta semanal" é novo. Ele vem do histórico semana a semana de 23 alunos (todos os grupos) e foi o que mais separou quem continua de quem para.</p>
+</section>
+<section class="pane" id="padroes"><div class="eyebrow">Padrões</div><div class="ph">Quando e por que os alunos param</div>
+<div class="leigo">Olhei a curva de horas por semana de 23 alunos, desde a primeira semana deles. Quem para não para do nada: os sinais aparecem semanas antes.</div>
+<div class="two">
+<div><h3>Quanto da meta semanal cada grupo entrega</h3><div class="bars" id="entrega"></div><p class="mini">Média das semanas em que o aluno estudou. 100% = fez a meta inteira.</p></div>
+<div><h3>Depois de quantas semanas os alunos pararam</h3><div class="bars" id="quando"></div><p class="mini" id="quandoNota"></p></div>
+</div>
+<h3 style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px;font-weight:600">Os 3 jeitos de parar, com nomes</h3>
+<div class="acoes" id="jeitos"></div>
+<h3 style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px;font-weight:600">A curva de cada aluno, semana a semana</h3>
+<p class="mini" style="margin-top:0">Cada barrinha é uma semana (horas estudadas). A linha tracejada é a meta da semana. Passe o mouse para ver os números.</p>
+<div id="curvas"></div>
+<div class="note" id="modoNota"></div>
+</section>
+<section class="pane" id="materias"><div class="eyebrow">Matérias</div><div class="ph">O que os alunos deixam de lado e onde vão bem</div>
+<div class="leigo">A barra mostra quanto da meta de horas de cada matéria foi feito, somando os 23 alunos. O número da direita é o acerto médio nas questões dessa matéria.</div>
+<div class="two">
+<div><h3>Meta da matéria cumprida (da menos para a mais estudada)</h3><div class="bars" id="mcump"></div></div>
+<div><h3>Onde intervir</h3><div class="acoes" id="mint"></div></div>
+</div></section>
+<section class="pane" id="recursos"><div class="eyebrow">Tutory</div><div class="ph">O que a Tutory oferece e quanto usamos</div>
+<div class="tw"><table id="trec"><thead><tr><th class="l">Recurso</th><th class="l">O que mostra</th><th class="l">Uso hoje</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">Lista do que o conector da Tutory entrega para o painel. Telas da Tutory que o conector não enxerga ficam de fora.</p>
+</section>
+<section class="pane" id="propostas"><div class="eyebrow">Plano de ação</div><div class="ph">Propostas de melhoria e como controlar cada uma</div>
+<div class="leigo">Cada proposta tem um número para acompanhar, onde ele está hoje e aonde queremos chegar. Nenhuma mensagem foi enviada a alunos: tudo aqui depende do seu ok.</div>
+<div class="acoes" id="props"></div></section>
+
+<section class="pane" id="evo"><div class="eyebrow">Histórico</div><div class="ph">Evolução dia a dia</div><div id="evoBox"><p class="mini">A partir de amanhã, cada dia ganha uma barra aqui. Assim dá para ver se o grupo de risco está diminuindo.</p></div></section>
+<section class="pane" id="todos"><div class="eyebrow">Lista completa</div><div class="ph">Todos os alunos acompanhados</div>
+<div class="ctl"><input id="busca" placeholder="Buscar nome ou plano" aria-label="Buscar"><select id="fg" aria-label="Situação"><option value="">Todas as situações</option></select></div>
+<div class="tw"><table id="tAl"><thead><tr><th data-k="n">Aluno</th><th data-k="g" class="l">Situação</th><th data-k="plano" class="l">Plano</th><th data-k="d7">Dias (7d)</th><th data-k="d30">Dias (30d)</th><th data-k="h30">Horas (30d)</th><th data-k="prog">Plano %</th><th data-k="acc">Acerto %</th><th data-k="atraso">Atraso (dias)</th><th data-k="ult">Último estudo</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">Clique no título da coluna para ordenar. Acerto 0% = ainda não fez questão registrada.</p></section>
+
+<section class="pane" id="hist"><div class="eyebrow">Base histórica</div><div class="ph">Todas as contas que já passaram pela Tutory</div>
+<div class="leigo" id="histLeigo"></div>
+<div class="bars" id="histAtr"></div>
+<details style="margin-top:12px"><summary>Ver a lista inteira</summary>
+<div class="ctl"><input id="buscaH" placeholder="Buscar nome ou plano" aria-label="Buscar na base"></div>
+<div class="tw"><table id="tH"><thead><tr><th>Aluno</th><th class="l">Plano</th><th>Plano %</th><th>Acerto %</th><th>Dias de atraso</th></tr></thead><tbody></tbody></table></div></details></section>
+
+<section class="pane" id="gloss"><div class="eyebrow">Glossário</div><div class="ph">O que cada número quer dizer</div>
+<dl class="gl">
+<dt>Constância (dias estudados)</dt><dd>Em quantos dias, dos dias que o aluno disse que tem para estudar, ele de fato estudou. 5 de 7 é ótimo. Menos de 2 de 7 é sinal de que está largando.</dd>
+<dt>Plano cumprido</dt><dd>Quanto das metas do plano dele já foi marcado como feito. Quem entrou há pouco naturalmente tem número baixo.</dd>
+<dt>Acerto</dt><dd>Percentual de questões certas registradas na Tutory. Abaixo de 65% pede revisão do assunto; acima de 80% está seguro.</dd>
+<dt>Atraso</dt><dd>Quantos dias de metas estão acumulados sem fazer. Atraso alto com constância alta = plano pesado demais para a rotina dele (ajustar o plano). Atraso alto com constância baixa = aluno sumindo (chamar).</dd>
+<dt>Horas no cronômetro</dt><dd>Só conta quando o aluno liga o cronômetro da Tutory. Quem tem poucas horas pode estar estudando sem ligar.</dd>
+<dt>Situações</dt><dd><b>Ritmo forte</b>: estudou 70% ou mais dos dias na semana. <b>No ritmo</b>: 40 a 69%. <b>Escorregando</b>: 1 ou 2 dias. <b>Sumiu na semana</b>: estudou no mês, mas nada nos últimos 7 dias. <b>Não arrancou</b>: entrou de novembro para cá e não estudou no último mês. <b>Parado</b>: aluno antigo que não estuda há mais de 30 dias.</dd>
+</dl>
+<p class="mini">Fonte: conector da Tutory (panorama da conta, engajamento 7 e 30 dias, alunos em atraso, e relatórios do plano PPPE Pós-Edital). Esta é uma foto de 17/12. Para atualizar sozinho, o próximo passo é gravar esses números num banco que o futuro Sistema ANSP lê.</p></section>
+</main>
+<script>
+(function(){window.PainelAPI.call({acao:'doc_get',id:'alunos/seed/tutory_js'}).then(function(j){var m=document.createElement('script');m.textContent=j.data&&j.data.v||'';document.body.appendChild(m)},function(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Não consegui carregar o painel: '+String(e.message).replace(/</g,'&lt;')+'</p>')})})();
+</script></body></html>
