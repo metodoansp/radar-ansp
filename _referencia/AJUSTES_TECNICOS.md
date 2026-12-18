@@ -46,3 +46,6 @@ Mensagem dela (18/12, 22h55 de Brasília): "nao tem prévia do radar, pode tirar
 
 Trocado só o `<script>` do fim de `desafio/boas-vindas/index.html`. Antes: `PURCHASE_CONFIRMED=false` fixo, grupo e vídeo vazios. Agora: o link do e-mail de confirmação traz `#acesso=TOKEN` (fragmento); a página apaga o fragmento da barra, pergunta à função `dmf-compras` (Supabase avaliacao-individual-ansp) e só com pedido aprovado mostra o selo "Inscrição confirmada", libera o botão do grupo e o vídeo. O link do grupo fica só no banco (`config_privada.dmf_grupo_whatsapp_url`). Sem token, ou com pedido pendente, cancelado ou reembolsado, a página fica exatamente como antes. Nenhum texto, estilo ou imagem mudou.
 
+
+## 18/12/2026: oferta aberta (pedido da Camila: "quero as páginas no ar")
+`OFFER_OPEN=true` nas LPs geral e Mulheres e `offerOpen:true` no pós-Radar. noindex mantido até ela mandar tirar.
