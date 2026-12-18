@@ -72,3 +72,6 @@ Pedido da Camila: o link da DM automática deve aparecer com imagem, não como U
 - _headers: /img/* com cache de 1 ano (imutável), /og/* com 1 dia.
 - Texto visível e scripts (cadastro, Turnstile, checkout) idênticos byte a byte aos de antes; conferido por script e por captura lado a lado.
 - Peso do HTML: /radar/ 1,09 MB → 17 KB; /desafio/ 3,37 MB → 46 KB; /desafio/mulheres/ 3,37 MB → 48 KB; /desafio/boas-vindas/ 3,20 MB → 33 KB; /radar/confirmacao/ 1,09 MB → 16 KB.
+
+## 18/12/2026: links curtos com redirecionamento 302 de servidor
+`functions/d|m|r/index.js` (Cloudflare Pages Functions): /d, /m e /r agora respondem 302 direto para a página com UTMs e lp_id, sem depender de JavaScript ou meta refresh (que falhavam em navegadores internos e redes restritas). Mesmas regras: parâmetros do link curto substituem os padrão; `?c=story` vira `utm_content=story_meta`. O robô do Instagram segue o 302 e lê a prévia (og) da página de destino. As páginas estáticas d/, m/, r/ ficam como reserva.
