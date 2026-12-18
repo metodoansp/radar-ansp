@@ -28,3 +28,13 @@ Mensagem dela (18/12, 22h55 de Brasília): "pode tirar, vai ficar alguma lacuna 
 - LP Mulheres, simulador: mesma remoção no seletor.
 - LP Mulheres, texto do simulador: "O que você faria de diferente se tivesse uma remuneração de R$ 8 mil, R$ 12 mil ou R$ 20 mil?" → "O que você faria de diferente se tivesse uma remuneração de R$ 8 mil ou R$ 12 mil?"
 O cálculo do simulador não depende da opção removida.
+
+## 18/12/2026: retirada dos avisos de prévia do Radar (autorizado pela Camila)
+Mensagem dela (18/12, 22h55 de Brasília): "nao tem prévia do radar, pode tirar isso".
+/radar/:
+- Título do aviso: "Aviso de privacidade — minuta para revisão" → "Aviso de privacidade".
+- Retirado do aviso: "Nenhum cadastro é enviado nesta prévia. Antes da publicação, deverão ser definidos o responsável pelo tratamento, contatos para exercício dos direitos LGPD, retenção, fornecedores de processamento e política definitiva." No lugar: link "Leia a Política de privacidade completa" (/privacidade.html). O resto do aviso e os consentimentos não mudaram.
+- Mensagem do formulário enquanto a captura está fechada: "Prévia para revisão: nenhum dado foi enviado ou armazenado." → "O cadastro ainda não está aberto. Nenhum dado foi enviado." A trava continua: sem endpoint, versão da política e confirmação, nada é enviado.
+/radar/confirmacao/:
+- "PRÉVIA DA CONFIRMAÇÃO · SEU RADAR FOI SOLICITADO COM SUCESSO!" → "SEU RADAR FOI SOLICITADO COM SUCESSO!"
+- Retirados: "Texto previsto após cadastro real; esta prévia não envia e-mails.", "Prévia: checkout ainda não conectado." e "Prévia de revisão: não confirma cadastro ou envio de e-mail. Checkout, termos e dados do fornecedor ainda pendentes."
