@@ -78,3 +78,10 @@ Pedido da Camila: o link da DM automática deve aparecer com imagem, não como U
 
 ## 18/12/2026: origem Instagram sem UTM (farejador)
 A Camila decidiu mandar nas automações os links diretos (/desafio/, /desafio/mulheres/, /radar/), sem UTM. `farejador.js`: quando a visita não traz UTM e vem do Instagram (referrer instagram.com/l.instagram.com ou navegador interno do app), grava `utm_source=instagram`, `utm_medium=organico`, `utm_content=inferido_referrer`. Nenhum dado pessoal. Removidos arquivos temporários `.wrangler/` que entraram por engano no PR 10 (e `.gitignore`).
+
+## 18/12/2026 — origem inferida chega ao cadastro e ao checkout (PR 12)
+- Teste orgânico da equipe: visita marcada como Instagram, mas o cadastro do /radar entrou sem origem.
+- /radar/: sem UTM na URL, o formulário usa a origem que o farejador guardou na aba (sessionStorage fj_utm) e repassa à confirmação.
+- /desafio/ e /desafio/mulheres/: o botão do checkout faz o mesmo quando a URL não tem UTM.
+- farejador.js: utm_medium inferido passa de "organico" para "organic" (padrão da Camila).
+- UTM da URL continua tendo prioridade. Turnstile e validações sem mudança.
