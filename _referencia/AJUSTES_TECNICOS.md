@@ -85,3 +85,8 @@ A Camila decidiu mandar nas automações os links diretos (/desafio/, /desafio/m
 - /desafio/ e /desafio/mulheres/: o botão do checkout faz o mesmo quando a URL não tem UTM.
 - farejador.js: utm_medium inferido passa de "organico" para "organic" (padrão da Camila).
 - UTM da URL continua tendo prioridade. Turnstile e validações sem mudança.
+
+## 18/12/2026 — Caixas de consentimento retiradas (pedido da Camila)
+- /radar/ e /farda-preta/: saíram as 3 caixas (aviso de privacidade obrigatório, ofertas por e-mail, ofertas por WhatsApp). Abaixo do botão entrou uma frase curta informando que quem se cadastra recebe conteúdos e ofertas por e-mail e WhatsApp e pode sair quando quiser, com link para o aviso de privacidade.
+- O formulário envia privacy_ack=true, marketing_email=true e marketing_whatsapp=true. As Edge Functions (radar-capture, farda-preta-capture) e o banco não mudaram.
+- privacidade.html: base legal das comunicações passa a ser legítimo interesse (art. 7º, IX) com saída a qualquer momento; texto marcado como Versão 2. PRIVACY_VERSION continua 2026-12-18 (mesma data; nada a trocar nos secrets). Cadastros feitos antes desta mudança mantêm as escolhas que marcaram.
