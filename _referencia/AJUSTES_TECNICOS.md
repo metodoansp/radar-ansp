@@ -90,3 +90,7 @@ A Camila decidiu mandar nas automações os links diretos (/desafio/, /desafio/m
 - /radar/ e /farda-preta/: saíram as 3 caixas (aviso de privacidade obrigatório, ofertas por e-mail, ofertas por WhatsApp). Abaixo do botão entrou uma frase curta informando que quem se cadastra recebe conteúdos e ofertas por e-mail e WhatsApp e pode sair quando quiser, com link para o aviso de privacidade.
 - O formulário envia privacy_ack=true, marketing_email=true e marketing_whatsapp=true. As Edge Functions (radar-capture, farda-preta-capture) e o banco não mudaram.
 - privacidade.html: base legal das comunicações passa a ser legítimo interesse (art. 7º, IX) com saída a qualquer momento; texto marcado como Versão 2. PRIVACY_VERSION continua 2026-12-18 (mesma data; nada a trocar nos secrets). Cadastros feitos antes desta mudança mantêm as escolhas que marcaram.
+
+## 21/12/2026 — Marca de equipe no farejador
+- O farejador não tem identificador de visitante (decisão de privacidade), então visitas da equipe e do Claude no Chrome da Camila se misturam às reais (35% das visitas de 18 a 21/12 vieram de computador).
+- `farejador.js`: abrir qualquer página com `?equipe=1` grava `fj_equipe=1` no localStorage daquele navegador e o farejador deixa de registrar ali. `?equipe=0` desfaz. Nada muda para visitantes comuns e nenhum identificador é criado, então a política de privacidade não muda.
