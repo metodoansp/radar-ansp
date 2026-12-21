@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="seguidores"><head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funil de novos seguidores</title>
+<meta name="claude:search" content="Painel do funil de novos seguidores do ManyChat até a avaliação, na identidade visual ANSP. Mostra por dia quantas pessoas entraram, aceitaram o presente, clicaram na avaliação e receberam lembrete, e quantas fizeram a avaliação. Lê os números ao vivo do banco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 24px 18px 30px;background:#1A1210;color:#FDFAF7;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.hin,main{max-width:1100px;margin:0 auto}
+main{padding:8px 20px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.eyebrow:after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#FDFAF7;line-height:1.1}
+h1 em{color:var(--red);font-style:italic}
+.sub{color:#d9c9bd;font-size:13px}
+.ph{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;margin:2px 0 12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(92,61,46,.06)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+select,button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+button{background:var(--red);color:#FDFAF7}
+select:focus-visible,button:focus-visible{outline:3px solid #1A1210;outline-offset:2px}
+.fresh{color:#d9c9bd;font-size:12px;margin-top:6px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pkc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;color:var(--red)}
+.pl{font-weight:600;margin-top:4px}.ps{font-size:13px;color:var(--mut);font-weight:300}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.step.lem .bar i{background:var(--mut);opacity:.6}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.mini{font-size:13px;color:var(--mut)}
+.note{background:rgba(192,57,43,.10);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.pp{display:grid;gap:10px;margin-top:14px}
+.gbt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.gb{text-align:left;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.gb:hover{background:#FBF7F3}.gb.on{background:#5C3D2E;color:#FDFAF7;border-color:#5C3D2E}
+.gb b{display:block;font-family:'Playfair Display',serif;font-size:26px;line-height:1.1}.gb span{display:block;font-size:13px;font-weight:600;margin-top:2px}.gb small{display:block;font-size:11.5px;opacity:.75;margin-top:2px}
+.gb.hot{border-left-color:#E07B00}.more{margin-top:10px;font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.pc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px}
+.pn{font-weight:700;font-size:16px}.pi{font-size:13px;color:var(--mut)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;background:#F2EDE6;color:var(--ink)}
+.st.ok{background:#5C3D2E;color:#FDFAF7}.st.fx{background:var(--red);color:#FDFAF7}.st.no{background:#fff;border:1px dashed var(--line);color:#b5aaa2}
+.pa{font-size:13px;margin-top:6px;color:var(--red);font-weight:600}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bgrid h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.brow{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+</style></head><body>
+<header><div class="hin">
+<div class="eyebrow">ANSP · INSTAGRAM</div>
+<h1>Funil de <em>novos seguidores</em></h1>
+<div class="sub" id="sub">Do ManyChat até a avaliação. Carregando os números do banco…</div>
+<div class="ctl"><select id="auto" aria-label="Automação"></select><select id="per" aria-label="Período"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="3650">Tudo</option></select><button id="atu">Atualizar</button></div>
+<div class="fresh" id="fresh"></div>
+</div></header>
+<main>
+<div id="aviso"></div>
+<div class="pk" style="margin-top:18px">
+ <div class="pkc"><span class="big" id="kE">–</span><div class="pl">Entraram no fluxo</div><div class="ps">pessoas únicas</div></div>
+ <div class="pkc"><span class="big" id="kpi">–</span><div class="pl">Clicaram na avaliação</div><div class="ps" id="kpi2"></div></div>
+ <div class="pkc"><span class="big" id="kCR">–</span><div class="pl">Connect rate</div><div class="ps" id="kCR2">clicou no link e a página abriu</div></div>
+ <div class="pkc"><span class="big" id="kA">–</span><div class="pl">Fizeram a avaliação</div><div class="ps">vindos do ManyChat</div></div>
+ <div class="pkc"><span class="big" id="kC">–</span><div class="pl">Compraram</div><div class="ps">Bizus de Ouro</div></div>
+</div>
+<section class="pane"><div class="eyebrow">Pessoas</div><div class="ph">Cada pessoa, cada passo</div>
+<p class="mini">Todo mundo continua guardado no banco. A lista só aparece quando você clica num grupo. Escuro: passo feito, com dia e hora. Vermelho: furo. Tracejado: ainda não aconteceu.</p>
+<div class="gbt" id="grupos"><p class="mini">Carregando…</p></div>
+<div class="pp" id="pessoas" hidden></div></section>
+<section class="pane"><div class="eyebrow">Avaliação</div><div class="ph">Onde desistem e quanto tempo levam</div>
+<div class="bgrid" id="abd"><p class="mini">Carregando…</p></div></section>
+<section class="pane"><div class="eyebrow">Qualidade</div><div class="ph">Origem que traz gente pronta</div>
+<div class="tw"><table id="orig"><thead><tr><th>Origem</th><th>Leads</th><th>Concluiu</th><th>Prontidão média</th><th>Quentes (70+)</th><th>Aceite comercial</th><th>Clicou oferta</th><th>Comprou</th><th>Receita</th><th>Tempo médio</th></tr></thead><tbody><tr><td colspan="10">Carregando…</td></tr></tbody></table></div>
+<p class="mini">Só avaliações reais (produção). Quente = prontidão 70 ou mais. Origem vem dos parâmetros do link (utm). Anúncios entram aqui quando usarem utm_source=meta.</p></section>
+<section class="pane"><div class="eyebrow">Funil</div><div class="ph">Onde as pessoas param</div><div class="steps" id="funil"></div></section>
+<section class="pane"><div class="eyebrow">Dia a dia</div><div class="ph">Movimento por dia</div>
+<div class="tw"><table id="tab"><thead><tr><th>Dia</th><th>Entrou</th><th>Aceitou presente</th><th>Clicou</th><th>Lembrete</th><th>Fez avaliação</th><th>Concluiu</th><th>Comprou</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">Dias no horário de Brasília. "Fez avaliação" conta quem chegou à avaliação com utm_medium=manychat e a campanha da automação. Testes ficam de fora.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SQL=`with e as (
+ select (criado_em at time zone 'America/Sao_Paulo')::date dia, automacao, evento, coalesce(contact_id,ig_username,id::text) p
+ from manychat_eventos where automacao not like 'teste%' and evento<>'teste'),
+a as (
+ select (criado_em at time zone 'America/Sao_Paulo')::date dia, utm_campaign automacao, id, concluiu, comprou
+ from avaliacoes where utm_medium='manychat' and coalesce(ambiente,'producao')='producao'),
+d as (select dia, automacao from e union select dia, automacao from a)
+select d.dia::text dia, d.automacao,
+ (select count(distinct p) from e where e.dia=d.dia and e.automacao=d.automacao and evento='entrou') entrou,
+ (select count(distinct p) from e where e.dia=d.dia and e.automacao=d.automacao and evento='aceitou_presente') aceitou,
+ (select count(distinct p) from e where e.dia=d.dia and e.automacao=d.automacao and evento='clicou_link') clicou,
+ (select count(distinct p) from e where e.dia=d.dia and e.automacao=d.automacao and evento='lembrete') lembrete,
+ (select count(*) from a where a.dia=d.dia and a.automacao=d.automacao) aval,
+ (select count(*) from a where a.dia=d.dia and a.automacao=d.automacao and concluiu) concl,
+ (select count(*) from a where a.dia=d.dia and a.automacao=d.automacao and comprou) comprou
+from d order by d.dia desc, d.automacao`;
+
+const SQLP=`with ev as (
+ select contact_id, max(ig_username) ig, max(primeiro_nome) nm, min(automacao) automacao,
+  min(criado_em) filter (where evento='entrou') entrou, min(criado_em) filter (where evento='aceitou_presente') aceitou,
+  min(criado_em) filter (where evento='clicou_link') clicou, min(criado_em) filter (where evento='lembrete') lembrete,
+  min(criado_em) primeiro_evento
+ from manychat_eventos where automacao not like 'teste%' and evento<>'teste' and contact_id is not null group by contact_id),
+av as (select * from avaliacoes where ambiente='producao' and criado_em > now()-interval '60 days'),
+l as (
+ select ev.contact_id cid, ev.ig, ev.nm, ev.automacao, ev.entrou, ev.aceitou, ev.clicou, ev.lembrete, ev.primeiro_evento, av.id av_id
+ from ev left join lateral (select id from av where av.utm_content=ev.contact_id or (ev.ig is not null and lower(ltrim(av.instagram,'@'))=lower(ev.ig)) order by criado_em limit 1) av on true),
+p as (
+ select l.*, null::text origem_av from l
+ union all
+ select null, ltrim(av.instagram,'@'), null, null, null, null, null, null, null, av.id, coalesce(av.utm_medium,'direto')||' / '||coalesce(av.utm_campaign,'-') from av where av.id not in (select av_id from l where av_id is not null))
+select coalesce(p.ig,'') ig, av.codigo, p.cid, coalesce(av.nome_completo,p.nm,'') nome, coalesce(p.automacao,p.origem_av) origem, p.cid is not null via_manychat,
+ to_char(p.entrou at time zone 'America/Sao_Paulo','DD/MM HH24:MI') entrou,
+ to_char(p.aceitou at time zone 'America/Sao_Paulo','DD/MM HH24:MI') aceitou,
+ to_char(p.clicou at time zone 'America/Sao_Paulo','DD/MM HH24:MI') clicou,
+ to_char(p.lembrete at time zone 'America/Sao_Paulo','DD/MM HH24:MI') lembrete,
+ to_char(av.criado_em at time zone 'America/Sao_Paulo','DD/MM HH24:MI') aval,
+ av.concluiu, av.etapa, av.prontidao, av.ipe,
+ to_char(av.pdf_enviado_em at time zone 'America/Sao_Paulo','DD/MM HH24:MI') pdf, av.pdf_status,
+ (av.pdf_status='aguardando' and av.pdf_solicitado_em < now()-interval '45 minutes') pdf_atrasado,
+ to_char(least(av.primeiro_clique_pagina_em,av.primeiro_clique_email_em) at time zone 'America/Sao_Paulo','DD/MM HH24:MI') oferta,
+ to_char(av.comprou_em at time zone 'America/Sao_Paulo','DD/MM HH24:MI') comprou,
+ (p.cid is not null and p.entrou is null) falta_entrou,
+ (p.clicou is not null and av.id is null and p.clicou < now()-interval '2 hours') clicou_sem_aval
+from p left join av on av.id=p.av_id order by greatest(p.primeiro_evento,av.criado_em) desc nulls last`;
+
+const SQLX=`select json_build_object(
+'cr',(select json_build_object('cliques',count(*),'abriram',count(*) filter(where pagina_carregou),'med',percentile_cont(.5) within group(order by seg_ate_abrir)) from vw_connect_rate_manychat where coalesce(automacao,'') not like 'teste%' and clicou_em >= '2026-12-17 01:44+00'),
+'ab',(select coalesce(json_agg(a order by a.pessoas desc),'[]') from vw_avaliacao_abandono a),
+'tp',(select coalesce(json_agg(t order by passo),'[]') from vw_avaliacao_tempo_pergunta t),
+'vis',(select coalesce(json_agg(json_build_object('codigo',codigo,'situacao',situacao,'seg',round(ms_nas_perguntas/1000.0),'disp',dispositivo)),'[]') from vw_avaliacao_visitas where codigo is not null and coalesce(utm_source,'') not like 'teste%'),
+'con',(select coalesce(json_agg(json_build_object('cid',contact_id,'abriu',pagina_carregou,'seg',seg_ate_abrir,'desde',clicou_em >= '2026-12-17 01:44+00')),'[]') from vw_connect_rate_manychat),
+'anon',(select json_build_object('total',count(*),'sem_comecar',count(*) filter(where not coalesce(clicou_comecar,false)),'sem_dados',count(*) filter(where coalesce(clicou_comecar,false))) from vw_avaliacao_visitas where codigo is null and coalesce(utm_source,'') not like 'teste%')) x`;
+let X=null;
+const fmtS=v=>v==null?'–':(v>=60?Math.floor(v/60)+'min '+Math.round(v%60)+'s':Math.round(v)+'s');
+function renderX(){
+ if(!X)return;const live=true;
+ if(!live){$('kCR').textContent='–';$('kCR2').textContent='começa a medir quando a página nova da avaliação for ao ar';}
+ else{const c=X.cr;$('kCR').textContent=c.cliques?Math.round(c.abriram/c.cliques*100)+'%':'–';$('kCR2').textContent=(c.cliques?`${c.abriram} de ${c.cliques} cliques abriram a página`:'medindo desde 16/12 22h44, ainda sem cliques')+(c.med!=null?` · mediana ${fmtS(c.med)}`:'');}
+ if(!live){$('abd').innerHTML='<p class="mini">Ainda sem dados. A medição de cada pergunta começa quando a página nova da avaliação for ao ar.</p>';return}
+ const mxa=Math.max(1,...X.ab.map(a=>+a.pessoas));const mxt=Math.max(1,...X.tp.map(t=>+t.p75_seg||0));
+ $('abd').innerHTML=`<div><h3>Onde param (deram os dados e não concluíram)</h3>${X.ab.length?X.ab.map(a=>`<div class="brow"><span>${esc(a.parou_em)}</span><div class="bar"><i style="width:${a.pessoas/mxa*100}%"></i></div><b>${+a.pessoas}</b></div>`).join(''):'<p class="mini">Ninguém parou no meio.</p>'}
+ <p class="mini">${X.anon.total} visitas sem dados: ${X.anon.sem_comecar} nem clicaram em começar, ${X.anon.sem_dados} começaram e não deram os dados.</p></div>
+ <div><h3>Tempo por pergunta (mediana)</h3>${X.tp.map(t=>`<div class="brow"><span>${esc(t.pergunta)}</span><div class="bar"><i style="width:${(+t.mediana_seg||0)/mxt*100}%"></i></div><b>${fmtS(+t.mediana_seg)}</b></div>`).join('')||'<p class="mini">Sem respostas ainda.</p>'}</div>`;
+}
+function chip(l,v,cls){return `<span class="st ${cls}">${esc(l)}${v?' · '+esc(v):''}</span>`}
+let PS=[],GRP=null,LIM=30;
+const QUENTE=p=>p.concluiu&&((p.prontidao??0)>=70||!!p.oferta||!!p.comprou);
+const GRUPOS=[
+ {k:'todos',t:'Entraram no funil',d:'todo mundo, de qualquer fluxo',f:p=>true},
+ {k:'nada',t:'Não começaram',d:'seguiram, mas não responderam o gatilho nem abriram a avaliação',f:p=>!p.aval},
+ {k:'parou',t:'Começaram e pararam',d:'abriram a avaliação e não terminaram',f:p=>p.aval&&!p.concluiu},
+ {k:'fim',t:'Concluíram a avaliação',d:'responderam tudo',f:p=>!!p.concluiu},
+ {k:'quente',t:'Quentes',d:'concluíram com prontidão 70+, clicaram na oferta ou compraram',f:QUENTE,hot:1}];
+function renderP(ps){PS=ps;
+ $('grupos').innerHTML=GRUPOS.map(g=>`<button class="gb${g.hot?' hot':''}${GRP===g.k?' on':''}" data-g="${g.k}"><b>${ps.filter(g.f).length}</b><span>${esc(g.t)}</span><small>${esc(g.d)}</small></button>`).join('');
+ $('grupos').querySelectorAll('.gb').forEach(b=>b.addEventListener('click',()=>{GRP=GRP===b.dataset.g?null:b.dataset.g;LIM=30;renderP(PS)}));
+ const box=$('pessoas');
+ if(!GRP){box.hidden=true;box.innerHTML='';return}
+ const g=GRUPOS.find(x=>x.k===GRP);let sel=ps.filter(g.f);
+ if(GRP==='quente')sel=[...sel].sort((a,b)=>(b.comprou?1:0)-(a.comprou?1:0)||(b.oferta?1:0)-(a.oferta?1:0)||(b.prontidao??0)-(a.prontidao??0));
+ box.hidden=false;
+ if(!sel.length){box.innerHTML='<p class="mini">Ninguém neste grupo.</p>';return}
+ box.innerHTML=sel.slice(0,LIM).map(p=>{
+  const c=[],fx=[];
+  if(p.via_manychat){
+   if(p.entrou)c.push(chip('Entrou no fluxo',p.entrou,'ok'));else{c.push(chip('Entrou no fluxo','sem registro','fx'));fx.push('O ManyChat não avisou a entrada no fluxo.')}
+   c.push(p.aceitou?chip('Aceitou presente',p.aceitou,'ok'):chip('Aceitou presente','','no'));
+   c.push(p.clicou?chip('Clicou na avaliação',p.clicou,'ok'):chip('Clicou na avaliação','','no'));
+   if(p.lembrete)c.push(chip('Recebeu lembrete',p.lembrete,'ok'));
+   if(p.clicou_sem_aval)fx.push('Clicou e não começou a avaliação.');
+  }
+  c.push(p.aval?chip('Começou avaliação',p.aval,'ok'):chip('Avaliação','','no'));
+  const vi=X?.vis.find(v=>v.codigo&&v.codigo===p.codigo),co=X?.con.find(v=>v.cid&&v.cid===p.cid);
+  if(co&&p.clicou&&co.desde)c.push(co.abriu?chip('Página abriu',co.seg!=null?fmtS(co.seg)+' depois':'','ok'):chip('Página','não abriu','fx'));
+  if(p.aval)c.push(p.concluiu?chip('Concluiu',vi?.seg?fmtS(vi.seg)+' nas perguntas':'', 'ok'):chip('Parou em',vi?.situacao||p.etapa||'?','fx'));
+  if(p.concluiu&&p.prontidao!=null)c.push(chip('Prontidão',String(p.prontidao),(p.prontidao>=70?'ok':'')));
+  if(vi?.disp)c.push(chip(vi.disp,'',''));
+  if(p.aval&&!p.concluiu)fx.push('Começou a avaliação e não terminou.');
+  if(p.aval)c.push(p.pdf?chip('PDF por e-mail',p.pdf,'ok'):chip('PDF',p.pdf_atrasado?'atrasado':(p.pdf_status||'pendente'),p.pdf_atrasado?'fx':'no'));
+  if(p.pdf_atrasado)fx.push('O PDF está atrasado: conferir o envio.');
+  if(p.aval)c.push(p.oferta?chip('Clicou na oferta',p.oferta,'ok'):chip('Oferta','','no'));
+  if(p.aval)c.push(p.comprou?chip('Comprou',p.comprou,'ok'):chip('Compra','','no'));
+  const who=p.ig?'@'+p.ig:'sem @';
+  return `<div class="pc"><div class="pn">${esc(p.nome||who)}</div><div class="pi">${esc(who)} · origem: ${esc((p.origem||'').replace(/_/g,' '))}</div><div class="tl">${c.join('')}</div>${fx.map(f=>`<div class="pa">Furo: ${esc(f)}</div>`).join('')}</div>`}).join('')+(sel.length>LIM?`<button class="more" id="maisP">Mostrar mais (${sel.length-LIM} restantes)</button>`:'');
+ const m=$('maisP');if(m)m.addEventListener('click',()=>{LIM+=50;renderP(PS)});
+}
+const SQLO=`select * from vw_qualidade_por_origem order by leads desc, prontidao_media desc nulls last`;
+function renderO(os){
+ const pc=v=>v==null?'–':Math.round(+v)+'%';
+ $('orig').tBodies[0].innerHTML=os.length?os.map(o=>{const nome=[o.origem,o.meio,o.campanha].filter(Boolean).map(x=>x.replace(/_/g,' ')).join(' · ');return `<tr><td>${esc(nome)}</td><td>${+o.leads}</td><td>${pc(o.pct_concluiu)}</td><td>${o.prontidao_media==null?'–':Math.round(+o.prontidao_media)}</td><td>${+o.leads_quentes}</td><td>${pc(o.pct_aceite_comercial)}</td><td>${+o.clicaram_oferta}</td><td>${+o.compraram}</td><td>R$ ${(+o.receita_bizus||0).toFixed(2).replace('.',',')}</td><td>${o.minutos_medios==null?'–':String(o.minutos_medios).replace('.',',')+' min'}</td></tr>`}).join(''):'<tr><td colspan="10">Nenhuma avaliação real ainda.</td></tr>';
+}
+let rows=[];
+const parse=r=>{let t=(r?.content||[]).map(c=>c.text||'').join('\n');let p=r?.payload;if(!t)t=typeof p==='string'?p:JSON.stringify(p??'');try{const o=JSON.parse(t);if(typeof o?.result==='string')t=o.result;else if(Array.isArray(o))return o}catch(_){}const m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('sem dados');return JSON.parse(m[0])};
+const K=['entrou','aceitou','clicou','lembrete','aval','concl','comprou'];
+function render(){
+ const au=$('auto').value,per=+$('per').value;const lim=new Date();lim.setDate(lim.getDate()-per+1);const ls=`${lim.getFullYear()}-${String(lim.getMonth()+1).padStart(2,'0')}-${String(lim.getDate()).padStart(2,'0')}`;
+ const f=rows.filter(r=>(au==='*'||r.automacao===au)&&r.dia>=ls);
+ const by={};f.forEach(r=>{const o=by[r.dia]??=Object.fromEntries(K.map(k=>[k,0]));K.forEach(k=>o[k]+=+r[k]||0)});
+ const tot=Object.fromEntries(K.map(k=>[k,0]));Object.values(by).forEach(o=>K.forEach(k=>tot[k]+=o[k]));
+ $('kpi').textContent=tot.clicou;$('kE').textContent=tot.entrou;$('kA').textContent=tot.aval;$('kC').textContent=tot.comprou;
+ $('kpi2').textContent=tot.entrou?`${Math.round(tot.clicou/tot.entrou*100)}% de quem entrou no fluxo`:'ninguém entrou no período';
+ const st=[['Entrou no fluxo','entrou'],['Aceitou o presente','aceitou'],['Clicou na avaliação','clicou'],['Fez a avaliação','aval'],['Concluiu','concl'],['Comprou','comprou']];
+ const mx=Math.max(1,tot.entrou);
+ $('funil').innerHTML=st.map(([l,k])=>`<div class="step"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,tot[k]/mx*100)}%"></i></div><span class="num">${tot[k]}</span></div>`).join('')+`<div class="step lem"><span>Recebeu lembrete</span><div class="bar"><i style="width:${Math.min(100,tot.lembrete/mx*100)}%"></i></div><span class="num">${tot.lembrete}</span></div>`;
+ const ds=Object.keys(by).sort().reverse();
+ $('tab').tBodies[0].innerHTML=ds.length?ds.map(d=>{const o=by[d];const [y,m,dd]=d.split('-');return `<tr><td>${dd}/${m}</td>${['entrou','aceitou','clicou','lembrete','aval','concl','comprou'].map(k=>`<td>${o[k]}</td>`).join('')}</tr>`}).join(''):'<tr><td colspan="8">Sem eventos no período.</td></tr>';
+}
+function fillAuto(){const s=new Set(rows.map(r=>r.automacao));const cur=$('auto').value||'novo_seguidor';$('auto').innerHTML='<option value="*">Todas as automações</option>'+[...s].sort().map(a=>`<option value="${esc(a)}">${esc(a.replace(/_/g,' '))}</option>`).join('');$('auto').value=s.has(cur)?cur:'*'}
+async function load(){
+ $('sub').textContent='Do ManyChat até a avaliação. Lendo o banco…';
+ try{
+  const mcp=await claude.use('mcp');
+  if(!mcp){$('aviso').innerHTML='<div class="note">Este painel precisa do conector Supabase para ler os números. Abra pelo claude.ai com o Supabase conectado.</div>';$('sub').textContent='Sem acesso ao banco nesta visualização.';return}
+  const r=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQL});
+  rows=parse(r);fillAuto();render();
+  try{const r3=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQLX});X=parse(r3)[0].x;renderX()}catch(_){$('abd').innerHTML='<p class="mini">Não consegui ler a medição da avaliação.</p>'}
+  const r2=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQLP});renderP(parse(r2));
+  try{const r4=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQLO});renderO(parse(r4))}catch(_){$('orig').tBodies[0].innerHTML='<tr><td colspan="10">Não consegui ler a qualidade por origem.</td></tr>'}
+  $('sub').textContent='Do ManyChat até a avaliação, contando pessoas únicas por dia.';
+  $('fresh').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ }catch(err){$('aviso').innerHTML='<div class="note">Não consegui ler o banco: '+esc(err?.code||err?.message||err)+'. Toque em Atualizar para tentar de novo.</div>';$('sub').textContent='Falha ao ler o banco.'}
+}
+$('auto').addEventListener('change',render);$('per').addEventListener('change',render);$('atu').addEventListener('click',load);
+render();load();
+}
+</script></body></html>

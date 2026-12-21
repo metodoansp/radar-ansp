@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painéis ANSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--card:#fff;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B;--dark:#1A1210;--cream:#FDFAF7}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+button,input{font:inherit}
+.hidden{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--dark)}
+.box{background:var(--cream);border-radius:14px;max-width:400px;width:100%;padding:28px 26px;position:relative;overflow:hidden}
+.box:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.eb{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:"Playfair Display",serif;font-weight:900;font-size:30px;line-height:1.1;margin:4px 0 8px;color:var(--dark)}
+.box p{color:var(--mut);margin:0 0 16px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+input:focus,button:focus-visible{outline:3px solid rgba(192,57,43,.35);outline-offset:1px}
+.go{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;min-height:44px}
+.go:disabled{opacity:.6}
+.msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--red)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:13px}
+/* app */
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);height:100vh}
+aside{background:var(--dark);color:var(--cream);display:flex;flex-direction:column;position:relative;overflow-y:auto}
+aside:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.brand{padding:22px 18px 16px 28px;border-bottom:1px solid rgba(253,250,247,.12)}
+.brand h2{font-family:"Playfair Display",serif;font-weight:900;font-size:24px;margin:2px 0 0}
+nav{padding:8px 12px 16px 18px;flex:1}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(253,250,247,.5);font-weight:700;margin:18px 10px 6px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--cream);padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:600}
+nav button small{display:block;font-weight:400;font-size:12px;opacity:.65}
+nav button:hover{background:rgba(253,250,247,.08)}
+nav button[aria-current=page]{background:var(--red)}
+nav button:disabled{opacity:.45;cursor:default}
+.who{padding:14px 18px 18px 28px;border-top:1px solid rgba(253,250,247,.12);font-size:13px;color:rgba(253,250,247,.7)}
+.who button{background:none;border:1px solid rgba(253,250,247,.3);color:var(--cream);border-radius:8px;padding:5px 10px;cursor:pointer;margin-top:6px}
+main{position:relative;min-width:0;height:100vh}
+.mb{display:none}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+@media(max-width:820px){
+ #app{grid-template-columns:1fr}
+ aside{position:fixed;inset:0 20% 0 0;z-index:5;transform:translateX(-100%);transition:transform .2s}
+ #app.open aside{transform:none}
+ .mb{display:block;position:fixed;right:12px;bottom:12px;z-index:6;background:var(--red);color:#fff;border:0;border-radius:24px;padding:10px 16px;font-weight:700;min-height:44px}
+}
+</style>
+</head>
+<body>
+<section id="login" class="hidden" aria-label="Entrar">
+ <form class="box" id="f">
+  <div class="eb">ANSP</div>
+  <h1>Painéis</h1>
+  <p id="lt">Entre com o seu e-mail. Mandamos um código de 6 números.</p>
+  <div id="s1"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required></div>
+  <div id="s2" class="hidden"><label for="cd">Código</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+  <button class="go" id="bt" type="submit">Receber código</button>
+  <button class="lnk hidden" id="bk" type="button">Usar outro e-mail</button>
+  <div class="msg" id="mg" role="status"></div>
+ </form>
+</section>
+<div id="app" class="hidden">
+ <aside>
+  <div class="brand"><div class="eb">ANSP</div><h2>Painéis</h2></div>
+  <nav id="nav" aria-label="Painéis"></nav>
+  <div class="who"><div id="wh"></div><button id="out" type="button">Sair</button></div>
+ </aside>
+ <main id="stage"></main>
+ <button class="mb" id="mbt" type="button">Menu</button>
+</div>
+<script src="api.js"></script>
+<script>
+{
+const P0=[
+ {g:'Central',id:'metas',t:'Metas diárias',s:'Ações do dia por área',src:'p/metas.html'},
+ {g:'Lançamento',id:'campanhas',t:'Campanhas e Produtos',s:'Desafio Minha Farda e produtos',src:'p/campanhas.html'},
+ {g:'Comercial',id:'leads',t:'Leads',s:'Quem abordar hoje, funil e base',src:'p/leads.html'},
+ {g:'Comercial',id:'crm9086',t:'CRM WhatsApp 9086',s:'Conversas, etiquetas, follow-up',src:'p/crm9086.html'},
+ {g:'Alunos',id:'alunos',t:'Alunos',s:'Central do Aluno, Tutory e DNA',src:'p/alunos.html'},
+ {g:'Conteúdo',id:'conteudos',t:'Conteúdos',s:'Instagram e calendário',src:'p/conteudos.html'},
+ {g:'Conteúdo',id:'seguidores',t:'Funil de seguidores',s:'Novos seguidores',src:'p/seguidores.html'}
+];
+let P=P0;
+const $=i=>document.getElementById(i),api=window.PainelAPI;
+let email='';
+function show(v){$('login').classList.toggle('hidden',v!=='login');$('app').classList.toggle('hidden',v!=='app')}
+// menu
+function montaMenu(abas){
+P=abas&&abas.length?P0.filter(p=>abas.includes(p.id)):P0;
+$('nav').textContent='';
+let g0='';
+for(const p of P){
+ if(p.g!==g0){const h=document.createElement('div');h.className='grp';h.textContent=p.g;$('nav').append(h);g0=p.g}
+ const b=document.createElement('button');b.type='button';b.dataset.id=p.id;b.append(p.t);const sm=document.createElement('small');sm.textContent=p.s;b.append(sm);
+ if(!p.src)b.disabled=true;
+ b.addEventListener('click',()=>{go(p.id);$('app').classList.remove('open')});$('nav').append(b);
+}
+}
+$('mbt').addEventListener('click',()=>$('app').classList.toggle('open'));
+const frames={};
+function go(id){
+ const p=P.find(x=>x.id===id&&x.src)||P[0];
+ if(!frames[p.id]){const f=document.createElement('iframe');f.title=p.t;f.src=p.src;$('stage').append(f);frames[p.id]=f}
+ for(const k in frames)frames[k].classList.toggle('hidden',k!==p.id);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===p.id?'page':'false'));
+ if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+ document.title=p.t+' · Painéis ANSP';
+}
+let abas=null,papel='';
+async function entrarApp(){try{const j=await api.call({acao:'eu'});abas=j.abas||null;papel=j.papel||''}catch(e){}montaMenu(abas);$('wh').textContent=email+(papel==='leitura'?' · só leitura':'');show('app');go(location.hash.slice(1)||P[0].id)}
+function sair(){api.setToken('');for(const k in frames){frames[k].remove();delete frames[k]}etapa(1);show('login')}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.painel==='sair')sair()});
+addEventListener('hashchange',()=>{if(!$('app').classList.contains('hidden'))go(location.hash.slice(1))});
+$('out').addEventListener('click',async()=>{try{await api.call({acao:'sair'})}catch(e){}sair()});
+// login
+let passo=1;
+function etapa(n){passo=n;$('s2').classList.toggle('hidden',n!==2);$('bk').classList.toggle('hidden',n!==2);$('em').readOnly=n===2;$('bt').textContent=n===1?'Receber código':'Entrar';$('lt').textContent=n===1?'Entre com o seu e-mail. Mandamos um código de 6 números.':'Se o seu e-mail tem acesso, o código chegou na sua caixa de entrada. Ele vale 10 minutos.';$('mg').textContent='';if(n===2)$('cd').focus()}
+$('bk').addEventListener('click',()=>{etapa(1);$('em').focus()});
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const bt=$('bt');bt.disabled=true;$('mg').textContent='';
+ const em=$('em').value.trim().toLowerCase();
+ try{
+  if(passo===1){await api.call({acao:'codigo',email:em});etapa(2)}
+  else{const j=await api.call({acao:'entrar',email:em,codigo:$('cd').value});api.setToken(j.token);email=j.email;$('cd').value='';entrarApp()}
+ }catch(er){$('mg').textContent=passo===1?'Não consegui pedir o código agora. Tente de novo em instantes.':'Código inválido ou vencido.'}
+ bt.disabled=false;
+});
+(async()=>{if(!api.token()){show('login');return}try{const j=await api.call({acao:'eu'});email=j.email;await entrarApp()}catch(e){show('login')}})();
+}
+</script>
+</body>
+</html>
