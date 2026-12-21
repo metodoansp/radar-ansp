@@ -1,8 +1,12 @@
 /* Farejador ANSP: visitas, rolagem, tempo e cliques das páginas do Desafio e do Radar.
-   Sem cookie e sem identificador permanente (só um id da visita, que some ao fechar a aba). Não lê campos de formulário nem query string inteira: só UTMs, caminho da página e o texto do botão clicado. */
+   Sem cookie e sem identificador permanente (só um id da visita, que some ao fechar a aba).
+   Aparelhos da equipe: abrir qualquer página uma vez com ?equipe=1 grava só a marca fj_equipe=1 naquele navegador e o farejador para de registrar ali (?equipe=0 desfaz). Visitantes comuns não recebem nada. Não lê campos de formulário nem query string inteira: só UTMs, caminho da página e o texto do botão clicado. */
 (function(){
   var URL_F='https://aaqkaxvqqlbyfodwlyht.supabase.co/functions/v1/farejador';
-  if(/[?&]farejador=off/.test(location.search)||navigator.webdriver)return;
+  try{if(/[?&]equipe=1(&|$)/.test(location.search))localStorage.setItem('fj_equipe','1');else if(/[?&]equipe=0(&|$)/.test(location.search))localStorage.removeItem('fj_equipe')}catch(e){}
+  var equipe=false;try{equipe=localStorage.getItem('fj_equipe')==='1'}catch(e){}
+  if(equipe&&/[?&]equipe=1(&|$)/.test(location.search))try{console.log('Farejador ANSP: este navegador está marcado como equipe e não será contado.')}catch(e){}
+  if(/[?&]farejador=off/.test(location.search)||navigator.webdriver||equipe)return;
   function id(k,store){try{var v=store.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);store.setItem(k,v)}return v}catch(e){return null}}
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,200)});
