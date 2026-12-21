@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="crm9086">
+<head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp comercial 9086</title>
+<meta name="claude:search" content="CRM ao vivo das conversas do WhatsApp comercial da ANSP: lista de conversas com quem falou por último, há quanto tempo o lead espera resposta e a etapa do processo de venda, e a conversa inteira com os áudios transcritos ao tocar. Números clicáveis filtram a lista. Parecido com uma caixa de atendimento de CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--card:#FDFAF7;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B;--dark:#1A1210;--ok:#2E7D4F;--warn:#B7791F;--blue:#2F5D8A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--dark);color:#FDFAF7;border-left:6px solid var(--red)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 18px}
+.hero .wrap{padding-top:22px;padding-bottom:20px}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:900}
+.hero .st{margin-top:8px;color:#EADBD2;font-size:15px}
+.hero .st b{color:#fff}
+.alerta{margin-top:10px;background:var(--red);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+.etqs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.etqs span.lb{font-size:12px;color:#CDB7AC;margin-right:4px}
+.etqs button{border:1px solid rgba(253,250,247,.2);background:rgba(253,250,247,.06);color:#FDFAF7;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;min-height:32px}
+.etqs button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tag.ch{background:#ECE6F5;color:#4B3A78}
+.tag.fn{background:#DCE7F2;color:var(--blue)}
+.tag.mn{background:#FBE3DF;color:var(--red)}
+.tag.venc{background:var(--red);color:#fff}
+.tag .tx{border:0;background:none;color:inherit;font-weight:900;padding:0 0 0 4px;font-size:13px;line-height:1}
+.kpis button{background:rgba(253,250,247,.07);border:1px solid rgba(253,250,247,.14);border-radius:12px;padding:12px 14px;text-align:left;color:#FDFAF7;min-height:44px}
+.kpis button b{display:block;font:900 32px/1 "Playfair Display",serif}
+.kpis button span{font-size:13px;color:#E2CFC5}
+.kpis button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.kpis button.quente b{color:#FFB4A8}
+.kpis button[aria-pressed=true].quente b{color:#fff}
+.etapas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.etapas button{background:none;border:0;padding:6px 4px;text-align:left;color:#E2CFC5;font-size:12px;border-radius:8px;min-height:44px}
+.etapas button i{display:block;height:8px;border-radius:5px;background:rgba(253,250,247,.14);margin:4px 0 3px;overflow:hidden}
+.etapas button i u{display:block;height:100%;background:#E8A598}
+.etapas button b{color:#fff;font-size:15px}
+.etapas button[aria-pressed=true]{background:rgba(192,57,43,.35)}
+.fresh{font-size:13px;color:#CDB7AC;margin-top:10px}
+main .wrap{padding-top:16px;padding-bottom:30px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 240px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.bar .info{font-size:13px;color:var(--mut)}
+.bar button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+#lista{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 120px);overflow:auto;padding-right:2px}
+.it{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.it[aria-current=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.it .l1{display:flex;gap:8px;align-items:baseline}
+.it .nm{font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .hr{font-size:12px;color:var(--mut);white-space:nowrap}
+.it .sit{font-size:13px;font-weight:600;margin-top:2px}
+.it .pv{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:#EFE6DC;color:var(--ink)}
+.tag.et{background:var(--dark);color:#fff}
+.tag.al{background:#DDEFE4;color:var(--ok)}
+.tag.au{background:#FBEBD0;color:#8A5A12}
+.tag.ia{background:#DCE7F2;color:var(--blue)}
+.c-red{color:var(--red)}.c-warn{color:var(--warn)}.c-ok{color:var(--ok)}.c-mut{color:var(--mut)}
+#conv{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:420px;display:flex;flex-direction:column;max-height:calc(100vh - 120px);position:sticky;top:10px}
+#conv .vazio{padding:30px;color:var(--mut)}
+.ch{padding:14px 16px;border-bottom:1px solid var(--line)}
+.ch h2{font-size:24px}
+.ch .sub{font-size:13px;color:var(--mut);margin-top:4px}
+.ch .ia{margin-top:8px;background:#EEF3F8;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--blue)}
+.ch .voltar{display:none;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-weight:700;min-height:44px}
+.msgs{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#F7F1EA}
+.dia{align-self:center;font-size:12px;color:var(--mut);background:#EFE6DC;border-radius:20px;padding:2px 10px;margin:6px 0}
+.m{max-width:78%;border-radius:12px;padding:8px 11px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.m.lead{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.m.ansp{align-self:flex-end;background:#F4DCD6}
+.m .t{display:block;font-size:11px;color:var(--mut);margin-top:3px;text-align:right}
+.m .au{display:block;font-size:11px;font-weight:700;color:#8A5A12;margin-bottom:2px}
+.m.reac{font-size:12px;opacity:.7;padding:3px 8px}
+.fx{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.fx dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:13px}
+.fx dt{color:var(--mut)}.fx dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.acs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acs button,.acs a{border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;min-height:36px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.acs button.pr{background:var(--dark);color:#fff;border-color:var(--dark)}
+.acs a.wa{background:var(--ok);color:#fff;border-color:var(--ok)}
+.fx input{width:100%;margin-top:8px;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.hist{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mut)}
+.hist li{display:flex;gap:6px;align-items:baseline}
+.hist li.off{text-decoration:line-through;opacity:.6}
+.hist button{border:0;background:none;color:var(--red);font-size:12px;font-weight:700;padding:2px 4px}
+.okmsg{font-size:12px;color:var(--ok);font-weight:700;margin-top:4px}
+.nota{font-size:13px;color:var(--mut);margin-top:22px;max-width:90ch}
+@media (max-width:900px){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .etapas{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ #lista{max-height:none}
+ #conv{position:fixed;inset:0;z-index:9;border-radius:0;max-height:none;display:none}
+ body.aberta #conv{display:flex}
+ .ch .voltar{display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <h1>WhatsApp comercial 9086</h1>
+ <div class="st" id="st">Carregando as conversas…</div>
+ <div id="alerta"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="etapas" id="etapas"></div>
+ <div class="etqs" id="etqs"></div>
+ <div class="fresh" id="fresh"></div>
+</div></header>
+<main><div class="wrap">
+ <div class="bar"><input id="q" type="search" placeholder="Buscar por nome, número ou palavra da última mensagem" aria-label="Buscar conversa"><button id="limpar" type="button">Ver todas</button><span class="info" id="info"></span></div>
+ <div class="duo">
+  <div id="lista" role="list"></div>
+  <section id="conv" aria-live="polite"><div class="vazio">Toque numa conversa para ler a conversa inteira, com os áudios transcritos.</div></section>
+ </div>
+ <p class="nota">A página lê o banco da ANSP ao vivo e se atualiza sozinha a cada 30 segundos quando aberta pelo Claude com o Supabase permitido. As mensagens chegam pelo aviso da Evolution e por uma conferência a cada 2 minutos no n8n; os áudios são transcritos pelo Groq em até uns 4 minutos. A etapa vem de regras simples (preço enviado, link de pagamento enviado, aluna ativa na Tutory); as etapas 3 e 5 precisam de leitura da conversa e ainda não são marcadas. Etiquetas: chegada e funil saem sozinhos do banco; as manuais ficam na tabela crm_etiquetas (tirar = desligar, nada é apagado). Os botões de etapa gravam no CRM (lead_acoes). Responder no WhatsApp abre o seu aplicativo: o envio é sempre seu. Nada aqui envia mensagem a ninguém.</p>
+</div></main>
+<script type="module">
+{
+const PID="aaqkaxvqqlbyfodwlyht";
+const ETAPAS=["Prospecção","Qualificação","Abordagem e necessidades","Apresentação","Negociação e objeções","Fechamento","Pós-venda"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=n=>Number(n||0).toLocaleString("pt-BR");
+let mcp=null,D=null,filtro="todos",sel=null,convData=null;
+try{const f=localStorage.getItem("crm9086_filtro");if(f)filtro=f}catch(e){}
+
+function tel(t){if(!t)return"";if(t.startsWith("lid:"))return"número oculto pelo WhatsApp";
+ let d=t.replace(/\D/g,"");if(d.startsWith("55")&&d.length>=12)d=d.slice(2);
+ const ddd=d.slice(0,2),r=d.slice(2);return `(${ddd}) ${r.length===9?r.slice(0,5)+"-"+r.slice(5):r.slice(0,4)+"-"+r.slice(4)}`}
+function dur(ms){const m=Math.max(0,Math.round(ms/60000));if(m<60)return m+" min";const h=Math.floor(m/60);if(h<48)return h+"h"+(m%60?(" "+String(m%60).padStart(2,"0")+"min"):"");return Math.floor(h/24)+" dias"}
+function hora(s){const d=new Date(s),n=new Date();const hoje=d.toDateString()===n.toDateString();
+ const ont=new Date(n-864e5).toDateString()===d.toDateString();
+ const h=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ return hoje?h:ont?"ontem "+h:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+h}
+const etN=c=>c.ia_etapa||c.etapa;
+const quente=c=>c.ult_de==="lead"&&c.espera_desde&&(Date.now()-new Date(c.espera_desde))<7*864e5;
+const F={
+ todos:{t:"Todas as conversas",f:()=>true},
+ aguard:{t:"Esperando nossa resposta",s:"lead falou por último, últimos 7 dias",f:quente},
+ aguard15:{t:"Esperam há mais de 15 min",s:"dentro dos últimos 7 dias",f:c=>quente(c)&&(Date.now()-new Date(c.espera_desde))>15*6e4},
+ lead:{t:"Esperando o lead",s:"nós falamos por último",f:c=>c.ult_de==="ansp"&&c.n_lead>0},
+ sem:{t:"Abordados sem resposta",s:"o lead nunca respondeu",f:c=>c.n_lead===0},
+ alunos:{t:"Alunos ativos",s:"cruzado com a Tutory",f:c=>c.aluno==="ativo"}
+};
+for(let i=1;i<=7;i++)F["e"+i]={t:"Etapa "+i+": "+ETAPAS[i-1],f:c=>etN(c)===i};
+
+function lista(){if(!D)return[];const q=$("q").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");
+ let L=D.conversas.filter(getF(filtro).f);
+ if(q)L=L.filter(c=>(c.nome||"").toLowerCase().includes(q)||(qd.length>=4&&String(c.tel).includes(qd))||(c.ult_txt||"").toLowerCase().includes(q));
+ if(filtro==="aguard"||filtro==="aguard15")L=[...L].sort((a,b)=>new Date(a.espera_desde)-new Date(b.espera_desde));
+ return L}
+
+function sit(c){
+ if(c.n_lead===0)return `<div class="sit c-mut">Abordado ${esc(hora(c.ultima_em))}, ainda sem resposta</div>`;
+ if(c.ult_de==="lead"&&c.espera_desde){const ms=Date.now()-new Date(c.espera_desde);
+  return `<div class="sit ${ms>15*6e4?"c-red":"c-warn"}">Esperando nossa resposta há ${esc(dur(ms))}</div>`}
+ return `<div class="sit c-ok">Respondemos ${esc(hora(c.ultima_em))}, esperando o lead</div>`}
+function tags(c){const t=tagsCrm(c);const e=etN(c);
+ t.push(`<span class="tag et">${e}. ${esc(ETAPAS[e-1])}</span>`);
+ if(c.ia_etapa)t.push(`<span class="tag ia">etapa lida por IA</span>`);
+ if(c.aluno==="ativo")t.push(`<span class="tag al">aluna ativa${c.plano?": "+esc(c.plano):""}</span>`);
+ else if(c.aluno==="ex_aluno")t.push(`<span class="tag">ex-aluna</span>`);
+ if(c.automacao)t.push(`<span class="tag">prospecção automática</span>`);
+ if(c.link)t.push(`<span class="tag">link de pagamento enviado</span>`);else if(c.preco)t.push(`<span class="tag">valor enviado</span>`);
+ if(c.n_audio_pend)t.push(`<span class="tag au">${c.n_audio_pend} áudio${c.n_audio_pend>1?"s":""} sem transcrição</span>`);
+ if(c.excluido)t.push(`<span class="tag">na lista de não abordar</span>`);
+ return `<div class="tags">${t.join("")}</div>`}
+
+function drawLista(){const L=lista();
+ $("info").textContent=getF(filtro).t+": "+nf(L.length);
+ $("lista").innerHTML=L.length?L.slice(0,300).map(c=>`<button class="it" role="listitem" data-t="${esc(c.tel)}" aria-current="${c.tel===sel}"><div class="l1"><span class="nm">${esc(c.nome||tel(c.tel))}</span><span class="hr">${esc(hora(c.ultima_em))}</span></div>${c.nome?`<div class="hr">${esc(tel(c.tel))}</div>`:""}${sit(c)}<div class="pv">${c.ult_de==="ansp"?"Nós: ":""}${esc(c.ult_txt)}</div>${tags(c)}</button>`).join("")+(L.length>300?`<p class="info">Mostrando as 300 mais recentes. Use a busca para achar outras.</p>`:""):`<p class="info">Nenhuma conversa neste filtro.</p>`}
+
+function drawTopo(){const C=D.conversas,s=D.saude||{};
+ const k=["hoje","fup","aguard","aguard15","lead","sem","alunos"];
+ drawEtqs();
+ $("kpis").innerHTML=k.map(id=>`<button data-f="${id}" class="${id.startsWith("aguard")?"quente":""}" aria-pressed="${filtro===id}"><b>${nf(C.filter(F[id].f).length)}</b><span>${esc(F[id].t)}</span></button>`).join("");
+ const ct=[1,2,3,4,5,6,7].map(i=>C.filter(F["e"+i].f).length),mx=Math.max(1,...ct);
+ $("etapas").innerHTML=ct.map((n,i)=>`<button data-f="e${i+1}" aria-pressed="${filtro==="e"+(i+1)}">${i+1}. ${esc(ETAPAS[i])}<i><u style="width:${Math.round(n/mx*100)}%"></u></i><b>${nf(n)}</b></button>`).join("");
+ const ur=s.ultima_recebida?new Date(s.ultima_recebida):null,ms=ur?Date.now()-ur:null;
+ $("st").innerHTML=`${nf(C.length)} conversas nos últimos 30 dias. Última mensagem recebida de um lead: <b>${ur?esc(hora(s.ultima_recebida))+" (há "+esc(dur(ms))+")":"nenhuma"}</b>. Conexão: <b>${s.estado==="open"?"ligada":esc(s.estado||"sem leitura")}</b>. Áudios transcritos: <b>${nf(s.audios_transcritos)}</b>.`;
+ const hh=new Date().getHours();
+ $("alerta").innerHTML=(ms!=null&&ms>2*36e5&&hh>=9&&hh<22)?`<div class="alerta">Nenhuma mensagem de lead chega ao sistema há ${esc(dur(ms))}. Com a conexão ligada e o número sem receber, vale conferir o 9086 (aparelhos conectados) antes de confiar nesta lista.</div>`:"";
+ $("fresh").textContent="Dados ao vivo do banco, atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+". Toque num número para ver quem está nele."}
+
+function drawConv(){const c=D&&D.conversas.find(x=>x.tel===sel);
+ if(!sel||!c){$("conv").innerHTML='<div class="vazio">Toque numa conversa para ler a conversa inteira, com os áudios transcritos.</div>';return}
+ const e=etN(c);
+ let h=`<div class="ch"><button class="voltar" id="voltar">Voltar para a lista</button><h2>${esc(c.nome||tel(c.tel))}</h2><div class="sub">${esc(tel(c.tel))} · primeira mensagem ${esc(hora(c.primeira_em))} · ${nf(c.n_lead)} do lead, ${nf(c.n_ansp)} nossas</div>${sit(c)}${tags(c)}`;
+ if(c.prim_lead)h+=`<div class="sub">Primeira mensagem do lead: “${esc(c.prim_lead)}”</div>`;
+ if(c.ia_etapa)h+=`<div class="ia"><b>Etapa ${c.ia_etapa}, ${esc(c.ia_nome||"")}.</b> ${esc(c.ia_motivo||"")}${c.ia_passo?"<br>Próximo passo sugerido: "+esc(c.ia_passo):""}</div>`;
+ h+=etqHtml(c);
+ h+=fichaHtml(c);
+ h+=`</div><div class="msgs" id="msgs">`;
+ if(!convData||convData.tel!==sel)h+=`<p class="info">Carregando a conversa…</p>`;
+ else{let dia="";for(const m of convData.m){const d=new Date(m.em).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+  if(d!==dia){h+=`<div class="dia">${esc(d)}</div>`;dia=d}
+  const t=new Date(m.em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  if(m.tipo==="reactionMessage"){h+=`<div class="m ${m.de} reac">reagiu ${esc(m.txt.replace(/^\[reactionMessage\]$/,""))} · ${esc(t)}</div>`;continue}
+  const txt=m.audio?m.txt.replace(/^\[áudio\] /,""):m.txt;
+  h+=`<div class="m ${m.de}">${m.audio?`<span class="au">${m.transcrito?"Áudio transcrito":"Áudio, transcrição a caminho"}</span>`:""}${esc(txt)}<span class="t">${m.de==="ansp"?"ANSP · ":""}${esc(t)}</span></div>`}}
+ h+=`</div>`;const KEEP=["obsIn","etTxt","etData"],kv={};for(const id of KEEP){const x=$(id);if(x)kv[id]=x.value}const fo=document.activeElement&&KEEP.includes(document.activeElement.id)?document.activeElement.id:null;$("conv").innerHTML=h;for(const id of KEEP){const x=$(id);if(x&&kv[id]!=null)x.value=kv[id]}if(fo&&$(fo))$(fo).focus();const ms=$("msgs");if(ms)ms.scrollTop=ms.scrollHeight;
+ const v=$("voltar");if(v)v.addEventListener("click",()=>{sel=null;document.body.classList.remove("aberta");drawLista();drawConv()})}
+
+function txt(r){let p=r&&r.payload;
+ if(typeof p==="string"){try{const o=JSON.parse(p);if(o&&typeof o.result==="string")p=o.result}catch(e){}}
+ else if(p&&typeof p.result==="string")p=p.result;
+ else p=(r.content||[]).map(c=>c.text||"").join("");
+ if(typeof p!=="string")p=String(p??"");
+ if(p.startsWith("{")&&p.includes('"result"')){try{p=JSON.parse(p).result}catch(e){}}
+ return p}
+async function sql(q){try{const r=await mcp.callTool("Supabase","execute_sql",{project_id:PID,query:q});const t=txt(r);
+ const i=t.indexOf("[{"),j=t.lastIndexOf("}]");const rows=JSON.parse(t.slice(i,j+2));return JSON.parse(rows[0].j)}catch(e){console.log("crm sql",e);return null}}
+async function load(){const [d,et]=await Promise.all([sql("select crm9086_painel(30)::text j"),sql("select crm9086_etiquetas()::text j")]);if(et)ET=et;
+ if(d){D=d;drawTopo();drawLista();drawConv()}else if(!D){$("st").textContent="Não consegui ler o banco agora. Tento de novo em 30 segundos."}}
+async function loadConv(t){const safe=String(t).replace(/[^0-9a-z:@._-]/gi,"");
+ const m=await sql(`select crm9086_conversa('${safe}')::text j`);if(m&&sel===t){convData={tel:t,m};drawConv()}}
+
+let fichaData=null,acMsg="";
+const TIPOS=[["proposta_enviada","Proposta enviada"],["negociando","Negociando"],["perdido","Perdido"],["reativado","Reativado"],["venda_manual","Comprou"],["nao_abordar","Não abordar"],["observacao","Só anotar"]];
+const ETQ=Object.fromEntries(TIPOS.concat([["abordado","Abordado"],["mensagem_enviada","Mensagem enviada"],["resposta_recebida","Resposta recebida"],["devolutiva_enviada","Devolutiva enviada"],["entrou_grupo","Entrou em grupo"],["saiu_grupo","Saiu de grupo"]]));
+const lit=s=>"'"+String(s??"").slice(0,500).replace(/'/g,"''")+"'";
+const dig=t=>String(t).replace(/\D/g,"");
+const fmt=v=>Array.isArray(v)?v.join(", "):(v&&typeof v==="object")?Object.keys(v).join(", "):String(v);
+function fichaHtml(c){
+ if(String(c.tel).startsWith("lid:"))return `<div class="fx"><p class="sub">Número oculto pelo WhatsApp: sem ficha nem botões de etapa por enquanto.</p></div>`;
+ const d=dig(c.tel);
+ const wa=`<a class="wa" href="whatsapp://send?phone=${d}">Responder no WhatsApp</a><a href="https://wa.me/${d}" target="_blank" rel="noopener">Pelo navegador</a>`;
+ if(!fichaData||fichaData.tel!==c.tel)return `<div class="fx"><p class="sub">Carregando a ficha do lead…</p><div class="acs">${wa}</div></div>`;
+ const f=(fichaData.f&&fichaData.f.ficha)||{},fu=fichaData.fu||{},li=[];
+ if(fu.etapa_crm)li.push(["Etapa no CRM",fu.etapa_crm+(fu.etapa_desde?" desde "+hora(fu.etapa_desde):"")]);
+ if(fu.origem)li.push(["Origem",fu.origem]);
+ if(fu.tentativas)li.push(["Tentativas",fu.tentativas]);
+ if(f.email)li.push(["E-mail",f.email]);
+ if(f.instagram)li.push(["Instagram",f.instagram]);
+ if(f.ingresso_status)li.push(["Desafio",f.ingresso_status+(f.bump_status?" · gravações "+f.bump_status:"")]);
+ if(f.mentoria_status)li.push(["Mentoria",f.mentoria_status]);
+ if(f.avaliacao_concluida)li.push(["Avaliação","concluída"+(f.recebeu_devolutiva?", devolutiva enviada":f.pediu_devolutiva?", pediu devolutiva":"")]);
+ if(f.iscas)li.push(["Iscas",fmt(f.iscas)]);
+ if(f.grupos_whatsapp)li.push(["Grupos",fmt(f.grupos_whatsapp)]);
+ if(f.emails_recebidos)li.push(["E-mails recebidos",f.emails_recebidos]);
+ if(f.aluno_ou_ex_aluno)li.push(["Aluna","sim (atual ou ex)"]);
+ if(fu.motivo_perda)li.push(["Motivo da perda",fu.motivo_perda]);
+ const ac=fichaData.ac||[],meus=new Set(TIPOS.map(x=>x[0]));
+ return `<div class="fx">${li.length?`<dl>${li.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:`<p class="sub">Ficha ainda vazia: só conhecemos o WhatsApp.</p>`}
+ <div class="acs">${wa}</div>
+ <input id="obsIn" type="text" maxlength="300" placeholder="Anotação ou motivo (obrigatório para Perdido)" aria-label="Anotação">
+ <div class="acs">${TIPOS.map(([t,n])=>`<button type="button" class="pr" data-ac="${t}">${esc(n)}</button>`).join("")}</div>
+ ${acMsg?`<div class="okmsg">${esc(acMsg)}</div>`:""}
+ ${ac.length?`<ul class="hist">${ac.map(a=>`<li class="${a.ativo?"":"off"}"><span>${esc(hora(a.criado_em))}</span><b>${esc(ETQ[a.tipo]||a.tipo)}</b><span>${esc(a.obs||"")}</span>${a.ativo&&a.painel==="wa9086"&&meus.has(a.tipo)?`<button type="button" data-desf="${Number(a.id)}">desfazer</button>`:""}</li>`).join("")}</ul>`:""}</div>`}
+async function loadFicha(t){if(String(t).startsWith("lid:"))return;const k=lit("t:"+dig(t));
+ const r=await sql(`select json_build_object('f',lead_ficha_json(${k}),'fu',(select row_to_json(x) from lead_funil x join lead_ident i on i.pessoa_id=x.pessoa_id where i.chave=${k} limit 1),'ac',(select json_agg(a) from (select id,tipo,obs,painel,criado_em,ativo from lead_acoes where chave=${k} order by criado_em desc limit 10) a))::text j`);
+ if(r&&sel===t){fichaData={tel:t,f:r.f,fu:r.fu,ac:r.ac||[]};drawConv()}}
+async function acao(tipo){const t=sel;if(!t||!mcp)return;const oi=$("obsIn"),obs=(oi&&oi.value.trim())||"";
+ if(tipo==="perdido"&&!obs){acMsg="Escreva o motivo da perda no campo acima e toque em Perdido de novo.";drawConv();return}
+ if(tipo==="observacao"&&!obs){acMsg="Escreva a anotação no campo acima.";drawConv();return}
+ const r=await sql(`with i as (insert into lead_acoes(chave,tipo,area,canal,obs,painel) values (${lit("t:"+dig(t))},${lit(tipo)},'Comercial','whatsapp_9086',${obs?lit(obs):"null"},'wa9086') returning id) select json_build_object('id',(select id from i))::text j`);
+ acMsg=r&&r.id?`Gravado: ${ETQ[tipo]} (registro ${r.id}).`:"Não consegui gravar agora. Tente de novo.";if(r&&r.id&&oi)oi.value="";
+ await loadFicha(t);drawConv()}
+async function desfazer(id){const t=sel;const r=await sql(`with u as (update lead_acoes set ativo=false where id=${Number(id)} and painel='wa9086' returning id) select json_build_object('id',(select id from u))::text j`);
+ acMsg=r&&r.id?"Desfeito.":"Não consegui desfazer agora.";await loadFicha(t);drawConv()}
+$("conv").addEventListener("click",e=>{const g=e.target.closest("button[data-et]");if(g){addEt(g.dataset.et);return}const x=e.target.closest("button[data-rmet]");if(x){rmEt(x.dataset.rmet);return}const b=e.target.closest("button[data-ac]");if(b){acao(b.dataset.ac);return}const d=e.target.closest("button[data-desf]");if(d)desfazer(d.dataset.desf)});
+let ET={},etMsg="";
+const FUN={"Nós chamamos":"Conversa antiga ou nós chamamos"};
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dBR=s=>s?String(s).slice(8,10)+"/"+String(s).slice(5,7):"";
+const funil=c=>{const e=ET[c.tel];return e&&e.funil?(FUN[e.funil]||e.funil):""};
+const man=c=>(ET[c.tel]&&ET[c.tel].m)||[];
+const chegouHoje=c=>!!c.primeira_em&&new Date(c.primeira_em).toDateString()===new Date().toDateString();
+const fupHoje=c=>man(c).some(e=>e.d&&e.d<=hojeISO());
+const tagNames=c=>{const s=man(c).map(e=>e.e);const f=funil(c);if(f)s.push("Funil: "+f);return s};
+F.hoje={t:"Chegaram hoje",s:"primeira mensagem hoje",f:chegouHoje};
+F.fup={t:"Follow-up ou pagamento para hoje",s:"inclui datas vencidas",f:fupHoje};
+function getF(f){if(String(f).startsWith("tg:")){const n=f.slice(3);return{t:"Etiqueta: "+n,f:c=>tagNames(c).includes(n)}}return F[f]||F.todos}
+function tagsCrm(c){const t=[];
+ if(c.primeira_em)t.push(`<span class="tag ch">chegou ${esc(new Date(c.primeira_em).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))}</span>`);
+ const fn=funil(c);if(fn)t.push(`<span class="tag fn">${esc(fn)}</span>`);
+ for(const e of man(c))t.push(`<span class="tag mn${e.d&&e.d<=hojeISO()?" venc":""}">${esc(e.e)}${e.d?" "+esc(dBR(e.d)):""}</span>`);
+ return t}
+function drawEtqs(){if(!D)return;const n={};for(const c of D.conversas)for(const x of tagNames(c))n[x]=(n[x]||0)+1;
+ const L=Object.entries(n).sort((a,b)=>b[1]-a[1]);
+ $("etqs").innerHTML=L.length?`<span class="lb">Etiquetas:</span>`+L.map(([k,v])=>`<button type="button" data-f="tg:${esc(k)}" aria-pressed="${filtro==="tg:"+k}">${esc(k)} · ${nf(v)}</button>`).join(""):""}
+const PRE=["Fiz qualificação","Enviei valor","Link de pagamento enviado","Pagamento agendado","Fazer follow-up","Aguardando decisão","Sem interesse agora"];
+const PEDE_DATA=new Set(["Pagamento agendado","Fazer follow-up"]);
+function etqHtml(c){if(String(c.tel).startsWith("lid:"))return"";const m=man(c);
+ return `<div class="fx"><b style="font-size:13px">Etiquetas</b>
+ <div class="tags">${m.map(e=>`<span class="tag mn">${esc(e.e)}${e.d?" "+esc(dBR(e.d)):""}${e.o?" · "+esc(e.o):""}<button type="button" class="tx" data-rmet="${Number(e.id)}" aria-label="Tirar a etiqueta ${esc(e.e)}">×</button></span>`).join("")||'<span class="sub">Nenhuma etiqueta manual ainda.</span>'}</div>
+ <div class="acs">${PRE.map(p=>`<button type="button" data-et="${esc(p)}">${esc(p)}${PEDE_DATA.has(p)?" (com data)":""}</button>`).join("")}</div>
+ <div class="acs"><input id="etTxt" type="text" maxlength="60" placeholder="Outra etiqueta" aria-label="Outra etiqueta" style="flex:1 1 160px;width:auto;margin:0"><input id="etData" type="date" aria-label="Data do follow-up ou do pagamento" style="width:auto;margin:0"><button type="button" class="pr" data-et="">Adicionar</button></div>
+ ${etMsg?`<div class="okmsg">${esc(etMsg)}</div>`:""}</div>`}
+async function loadEt(){const e=await sql("select crm9086_etiquetas()::text j");if(e)ET=e}
+async function addEt(nome){const t=sel;if(!t||!mcp)return;const ti=$("etTxt"),di=$("etData");
+ if(!nome)nome=(ti&&ti.value.trim())||"";const d=(di&&di.value)||"";
+ if(!nome){etMsg="Escreva o nome da etiqueta.";drawConv();return}
+ if(d&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){etMsg="Data inválida.";drawConv();return}
+ if(PEDE_DATA.has(nome)&&!d){etMsg="Escolha a data no campo de data e toque de novo em "+nome+".";drawConv();return}
+ const r=await sql(`with i as (insert into crm_etiquetas(tel,etiqueta,data_ref,origem) values (${lit(t)},${lit(nome.slice(0,60))},${d?lit(d)+"::date":"null"},'manual') returning id) select json_build_object('id',(select id from i))::text j`);
+ if(r&&r.id&&nome==="Enviei valor")await sql(`with i as (insert into lead_acoes(chave,tipo,area,canal,obs,painel) values (${lit("t:"+dig(t))},'proposta_enviada','Comercial','whatsapp_9086','etiqueta Enviei valor','wa9086') returning id) select json_build_object('id',(select id from i))::text j`);
+ etMsg=r&&r.id?"Etiqueta gravada: "+nome+(d?" para "+dBR(d):"")+".":"Não consegui gravar a etiqueta agora.";
+ if(r&&r.id){if(ti)ti.value="";if(di)di.value=""}
+ await loadEt();if(nome==="Enviei valor")await loadFicha(t);drawTopo();drawLista();drawConv()}
+async function rmEt(id){const r=await sql(`with u as (update crm_etiquetas set ativo=false,desativado_em=now() where id=${Number(id)} and ativo returning id) select json_build_object('id',(select id from u))::text j`);
+ etMsg=r&&r.id?"Etiqueta tirada.":"Não consegui tirar agora.";await loadEt();drawTopo();drawLista();drawConv()}
+function setF(f){filtro=filtro===f&&f!=="todos"?"todos":f;try{localStorage.setItem("crm9086_filtro",filtro)}catch(e){}
+ if(D){drawTopo();drawLista()};$("lista").scrollTop=0}
+$("kpis").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)setF(b.dataset.f)});
+$("etapas").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)setF(b.dataset.f)});
+$("etqs").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b)setF(b.dataset.f)});
+
+$("limpar").addEventListener("click",()=>{$("q").value="";setF("todos")});
+$("q").addEventListener("input",()=>{if(D)drawLista()});
+$("lista").addEventListener("click",e=>{const b=e.target.closest(".it[data-t]");if(!b)return;sel=b.dataset.t;convData=null;acMsg="";etMsg="";if(!fichaData||fichaData.tel!==sel)fichaData=null;if(mcp)loadFicha(sel);
+ document.body.classList.add("aberta");drawLista();drawConv();if(mcp)loadConv(sel)});
+addEventListener("claude:export",e=>e.detail.setRows("#lista",lista().map(c=>({Nome:c.nome||"",Telefone:tel(c.tel),Etapa:etN(c)+". "+ETAPAS[etN(c)-1],"Último a falar":c.ult_de==="lead"?"lead":"ANSP","Última mensagem":c.ult_txt||"","Quando":hora(c.ultima_em),"Espera desde":c.espera_desde?hora(c.espera_desde):""}))));
+
+try{mcp=await claude.use("mcp")}catch(e){}
+if(!mcp){$("st").textContent="Para ver as conversas ao vivo, abra esta página pelo Claude e permita o acesso ao Supabase quando ele pedir."}
+else{await load();setInterval(()=>{load();if(sel)loadConv(sel)},30000)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

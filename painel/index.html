@@ -77,21 +77,30 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 <script src="api.js"></script>
 <script>
 {
-const P=[
+const P0=[
+ {g:'Central',id:'metas',t:'Metas diárias',s:'Ações do dia por área',src:'p/metas.html'},
  {g:'Lançamento',id:'campanhas',t:'Campanhas e Produtos',s:'Desafio Minha Farda e produtos',src:'p/campanhas.html'},
  {g:'Comercial',id:'leads',t:'Leads',s:'Quem abordar hoje, funil e base',src:'p/leads.html'},
- {g:'Alunos',id:'alunos',t:'Alunos',s:'Central do Aluno, Tutory e DNA',src:'p/alunos.html'}
+ {g:'Comercial',id:'crm9086',t:'CRM WhatsApp 9086',s:'Conversas, etiquetas, follow-up',src:'p/crm9086.html'},
+ {g:'Alunos',id:'alunos',t:'Alunos',s:'Central do Aluno, Tutory e DNA',src:'p/alunos.html'},
+ {g:'Conteúdo',id:'conteudos',t:'Conteúdos',s:'Instagram e calendário',src:'p/conteudos.html'},
+ {g:'Conteúdo',id:'seguidores',t:'Funil de seguidores',s:'Novos seguidores',src:'p/seguidores.html'}
 ];
+let P=P0;
 const $=i=>document.getElementById(i),api=window.PainelAPI;
 let email='';
 function show(v){$('login').classList.toggle('hidden',v!=='login');$('app').classList.toggle('hidden',v!=='app')}
 // menu
+function montaMenu(abas){
+P=abas&&abas.length?P0.filter(p=>abas.includes(p.id)):P0;
+$('nav').textContent='';
 let g0='';
 for(const p of P){
  if(p.g!==g0){const h=document.createElement('div');h.className='grp';h.textContent=p.g;$('nav').append(h);g0=p.g}
  const b=document.createElement('button');b.type='button';b.dataset.id=p.id;b.append(p.t);const sm=document.createElement('small');sm.textContent=p.s;b.append(sm);
  if(!p.src)b.disabled=true;
  b.addEventListener('click',()=>{go(p.id);$('app').classList.remove('open')});$('nav').append(b);
+}
 }
 $('mbt').addEventListener('click',()=>$('app').classList.toggle('open'));
 const frames={};
@@ -103,7 +112,8 @@ function go(id){
  if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
  document.title=p.t+' · Painéis ANSP';
 }
-function entrarApp(){$('wh').textContent=email;show('app');go(location.hash.slice(1)||'campanhas')}
+let abas=null,papel='';
+async function entrarApp(){try{const j=await api.call({acao:'eu'});abas=j.abas||null;papel=j.papel||''}catch(e){}montaMenu(abas);$('wh').textContent=email+(papel==='leitura'?' · só leitura':'');show('app');go(location.hash.slice(1)||P[0].id)}
 function sair(){api.setToken('');for(const k in frames){frames[k].remove();delete frames[k]}etapa(1);show('login')}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.painel==='sair')sair()});
 addEventListener('hashchange',()=>{if(!$('app').classList.contains('hidden'))go(location.hash.slice(1))});
@@ -121,7 +131,7 @@ $('f').addEventListener('submit',async e=>{
  }catch(er){$('mg').textContent=passo===1?'Não consegui pedir o código agora. Tente de novo em instantes.':'Código inválido ou vencido.'}
  bt.disabled=false;
 });
-(async()=>{if(!api.token()){show('login');return}try{const j=await api.call({acao:'eu'});email=j.email;entrarApp()}catch(e){show('login')}})();
+(async()=>{if(!api.token()){show('login');return}try{const j=await api.call({acao:'eu'});email=j.email;await entrarApp()}catch(e){show('login')}})();
 }
 </script>
 </body>

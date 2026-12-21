@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-painel="conteudos"><head><meta name="robots" content="noindex,nofollow"><script src="../api.js"></script><script src="../shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Conteúdos</title>
+<meta name="claude:search" content="Painel de Conteúdos do Instagram da ANSP, na identidade visual ANSP: padrões que performam, queda dos stories, melhores conteúdos, fiéis antigos que nunca compraram e benchmarking. Lê ao vivo a investigação do Muse gravada no banco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2EDE6;--ink:#5C3D2E;--mut:#8B5E52;--line:#E8DFD5;--red:#C0392B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 24px 18px 30px;background:#1A1210;color:#FDFAF7;position:relative}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.hin,main{max-width:1100px;margin:0 auto}
+main{padding:8px 20px 60px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.eyebrow:after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;margin:0 0 2px;color:#FDFAF7;line-height:1.1}
+h1 em{color:var(--red);font-style:italic}
+.sub{color:#d9c9bd;font-size:13px}
+.ph{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;margin:2px 0 12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(92,61,46,.06)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+select,button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+button{background:var(--red);color:#FDFAF7}
+select:focus-visible,button:focus-visible{outline:3px solid #1A1210;outline-offset:2px}
+.fresh{color:#d9c9bd;font-size:12px;margin-top:6px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pkc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;color:var(--red)}
+.pl{font-weight:600;margin-top:4px}.ps{font-size:13px;color:var(--mut);font-weight:300}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.step.lem .bar i{background:var(--mut);opacity:.6}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.mini{font-size:13px;color:var(--mut)}
+.note{background:rgba(192,57,43,.10);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.pp{display:grid;gap:10px}
+.pc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px}
+.pn{font-weight:700;font-size:16px}.pi{font-size:13px;color:var(--mut)}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;background:#F2EDE6;color:var(--ink)}
+.st.ok{background:#5C3D2E;color:#FDFAF7}.st.fx{background:var(--red);color:#FDFAF7}.st.no{background:#fff;border:1px dashed var(--line);color:#b5aaa2}
+.pa{font-size:13px;margin-top:6px;color:var(--red);font-weight:600}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bgrid h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.brow{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.pt{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;background:#fff}
+.pt.evitar{border-left-color:#1A1210}.pt.testar{border-left-color:var(--mut)}
+.tg{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pt.evitar .tg{color:#1A1210}.pt.testar .tg{color:var(--mut)}
+.pt p{margin:6px 0}.rec{font-weight:600}
+td.l{white-space:normal;text-align:left;min-width:220px}
+a{color:var(--red)}
+.dr{font-size:13px;background:#F2EDE6;border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.flt button{background:#fff;color:var(--red)}.flt button[aria-pressed=true]{background:var(--red);color:#FDFAF7}
+</style></head><body>
+<header><div class="hin">
+<div class="eyebrow">ANSP · INSTAGRAM</div>
+<h1>Painel de <em>conteúdos</em></h1>
+<div class="sub" id="sub">O que repetir, o que parar e quem está aqui há anos sem comprar. Carregando…</div>
+<div class="ctl"><button id="atu">Atualizar</button></div>
+<div class="fresh" id="fresh"></div>
+</div></header>
+<main>
+<div id="aviso"></div>
+<section class="pane" id="feitos"><div class="eyebrow">Conteúdos feitos</div><div class="ph">Quantos e quais conteúdos foram feitos, e como cada um foi</div>
+<div class="flt" id="cfp"></div>
+<div class="pk" id="cfk"></div>
+<div class="flt" id="cff" style="margin-top:14px"></div>
+<div class="pp" id="cfl"><p class="mini">Carregando…</p></div>
+<p class="mini">Fonte: Metricool (alcance, views, comentários, salvos, compartilhamentos, seguidores) e comentários lidos no perfil (quem interagiu). Curtidas e respostas de story não saem por pessoa. "Mediana" compara com os conteúdos do mesmo formato no período escolhido. Recorrente = comentou em 2 ou mais conteúdos.</p></section>
+<section class="pane" id="quentes"><div class="eyebrow">Quem está quente agora · comentários dos últimos 30 dias</div><div class="ph">Quem comenta de novo, o que puxa gente e o placar do Direct</div>
+<div class="pk" id="igk"></div>
+<div class="note" id="igo"></div>
+<h3 class="mini" style="text-transform:uppercase;letter-spacing:.12em;margin:14px 0 6px">Placar dos Directs (faixas A e C)</h3>
+<div class="flt" id="igf"></div>
+<div class="tw"><table id="igq"><thead><tr><th>#</th><th>Pessoa</th><th>Faixa</th><th>Posts</th><th>O que pediu</th><th>Último</th><th>Status</th><th>Obs.</th></tr></thead><tbody></tbody></table></div>
+<h3 class="mini" style="text-transform:uppercase;letter-spacing:.12em;margin:18px 0 6px">Ranking de conteúdos (30 dias)</h3>
+<div class="tw"><table id="igr"><thead><tr><th>Post</th><th>Data</th><th>Formato</th><th>Alcance</th><th>Coment.</th><th>Salvos</th><th>Compart.</th><th>Seguiram</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">Lista completa por faixa, mensagens usadas e leitura do ranking: <a id="igd" href="https://claude.ai/artifact/NufiyyRbyT9VpfW5RAKqzr" target="_blank" rel="noopener">abrir a análise</a>. Fonte: Metricool e comentários lidos no perfil. O placar atualiza a cada Direct enviado.</p></section>
+<div class="pk" style="margin-top:18px">
+ <div class="pkc"><span class="big" id="kS">–</span><div class="pl">Views por story</div><div class="ps" id="kS2">média dos últimos 7 dias</div></div>
+ <div class="pkc"><span class="big">5.763</span><div class="pl">Views por story antes</div><div class="ps">média de 16/06 a 15/07, segundo o Muse</div></div>
+ <div class="pkc"><span class="big" id="kF">–</span><div class="pl">Mediana de views do feed</div><div class="ps" id="kF2">último mês</div></div>
+ <div class="pkc"><span class="big" id="kN">–</span><div class="pl">Fiéis sem compra</div><div class="ps" id="kN2">mais de 2 anos te acompanhando</div></div>
+</div>
+<section class="pane"><div class="eyebrow">Faça esta semana</div><div class="ph">A estratégia, com base nos seus últimos 80 dias</div>
+<div class="grp">
+<div class="pt"><div class="tg">1 · Alcance (gente nova)</div><p><b>1 reel ultracurto por dia</b>, de 5 a 10 segundos, com uma frase na tela e você fardada, com humor ou identidade de mulher policial. Sem aula, sem texto longo.</p><p class="mini">Foi o que trouxe 280 mil pessoas num único post ("Zero novidade!", 1/12). Isso é muito além de quem hoje vê seus stories, que fica em torno de 1,7 mil pessoas por story. Ou seja, esses reels chegam em quem ainda não te segue.</p></div>
+<div class="pt"><div class="tg">2 · Seguidores e leads</div><p><b>1 carrossel por dia</b> com notícia de edital ou com a dor da mãe que trabalha, sempre fechando com um presente pela palavra do ManyChat e pedindo para salvar e mandar para alguém.</p><p class="mini">Os 4 que mais trouxeram seguidores foram assim: edital PPPE (+327), mãe que trabalha/SONHO (+251), estratégia PPPE (+192) e 5 erros/ROTINA (+133).</p></div>
+<div class="pt evitar"><div class="tg">3 · Pare</div><p><b>Reel falado longo com lição ou convite para aula.</b> Mais de 60% das pessoas pulam nos 3 primeiros segundos e ele não passa de 10 mil views.</p><p class="mini">Os carrosséis de divulgação da aula de 15/12 trouxeram de 0 a 8 seguidores cada. Aula se divulga nos stories e no direct, e o feed fica com o que traz gente nova.</p></div>
+<div class="pt testar"><div class="tg">4 · Stories</div><p><b>Abra cada dia com uma enquete fácil</b>, como a da bike de 15/12, que teve 84 votos. Só depois venha o conteúdo, e a venda por último.</p><p class="mini">Os stories caíram porque a base parou de crescer. Eles voltam a subir quando os passos 1 e 2 trouxerem gente nova.</p></div>
+</div></section>
+<section class="pane"><div class="eyebrow">Repita estes</div><div class="ph">Os posts que mais funcionaram, por que funcionaram e como repetir</div>
+<div class="flt" id="jan"></div>
+<div class="pp" id="rep"><p class="mini">Carregando…</p></div>
+<p class="mini">Números do Metricool, de 26/09 a 16/12. Alcance é quantas pessoas viram. O Instagram não informa a idade nem a cidade de quem viu cada post. A divisão entre seguidores e não seguidores de cada post o Muse consegue ver no app e gravar na aba Repita_Estes.</p></section>
+
+<section class="pane"><div class="eyebrow">Padrões</div><div class="ph">O que repetir, o que evitar, o que testar</div>
+<div class="grp" id="pad"><p class="mini">Carregando…</p></div>
+<p class="mini">Achados do Muse sobre os posts de dez/2024 a dez/2026, com links de prova. Os números são medianas de views. O Muse corrigiu alguns valores depois, e as direções continuam as mesmas: venda 8.779 x 13.537, carrossel 15.384 x reel 11.749, com palavra do ManyChat 14.705 x 12.822, legenda curta 13.323 x 12.743 (efeito fraco).</p></section>
+<section class="pane"><div class="eyebrow">Feed</div><div class="ph">Mediana de views por mês</div>
+<div class="steps" id="mes"><p class="mini">Carregando…</p></div>
+<p class="mini">Posts do feed (reels e carrosséis). A Meta só entrega views dos últimos 2 anos. De outubro em diante, os números vêm do Metricool.</p></section>
+<section class="pane"><div class="eyebrow">Stories</div><div class="ph">Views por story, dia a dia</div>
+<div class="steps" id="sto"><p class="mini">Carregando…</p></div>
+<p class="mini">Média de views dos stories de cada dia, desde 8/11. Antes disso a Meta não guarda as métricas dos stories.</p></section>
+<section class="pane"><div class="eyebrow">Melhores</div><div class="ph">Os 15 conteúdos que mais entregaram desde 2025</div>
+<div class="tw"><table id="top"><thead><tr><th>Gancho</th><th>Data</th><th>Formato</th><th>Views</th><th>Salvos</th><th>Compart.</th><th>Atual?</th></tr></thead><tbody></tbody></table></div></section>
+<section class="pane"><div class="eyebrow">Fiéis</div><div class="ph">Quem está aqui há anos e não comprou</div>
+<p class="mini">Os fiéis que o Muse encontrou (comentam há mais de 2 anos), cruzados pelo nome com a planilha Vendas ANSP. A planilha só tem vendas de 2025 e 2026, e o cruzamento por nome pode errar: confira antes de chamar. Ordem: quem mais comentou. Nada é enviado daqui.</p>
+<div class="flt" id="flt"></div>
+<div class="pp" id="fie"><p class="mini">Carregando…</p></div></section>
+<section class="pane"><div class="eyebrow">Benchmarking</div><div class="ph">O que funciona nos perfis de referência</div>
+<div class="tw"><table id="ben"><thead><tr><th>Perfil</th><th>Gancho</th><th>Formato</th><th>Curtidas/views</th><th>Por que funcionou</th><th>Como adaptar na ANSP</th></tr></thead><tbody></tbody></table></div>
+<p class="mini">15 perfis, os 10 posts de maior engajamento de cada um nos últimos 3 meses. A Meta não dá as views de perfis de terceiros, então a ordem é por curtidas e comentários.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('pt-BR');
+const VENDAS={"@__ana__m74": {"s": "sem_nome"}, "@__julio__ribeiro__": {"s": "sem_nome"}, "@_diascamila_": {"s": "sem_nome"}, "@_ericaamaia_": {"s": "sem_nome"}, "@_rjhd": {"s": "sem_nome"}, "@_rosesantto": {"s": "sem_nome"}, "@288___aline": {"s": "sem_nome"}, "@adriaana_asp": {"s": "sem_nome"}, "@alanallima__": {"s": "comprou", "p": "Mapa da Aprovação - Polícia Civil de Alagoas", "d": "15/07/2026", "q": "fraco", "n": 1}, "@alexkennedy.maciel": {"s": "sem_nome"}, "@alicehelenaa_": {"s": "sem_nome"}, "@analuisa_silva1": {"s": "comprou", "p": "Reta Final PPRS", "d": "09/06/2026", "q": "fraco", "n": 7}, "@anapaula_far": {"s": "sem_nome"}, "@anasilva0524": {"s": "comprou", "p": "Reta Final PPRS", "d": "09/06/2026", "q": "fraco", "n": 8}, "@belanardelli": {"s": "comprou", "p": "FLASHCARDS - Bizuraço Carreiras Policiais", "d": "21/11/2025", "q": "forte", "n": 1}, "@binha_asssis": {"s": "sem_nome"}, "@borgesnairas": {"s": "sem_nome"}, "@bruna.m.lago": {"s": "sem_nome"}, "@brunofernandesblz": {"s": "comprou", "p": "Guia Reta Final - PPRN", "d": "18/06/2026", "q": "forte", "n": 1}, "@campos_203_9mm": {"s": "sem_nome"}, "@carlacrl": {"s": "sem_nome"}, "@cbo_psi": {"s": "sem_nome"}, "@clarianabezzoco": {"s": "sem_nome"}, "@concurseira_910": {"s": "sem_nome"}, "@concurseira.veu": {"s": "sem_nome"}, "@darlenearruda29": {"s": "sem_nome"}, "@desativadaa.tvm": {"s": "sem_nome"}, "@diegodossantos_mendes": {"s": "sem_nome"}, "@dra.cintiaqueiroz": {"s": "sem_nome"}, "@eduardofeza": {"s": "sem_nome"}, "@ela_meyrisantos": {"s": "sem_nome"}, "@elianneamorim": {"s": "tentou", "p": "Reunião Estratégica com Camila Quinderé", "d": "17/11/2026", "q": "fraco", "n": 1}, "@ellizz_silva": {"s": "sem_nome"}, "@emiliathais": {"s": "comprou", "p": "Mentoria Individual - ANSP", "d": "18/03/2025", "q": "forte", "n": 1}, "@eueelemikes": {"s": "sem_nome"}, "@euianca_alves": {"s": "comprou", "p": "Bizuraço Carreiras Policiais (Flashcards)", "d": "27/07/2026", "q": "forte", "n": 1}, "@eujp123": {"s": "comprou", "p": "Guia Reta Final - PPRN", "d": "14/06/2026", "q": "forte", "n": 1}, "@fiosdeamor890": {"s": "sem_nome"}, "@gabrieljonatasribeiro": {"s": "sem_nome"}, "@gessyoliveira__": {"s": "sem_nome"}, "@gianna.lima03": {"s": "sem_nome"}, "@gleiceealice": {"s": "sem_nome"}, "@helaineoliveira_10": {"s": "sem_nome"}, "@i.gridf": {"s": "sem_nome"}, "@jessioliiver": {"s": "comprou", "p": "Reta Final PPRS", "d": "06/07/2026", "q": "forte", "n": 2}, "@jooosiiane_oliveira": {"s": "sem_nome"}, "@julianoalevino": {"s": "sem_nome"}, "@leite_lima_nara": {"s": "sem_nome"}, "@lindalainequeiroz": {"s": "sem_nome"}, "@luana_annamay": {"s": "comprou", "p": "Mentoria Individual - ANSP", "d": "11/02/2026", "q": "fraco", "n": 1}, "@lucasdarf": {"s": "comprou", "p": "Reta Final PPRS", "d": "11/06/2026", "q": "forte", "n": 1}, "@lucirene_alvess__": {"s": "sem_nome"}, "@maymatosv": {"s": "sem_nome"}, "@mfonseca88": {"s": "sem_nome"}, "@nanyacastro": {"s": "sem_nome"}, "@nathalia.5034": {"s": "sem_nome"}, "@nathaliamw": {"s": "comprou", "p": "Guia Reta Final - PMAL", "d": "23/06/2026", "q": "fraco", "n": 1}, "@nelsonmarangon": {"s": "sem_nome"}, "@ns5677830": {"s": "sem_nome"}, "@olhar_pericial": {"s": "sem_nome"}, "@plax74": {"s": "sem_nome"}, "@pr_locutor_09": {"s": "sem_nome"}, "@ramosmikaele": {"s": "sem_nome"}, "@raquel.maracosta": {"s": "sem_nome"}, "@renata_bbrandao": {"s": "sem_nome"}, "@rhavine_verly": {"s": "sem_nome"}, "@rodrigopiaugoncalves": {"s": "sem_nome"}, "@rosyavilla": {"s": "sem_nome"}, "@simanauara": {"s": "sem_nome"}, "@stheee.oliveira": {"s": "sem_nome"}, "@thainarafernandes8": {"s": "comprou", "p": "Mentoria ANSP - Link modelo compra mensal ", "d": "29/10/2026", "q": "forte", "n": 1}, "@thais_vieira85": {"s": "comprou", "p": "Acompanhamento Personalizado - 1 Sessão + + 1", "d": "19/11/2025", "q": "forte", "n": 1}, "@thais.fleury": {"s": "sem_nome"}, "@thamiris.veras": {"s": "sem_nome"}, "@thon.cort": {"s": "sem_nome"}, "@tudo_pela_farda_": {"s": "sem_nome"}, "@vandils0n": {"s": "sem_nome"}, "@vanessacord": {"s": "sem_nome"}, "@wagunero": {"s": "comprou", "p": "Planejamento Estratégico 3 meses", "d": "07/01/2026", "q": "fraco", "n": 1}, "@xaumishotohan": {"s": "sem_nome"}};
+const N=`nullif(regexp_replace(coalesce(dados->>'X',''),'[^0-9]','','g'),'')::numeric`;
+const nv=k=>N.replace('X',k);
+const SQL=`select json_build_object(
+'pad',(select coalesce(json_agg(dados),'[]') from muse_linhas where aba='rastreio/Padroes'),
+'mes',(select coalesce(json_agg(m order by m.mes),'[]') from (select left(dados->>'data_post',7) mes, percentile_cont(.5) within group(order by ${nv('visualizacoes')}) med, count(*) n from muse_linhas where aba='rastreio/Catalogo_Conteudo' and ${nv('visualizacoes')} is not null and dados->>'data_post'>='2025' group by 1) m),
+'sto',(select coalesce(json_agg(s order by s.dia),'[]') from (select left(dados->>'data_hora',10) dia, avg(${nv('visualizacoes')}) med, count(*) n from muse_linhas where aba='rastreio/Catalogo_Stories' and ${nv('visualizacoes')} is not null group by 1) s),
+'top',(select coalesce(json_agg(t),'[]') from (select dados->>'gancho_primeira_frase' g, dados->>'data_post' d, dados->>'formato' f, dados->>'post_link' l, dados->>'ainda_atual' a, ${nv('visualizacoes')} v, ${nv('salvamentos')} s, ${nv('compartilhamentos')} c from muse_linhas where aba='rastreio/Catalogo_Conteudo' and dados->>'data_post'>='2025' and ${nv('visualizacoes')} is not null order by ${nv('visualizacoes')} desc limit 15) t),
+'mc',(select coalesce(json_agg(dados||jsonb_build_object('aba',aba)),'[]') from muse_linhas where aba in ('metricool/Feed','metricool/Reels')),
+'mst',(select coalesce(json_agg(dados order by dados->>'data' desc),'[]') from muse_linhas where aba='metricool/Stories'),
+'igc',(select coalesce(json_object_agg(chave,dados),'{}') from muse_linhas where aba='ig/Comentaristas'),
+'mu',(select coalesce(json_agg(dados),'[]') from muse_linhas where aba='rastreio/Repita_Estes'),
+'fie',(select coalesce(json_agg(dados order by ${nv('comentarios')} desc nulls last),'[]') from muse_linhas where aba='rastreio/Fieis'),
+'ben',(select coalesce(json_agg(dados order by dados->>'perfil', ${nv('visualizacoes_ou_curtidas')} desc nulls last),'[]') from muse_linhas where aba='rastreio/Benchmarking'),
+'igq',(select coalesce(json_agg(dados||jsonb_build_object('u',chave) order by (dados->>'ordem')::int),'[]') from muse_linhas where aba='ig/Quentes'),
+'igr',(select coalesce(json_agg(dados order by (dados->>'ordem')::int),'[]') from muse_linhas where aba='ig/Ranking'),
+'igs',(select dados from muse_linhas where aba='ig/Resumo' order by recebido_em desc limit 1)) x`;
+const parse=r=>{let t=(r?.content||[]).map(c=>c.text||'').join('\n');let p=r?.payload;if(!t)t=typeof p==='string'?p:JSON.stringify(p??'');try{const o=JSON.parse(t);if(typeof o?.result==='string')t=o.result;else if(Array.isArray(o))return o}catch(_){}const m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('sem dados');return JSON.parse(m[0])};
+let D=null,filtro='nunca';
+const dt=s=>{if(!s)return'–';const [y,m,d]=s.slice(0,10).split('-');return `${d}/${m}/${y.slice(2)}`};
+function bars(el,rows,lab,val,extra){const mx=Math.max(1,...rows.map(val));$(el).innerHTML=rows.length?rows.map(r=>`<div class="step"><span>${lab(r)}</span><div class="bar"><i style="width:${val(r)/mx*100}%"></i></div><span class="num">${fmt(val(r))}</span></div>`).join(''):'<p class="mini">Sem dados.</p>'}
+function stat(f){const v=VENDAS[f.usuario];return v?v.s:'nunca'}
+const med=a=>{const b=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!b.length)return 0;const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+let jan='alc';
+function renderR(){
+ const J=[['alc','Trazem gente nova (reels)'],['seg','Trazem seguidores e leads (feed)'],['pare','Não funcionaram']];
+ $('jan').innerHTML=J.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===jan}">${l}</button>`).join('');
+ $('jan').querySelectorAll('button').forEach(b=>b.onclick=()=>{jan=b.dataset.k;renderR()});
+ const M=(D.mc||[]).map(p=>({...p,views:+p.views||0,alcance:+p.alcance||0,salvos:+p.salvos||0,compart:+p.compart||0,coment:+p.coment||0,seguidores:p.seguidores==null?null:+p.seguidores}));
+ if(!M.length){$('rep').innerHTML='<p class="mini">Sem dados do Metricool no banco.</p>';return}
+ const MU={};(D.mu||[]).forEach(m=>{if(m.post_link)MU[m.post_link.split('?')[0]]=m});
+ let L;
+ if(jan==='alc')L=M.filter(p=>p.aba==='metricool/Reels').sort((a,b)=>b.alcance-a.alcance).slice(0,8);
+ else if(jan==='seg')L=M.filter(p=>p.aba==='metricool/Feed').sort((a,b)=>(b.seguidores||0)-(a.seguidores||0)||b.coment-a.coment).slice(0,8);
+ else L=M.filter(p=>p.aba==='metricool/Reels'?(p.pularam_3s_pct>=58||p.views<8000):(p.views<8000&&(p.seguidores||0)<2)).sort((a,b)=>a.views-b.views).slice(0,10);
+ const why=p=>{const w=[];
+  if(p.alcance>=40000)w.push(`chegou em ${fmt(p.alcance)} pessoas`);
+  if(p.compart>=300)w.push(`${fmt(p.compart)} compartilhamentos: a pessoa mandou para alguém, e foi isso que levou o post para fora da sua base`);
+  if(p.salvos>=400)w.push(`${fmt(p.salvos)} salvamentos: virou referência`);
+  if(p.coment>=300)w.push(`${fmt(p.coment)} comentários: a palavra do ManyChat capturou gente`);
+  if(p.seguidores>=40)w.push(`trouxe ${fmt(p.seguidores)} seguidores novos`);
+  if(p.retencao_pct>=55)w.push(`${String(p.retencao_pct).replace('.',',')}% do vídeo assistido em média, prendeu`);
+  if(p.pularam_3s_pct>=58)w.push(`${String(p.pularam_3s_pct).replace('.',',')}% pularam nos 3 primeiros segundos: o começo não prendeu`);
+  if(p.views<8000&&p.aba==='metricool/Feed')w.push('quase ninguém viu e não trouxe seguidores');
+  return w};
+ const como=p=>{
+  if(jan==='pare')return p.aba==='metricool/Reels'?'Não repetir assim. Se o assunto é bom, transforme em carrossel ou em reel de 5 a 10 segundos com a frase principal na tela.':'Não repetir este formato no feed. Divulgação de aula vai para stories e direct.';
+  if(p.aba==='metricool/Reels')return 'Grave outro de 5 a 10 segundos no mesmo clima (você, farda, rotina, humor ou identidade), com uma frase curta na tela e legenda de uma linha. Se quiser capturar, coloque "Comenta INÍCIO" na legenda, como no "virar polícia, bebê".';
+  return 'Repita a estrutura: título com a dor ou a notícia, 5 a 7 lâminas práticas, a sua história de 7 aprovações como prova e, no fim, presente pela palavra do ManyChat com o pedido "salva e manda para quem estuda com você".'};
+ $('rep').innerHTML=L.map((p,i)=>{const m=MU[(p.link||'').split('?')[0]];
+  const pub=m?[m.publico,m.nao_seguidores_pct?`${m.nao_seguidores_pct}% não seguidores`:''].filter(Boolean).map(esc).join(' · '):'';
+  return `<div class="pc"><div class="pn">${i+1}. <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.gancho)}</a></div>
+  <div class="pi">${dt(p.data)} · ${esc(p.formato)} · <a href="${esc(p.link)}" target="_blank" rel="noopener">abrir o post</a></div>
+  <div class="tl"><span class="st ok">${fmt(p.views)} views</span><span class="st ok">${fmt(p.alcance)} pessoas alcançadas</span><span class="st">${fmt(p.salvos)} salvos</span><span class="st">${fmt(p.compart)} compart.</span><span class="st">${fmt(p.coment)} coment.</span>${p.seguidores!=null?`<span class="st">+${fmt(p.seguidores)} seguidores</span>`:''}${p.retencao_pct!=null?`<span class="st">assistido ${String(p.retencao_pct).replace('.',',')}%</span>`:''}</div>
+  <p style="margin:8px 0 4px"><b>${jan==='pare'?'Por que não funcionou':'Por que funcionou'}:</b> ${why(p).join('; ')||'resultado na média'}.</p>
+  ${jan!=='pare'?`<p style="margin:4px 0"><b>Quem alcançou:</b> ${pub||esc(fmt(p.alcance))+' pessoas. A divisão entre seguidores e não seguidores ainda vai ser gravada pelo Muse.'}</p>`:''}
+  <div class="dr"><b>${jan==='pare'?'O que fazer':'Como repetir'}:</b> ${como(p)}</div></div>`}).join('');
+}
+function renderF(){
+ const lab={nunca:'Sem compra',tentou:'Tentou e não comprou',comprou:'Já compraram',sem_nome:'Sem nome para cruzar'};
+ const cnt={};D.fie.forEach(f=>{const s=stat(f);cnt[s]=(cnt[s]||0)+1});
+ $('flt').innerHTML=Object.keys(lab).map(k=>`<button data-k="${k}" aria-pressed="${k===filtro}">${lab[k]} (${cnt[k]||0})</button>`).join('');
+ $('flt').querySelectorAll('button').forEach(b=>b.onclick=()=>{filtro=b.dataset.k;renderF()});
+ const L=D.fie.filter(f=>stat(f)===filtro);
+ $('fie').innerHTML=L.length?L.map(f=>{const v=VENDAS[f.usuario]||{};const anos=Math.floor(parseFloat(String(f.meses_acompanhando).replace(',','.'))/12);
+  const pn=(f.nome||'').replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/)[0]||'';
+  const tags=[`${esc(f.comentarios||0)} comentários`,`${esc(f.curtidas||0)} curtidas recentes`,`desde ${dt(f.primeira_interacao)}`,`última ${dt(f.ultima_interacao)}`];
+  if(f.concurso_citado)tags.push('concurso: '+esc(f.concurso_citado));if(f.sinais_de_objecao)tags.push('sinal de objeção: '+esc(f.sinais_de_objecao));
+  let acao='',dr='';
+  if(filtro==='nunca'){acao=`Ação: chamar no direct e oferecer a Avaliação gratuita. Está com você há ${anos} anos e não aparece nas vendas.`;dr=`Oi, ${pn}! Você está aqui comigo há ${anos} anos, comentando e acompanhando. Isso significa muito pra mim. Preparei uma avaliação gratuita que mostra em poucos minutos o que precisa mudar no seu estudo. Quer que eu te mande o link?`}
+  else if(filtro==='tentou'){acao=`Ação: tentou comprar "${esc(v.p)}" em ${esc(v.d)} e não concluiu. Chamar para entender o que travou.`}
+  else if(filtro==='comprou'){acao=`Comprou "${esc(v.p)}" em ${esc(v.d)} (cruzamento ${v.q==='forte'?'forte':'fraco, nome comum: conferir'}).`}
+  else acao='Sem nome completo no perfil: não deu para cruzar com as vendas.';
+  return `<div class="pc"><div class="pn">${esc(f.nome||f.usuario)}</div><div class="pi"><a href="https://www.instagram.com/${esc(String(f.usuario).replace('@',''))}/" target="_blank" rel="noopener">${esc(f.usuario)}</a> · ${esc(f.meses_acompanhando)} meses acompanhando</div><div class="tl">${tags.map(t=>`<span class="st">${t}</span>`).join('')}</div><div class="pa">${acao}</div>${dr?`<div class="dr">Rascunho (revise antes de enviar): ${esc(dr)}</div>`:''}</div>`}).join(''):'<p class="mini">Ninguém neste grupo.</p>';
+}
+let cfper=30,cffmt='todos',cfopen={};
+const sc=l=>((String(l||'').match(/\/(?:p|reel)\/([^/?]+)/)||[])[1]||'');
+function renderCF(){
+ const now=Date.now(),lim=cfper?now-cfper*864e5:0;
+ const inP=d=>{const t=Date.parse(String(d||'').replace(' ','T'));return !isNaN(t)&&t>=lim};
+ const C=D.igc||{};
+ const cnt={};Object.values(C).forEach(c=>(c.users||[]).forEach(u=>cnt[u]=(cnt[u]||0)+1));
+ const P=(D.mc||[]).filter(p=>inP(p.data)).map(p=>({...p,tipo:p.aba==='metricool/Reels'?'reel':'carrossel'}));
+ const S=(D.mst||[]).filter(s=>inP(s.data));
+ const P2=[['7','7 dias'],['30','30 dias'],['0','Tudo']];
+ $('cfp').innerHTML=P2.map(([k,l])=>`<button data-k="${k}" aria-pressed="${+k===cfper}">${l}</button>`).join('');
+ $('cfp').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfper=+b.dataset.k;renderCF()});
+ const nC=P.filter(p=>p.tipo==='carrossel').length,nR=P.filter(p=>p.tipo==='reel').length;
+ $('cfk').innerHTML=[[P.length+S.length,'conteúdos feitos','no período, todos os formatos'],[nC,'carrosséis',''],[nR,'reels',''],[S.length,'stories','com métrica no Metricool']].map(k=>`<div class="pkc"><span class="big">${fmt(k[0])}</span><div class="pl">${k[1]}</div><div class="ps">${k[2]}</div></div>`).join('');
+ const F=[['todos','Todos'],['carrossel','Carrosséis'],['reel','Reels'],['story','Stories']];
+ $('cff').innerHTML=F.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cffmt}">${l}</button>`).join('');
+ $('cff').querySelectorAll('button').forEach(b=>b.onclick=()=>{cffmt=b.dataset.k;renderCF()});
+ const mdA={},mdC={};['carrossel','reel'].forEach(t=>{const a=P.filter(p=>p.tipo===t);mdA[t]=med(a.map(p=>+p.alcance));mdC[t]=med(a.map(p=>+p.coment))});
+ const rel=(v,m)=>!m?'':v>=m*1.5?'bem acima da mediana':v>=m?'acima da mediana':v>=m*.6?'um pouco abaixo da mediana':'bem abaixo da mediana';
+ let L=[];
+ if(cffmt!=='story')L=P.filter(p=>cffmt==='todos'||p.tipo===cffmt).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+ let html=L.map(p=>{const k=sc(p.link),c=C[k]||{},us=c.users||[],rc=us.filter(u=>cnt[u]>=2);
+  const a=+p.alcance||0,sv=+p.salvos||0,sh=+p.compart||0,cm=+p.coment||0;
+  const an=[];an.push(`Alcance de ${fmt(a)} pessoas, ${rel(a,mdA[p.tipo])} dos ${p.tipo==='reel'?'reels':'carrosséis'} do período (${fmt(mdA[p.tipo])}).`);
+  if(a){an.push(`${String((sv/a*100).toFixed(1)).replace('.',',')}% salvaram e ${String((sh/a*100).toFixed(1)).replace('.',',')}% compartilharam.`)}
+  an.push(`${fmt(cm)} comentários, ${rel(cm,mdC[p.tipo])}.`);
+  if(p.seguidores!=null)an.push(`Trouxe ${fmt(p.seguidores)} seguidores.`);
+  if(p.pularam_3s_pct!=null)an.push(`${String(p.pularam_3s_pct).replace('.',',')}% pularam nos 3 primeiros segundos.`);
+  const op=cfopen[k];
+  return `<div class="pc"><div class="pn">${dt(p.data)} · <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.gancho||'(sem título)')}</a></div>
+  <div class="tl"><span class="st fx">${esc(p.tipo)}</span><span class="st ok">${fmt(a)} alcance</span><span class="st">${fmt(p.views)} views</span>${p.curtidas!=null?`<span class="st">${fmt(p.curtidas)} curtidas</span>`:''}<span class="st">${fmt(cm)} coment.</span><span class="st">${fmt(sv)} salvos</span><span class="st">${fmt(sh)} compart.</span>${p.seguidores!=null?`<span class="st">+${fmt(p.seguidores)} seguidores</span>`:''}</div>
+  <p style="margin:8px 0 4px"><b>Análise:</b> ${an.join(' ')}</p>
+  <p style="margin:4px 0"><b>Quem interagiu:</b> ${us.length?`${us.length} pessoas comentaram${rc.length?`, ${rc.length} delas são recorrentes`:''}.`:'comentários ainda não lidos para este post.'} ${us.length?`<button data-k="${esc(k)}" class="cfb" style="min-height:30px;font-size:12px;background:#fff;color:var(--red)">${op?'esconder':'ver quem'}</button>`:''}</p>
+  ${op?`<div class="dr">${rc.length?`<b>Recorrentes:</b> ${rc.map(u=>`<a href="https://www.instagram.com/${esc(u)}/" target="_blank" rel="noopener">@${esc(u)}</a> (${cnt[u]})`).join(', ')}\n\n`:''}<b>Todos:</b> ${us.map(u=>`<a href="https://www.instagram.com/${esc(u)}/" target="_blank" rel="noopener">@${esc(u)}</a>`).join(', ')}${(c.amostra||[]).length?`\n\n<b>Comentários:</b> ${(c.amostra||[]).map(t=>'“'+esc(t)+'”').join(' · ')}`:''}</div>`:''}</div>`}).join('');
+ if(cffmt==='todos'||cffmt==='story'){const mS=med(S.map(s=>+s.alcance));
+  html+=S.length?`<div class="pc"><div class="pn">Stories (${S.length})</div><div class="tw"><table><thead><tr><th>Data</th><th>Story</th><th>Alcance</th><th>Respostas</th><th>Saíram</th><th>Análise</th></tr></thead><tbody>${S.map(s=>`<tr><td>${dt(s.data)} ${esc(String(s.data).slice(11,16))}</td><td class="l">${esc(s.texto)}</td><td>${fmt(s.alcance)}</td><td>${fmt(s.respostas)}</td><td>${fmt(s.saidas)}</td><td class="l">${rel(+s.alcance,mS)}${+s.respostas>=10?', puxou respostas':''}</td></tr>`).join('')}</tbody></table></div><p class="mini">Quem respondeu story fica no Direct e não sai por pessoa pela web.</p></div>`:'';}
+ $('cfl').innerHTML=html||'<p class="mini">Nada neste período.</p>';
+ $('cfl').querySelectorAll('.cfb').forEach(b=>b.onclick=()=>{cfopen[b.dataset.k]=!cfopen[b.dataset.k];renderCF()});
+}
+let igfil='todos';
+function renderIG(){
+ const S=D.igs||{},Q=D.igq||[],R=D.igr||[];
+ const env=Q.filter(q=>q.status==='enviado').length,fila=Q.filter(q=>q.status==='na fila').length,resp=Q.filter(q=>q.status==='respondeu').length;
+ $('igk').innerHTML=[[fmt(S.perfis),'perfis comentaram',`${fmt(S.comentarios)} comentários em ${fmt(S.publicacoes)} publicações`],[fmt(S.uma_vez),'comentaram uma vez só','entra gente nova, pouca volta'],[fmt(S.recorrentes),'recorrentes','comentaram em 2 ou mais posts'],[`${env}/${Q.length}`,'Directs enviados',`${fila} na fila · ${resp} responderam`]].map(k=>`<div class="pkc"><span class="big">${k[0]}</span><div class="pl">${k[1]}</div><div class="ps">${esc(k[2])}</div></div>`).join('');
+ $('igo').textContent=S.obs||'';
+ if(S.doc)$('igd').href=S.doc;
+ const F=[['todos','Todos'],['na fila','Na fila'],['enviado','Enviados'],['respondeu','Responderam'],['pulado','Pulados']];
+ $('igf').innerHTML=F.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===igfil}">${l} (${k==='todos'?Q.length:Q.filter(q=>q.status===k).length})</button>`).join('');
+ $('igf').querySelectorAll('button').forEach(b=>b.onclick=()=>{igfil=b.dataset.k;renderIG()});
+ const L=igfil==='todos'?Q:Q.filter(q=>q.status===igfil);
+ const cls={enviado:'ok',respondeu:'fx',pulado:'no'};
+ $('igq').tBodies[0].innerHTML=L.map(q=>`<tr><td>${esc(q.ordem)}</td><td class="l"><a href="https://www.instagram.com/${esc(q.u)}/" target="_blank" rel="noopener">@${esc(q.u)}</a></td><td>${esc(q.faixa)}</td><td>${esc(q.posts)}</td><td class="l">${esc(q.pediu)}</td><td>${esc(q.ultimo)}</td><td><span class="st ${cls[q.status]||''}">${esc(q.status)}${q.enviado_em?' · '+esc(q.enviado_em):''}</span></td><td class="l">${esc(q.obs||'')}</td></tr>`).join('');
+ $('igr').tBodies[0].innerHTML=R.map(r=>`<tr><td class="l"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.titulo)}</a></td><td>${esc(r.data)}</td><td>${esc(r.formato)}</td><td>${fmt(r.alcance)}</td><td>${fmt(r.coment)}</td><td>${fmt(r.salvos)}</td><td>${fmt(r.compart)}</td><td>${r.seguiram==null?'n/d':fmt(r.seguiram)}</td></tr>`).join('');
+}
+function render(){
+ renderCF();renderIG();
+ const ord={repetir:0,evitar:1,testar:2};
+ $('pad').innerHTML=D.pad.sort((a,b)=>(ord[a.tipo]??3)-(ord[b.tipo]??3)).map(p=>`<div class="pt ${esc(p.tipo)}"><div class="tg">${esc(p.tipo)} · confiança ${esc(p.confianca)}</div><p>${esc(p.padrao)}</p><p class="rec">${esc(p.recomendacao)}</p><p class="mini">Com o padrão: ${fmt(+p.media_com_padrao)} · sem: ${fmt(+p.media_sem_padrao)} ${String(p.evidencia_links||'').split('|').filter(Boolean).slice(0,3).map((l,i)=>`· <a href="${esc(l.trim())}" target="_blank" rel="noopener">prova ${i+1}</a>`).join(' ')}</p></div>`).join('');
+ const ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ {const by={};(D.mc||[]).forEach(p=>{const m=String(p.data).slice(0,7);(by[m]??=[]).push(+p.views)});
+  Object.entries(by).forEach(([m,a])=>{if(m>='2026-10'){D.mes=D.mes.filter(r=>r.mes!==m);D.mes.push({mes:m,med:med(a),n:a.length})}});D.mes.sort((a,b)=>a.mes<b.mes?-1:1)}
+ bars('mes',D.mes,r=>{const [y,m]=r.mes.split('-');return `${ms[+m-1]}/${y.slice(2)} <span class="mini">(${r.n})</span>`},r=>+r.med);
+ bars('sto',D.sto,r=>dt(r.dia),r=>+r.med);
+ const s7=D.sto.slice(-7);const tot=s7.reduce((a,r)=>a+(+r.med)*r.n,0),nn=s7.reduce((a,r)=>a+r.n,0);
+ $('kS').textContent=nn?fmt(tot/nn):'–';$('kS2').textContent=nn?`média dos stories de ${dt(s7[0].dia)} a ${dt(s7[s7.length-1].dia)}`:'sem stories com métrica';
+ const lm=D.mes[D.mes.length-1];$('kF').textContent=lm?fmt(+lm.med):'–';if(lm){const [y,m]=lm.mes.split('-');$('kF2').textContent=`${ms[+m-1]}/${y} (${lm.n} posts)`}
+ $('kN').textContent=D.fie.filter(f=>stat(f)==='nunca').length;$('kN2').textContent=`de ${D.fie.length} fiéis, mais de 2 anos te acompanhando`;
+ $('top').tBodies[0].innerHTML=D.top.map(t=>`<tr><td class="l"><a href="${esc(t.l)}" target="_blank" rel="noopener">${esc((t.g||'(sem legenda)').slice(0,90))}</a></td><td>${dt(t.d)}</td><td>${esc(t.f)}</td><td>${fmt(+t.v)}</td><td>${fmt(+t.s)}</td><td>${fmt(+t.c)}</td><td>${esc(t.a)}</td></tr>`).join('');
+ $('ben').tBodies[0].innerHTML=D.ben.map(b=>`<tr><td>${esc(b.perfil)}</td><td class="l"><a href="${esc(b.post_link)}" target="_blank" rel="noopener">${esc((b.gancho||b.tema||'').slice(0,70))}</a></td><td>${esc(b.formato)}</td><td>${fmt(+b.visualizacoes_ou_curtidas)}</td><td class="l">${esc(b.por_que_funcionou)}</td><td class="l">${esc(b.como_adaptar_ansp)}</td></tr>`).join('');
+ renderR();renderF();
+}
+async function load(){
+ $('sub').textContent='Lendo a investigação do Muse no banco…';
+ try{const mcp=await claude.use('mcp');
+  if(!mcp){$('aviso').innerHTML='<div class="note">Este painel precisa do conector Supabase para ler os dados. Abra pelo claude.ai com o Supabase conectado.</div>';$('sub').textContent='Sem acesso ao banco nesta visualização.';return}
+  const r=await mcp.callTool('Supabase','execute_sql',{project_id:'aaqkaxvqqlbyfodwlyht',query:SQL});D=parse(r)[0].x;render();
+  $('sub').textContent='O que repetir, o que parar e quem está aqui há anos sem comprar.';
+  $('fresh').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · vendas cruzadas em 17/12';
+ }catch(err){$('aviso').innerHTML='<div class="note">Não consegui ler o banco: '+esc(err?.code||err?.message||err)+'. Toque em Atualizar para tentar de novo.</div>';$('sub').textContent='Falha ao ler o banco.'}
+}
+$('atu').addEventListener('click',load);load();
+}
+</script></body></html>
