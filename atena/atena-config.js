@@ -5,5 +5,6 @@ window.ATENA_CONFIG = {
   submitEndpoint: "https://aaqkaxvqqlbyfodwlyht.supabase.co/functions/v1/atena-candidatura",
   turnstileSiteKey: "0x4AAAAAAG0ttpcwz9Du89mI",
   privacyVersion: "atena-2026-12-30",
-  voiceEnabled: false
+  // Por enquanto o ditado so aparece no link de teste: /atena/aplicacao?voz=1
+  voiceEnabled: new URLSearchParams(location.search).get('voz') === '1'
 };
