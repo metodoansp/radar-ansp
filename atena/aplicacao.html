@@ -49,7 +49,7 @@ const FALHA='Não foi possível registrar sua candidatura. Tente novamente.';
 let tsId=null,token='',tsLoading=false;
 function loadTurnstile(){
  if(config.preview||tsLoading)return;tsLoading=true;
- window.atenaTurnstile=()=>{tsId=turnstile.render('#ts',{sitekey:config.turnstileSiteKey,action:'atena_candidatura',appearance:'interaction-only',size:'flexible',language:'pt-br',callback:t=>{token=t},'expired-callback':()=>{token=''},'error-callback':()=>{token=''}})};
+ window.atenaTurnstile=()=>{tsId=turnstile.render('#ts',{sitekey:config.turnstileSiteKey,action:'atena_candidatura',appearance:'interaction-only',size:'flexible',theme:'light',language:'pt-br',callback:t=>{token=t},'expired-callback':()=>{token=''},'error-callback':()=>{token=''}})};
  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=atenaTurnstile';sc.async=true;sc.onerror=()=>{tsLoading=false;sc.remove()};document.head.appendChild(sc);
 }
 async function waitToken(){loadTurnstile();for(let i=0;i<80&&!token;i++)await new Promise(r=>setTimeout(r,250));if(!token)throw Error('A verificação de segurança não foi concluída. Aguarde um instante e tente novamente.');return token}
