@@ -109,7 +109,8 @@
     else setText("wait-status","");
   }
   function checkoutUrl(value,plan) {
-    if (!value) return null;
+    // Sem link da Tutory, a compra dos planos de 4 e 8 meses vai para o WhatsApp de vendas.
+    if (!value) return plan==="arsenal"?null:safeUrl(cfg.whatsappCompra);
     const u=safeUrl(value);
     if(!u || u.protocol!=="https:")return null;
     Object.entries(tracking).forEach(([k,v])=>u.searchParams.set(k,v));

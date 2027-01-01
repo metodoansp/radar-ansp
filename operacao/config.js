@@ -13,6 +13,7 @@ window.ANSP_CONFIG = {
     "federal": "open"
   },
   "whatsapp": "",
+  "whatsappCompra": "https://wa.me/5561995619086?text=Vim%20da%20p%C3%A1gina%20da%20mentoria%20e%20quero%20entrar%20para%20a%20Opera%C3%A7%C3%A3o%20Farda%20Preta.",
   "termsUrl": "",
   "privacyUrl": "",
   "waitlistEndpoint": "",
