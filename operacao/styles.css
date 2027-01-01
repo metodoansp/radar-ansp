@@ -861,3 +861,13 @@ h1.product-line{font-size:clamp(1.12rem,1.85vw,1.44rem);line-height:1.28;color:#
 .arsenal-oferta .button.outline{background:transparent!important;color:#681c28!important;border:1px solid #8b2534!important;box-shadow:none!important;width:100%;min-height:52px}
 .arsenal-oferta .button.outline:hover{background:#8b2534!important;color:#fff!important}
 @media(max-width:740px){.provas-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.provas-grade .visual-trigger{height:200px}.arsenal-oferta{grid-template-columns:1fr;padding:22px;gap:18px}.arsenal-oferta .plan-features{grid-template-columns:1fr}.sticky-inner strong{font-size:1.02rem}}
+
+/* CONCURSOS:INICIO */
+.concursos{margin:44px 0 20px}.concursos h3{font-family:var(--serif);font-size:1.45rem;letter-spacing:-.03em;margin-bottom:18px;color:var(--cream)}
+.concursos .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.concursos .carousel-track>.concurso{flex:0 0 calc((100% - 48px)/4)}
+.concurso{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:16/9;padding:0 18px;border-radius:10px;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 80% 40%,#5a1220 0%,transparent 60%),linear-gradient(120deg,#0b0b0b,#1c1012);box-shadow:inset 0 0 0 1px #6d5f4b}
+.concurso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.concurso b{font:800 2rem/1 var(--serif);letter-spacing:-.04em}.concurso i{font:700 .78rem/1.25 var(--sans);text-transform:uppercase;margin-top:9px;padding-top:9px;border-top:1px solid #b2a18b}
+.concurso:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1000px){.concursos .lista{grid-template-columns:repeat(3,minmax(0,1fr))}.concursos .carousel-track>.concurso{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:700px){.concursos{margin-top:30px}.concursos .lista{grid-template-columns:1fr 1fr;gap:10px}.concursos .carousel-track>.concurso{flex-basis:78%}.concursos .lista .concurso{padding:0 12px}.concursos .lista .concurso b{font-size:1.5rem}.concursos .lista .concurso i{font-size:.62rem;margin-top:6px;padding-top:6px}}
+/* CONCURSOS:FIM */
