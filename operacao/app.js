@@ -109,8 +109,12 @@
     else setText("wait-status","");
   }
   function checkoutUrl(value,plan) {
-    // Sem link da Tutory, a compra dos planos de 4 e 8 meses vai para o WhatsApp de vendas.
-    if (!value) return plan==="arsenal"?null:safeUrl(cfg.whatsappCompra);
+    // Sem link da Tutory, a compra dos planos de 4 e 8 meses vai para o WhatsApp de vendas, com a carreira e o plano na mensagem.
+    if (!value) {
+      const w=plan==="arsenal"?null:safeUrl(cfg.whatsappCompra);
+      if(w) w.search="?text="+encodeURIComponent("Vim da página da mentoria e quero entrar para a "+careers[selected].op+" ("+careers[selected].name+"), plano de "+plan+" meses.");
+      return w;
+    }
     const u=safeUrl(value);
     if(!u || u.protocol!=="https:")return null;
     Object.entries(tracking).forEach(([k,v])=>u.searchParams.set(k,v));
