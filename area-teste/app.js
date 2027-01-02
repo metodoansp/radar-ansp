@@ -56,7 +56,7 @@ async function api(b){const r=await fetch(API,{method:'POST',headers:{'Content-T
 const aviso=t=>{$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>$('aviso').hidden=true,5000)};
 const falha=()=>aviso('Não foi possível salvar agora. Confira a internet e tente de novo.');
 const manda=async b=>{try{E=await api(b);await cargaGuia(E.concurso);painel();return true}catch{falha();return false}};
-const NOVAS=['pc','pp','pm','guarda','federal','ppgo','ppf'],foto=c=>pronto(c)?IM+'miniaturas/'+c+'.webp':NOVAS.includes(c)?''+c+'.webp':'';
+const NOVAS=['pc','pp','pm','guarda','federal','ppgo','ppf','pmrj','pcrj','ppse','pmrn','pmce','pcba'],foto=c=>pronto(c)?IM+'miniaturas/'+c+'.webp':NOVAS.includes(c)?''+c+'.webp':'';
 const img=(c,cl='')=>foto(c)?`<img ${cl} src="${foto(c)}" alt="" loading="lazy">`:`<span class="sigla">${c==="prf-adm"?"PRF ADM":c.toUpperCase()}</span>`;
 const pediu=(t,c)=>E.pedidos.includes(t+':'+c);
 const fechar='<button class="btn g" data-x="1">Fechar</button>';
