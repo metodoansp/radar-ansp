@@ -26,3 +26,5 @@ document.querySelector(".close-purchase").addEventListener("click",()=>$("purcha
 function linkCompra(){let u;try{u=new URL(cfg.checkout)}catch{return null}if(u.protocol!=="https:")return null;Object.entries(campanha).forEach(([k,v])=>u.searchParams.set(k,v));u.searchParams.set("concurso",b.concurso);if(!u.searchParams.has("sck"))u.searchParams.set("sck",["materiais",b.concurso,grupo+"-video"].join("_"));return u.href}
 if($("buy"))$("buy").addEventListener("click",()=>{avisa("TesteVideoCompra");const l=linkCompra();if(l){location.href=l;return}$("purchase-choice").textContent="Preparação selecionada: "+b.nome+".";$("purchase-dialog").showModal()});
 })();
+/* Registro de visitas e cliques (farejador ANSP) */
+(()=>{const s=document.createElement("script");s.src="/farejador.js";s.async=true;document.head.append(s)})();
